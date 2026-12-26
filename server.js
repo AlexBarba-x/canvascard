@@ -1,7 +1,6 @@
 // Canvas Card — static site server + print-order upload endpoint.
 // Node stdlib only. Serves this directory on :8900 (python http.server drop-in)
 // and accepts POST /api/print-upload to save print-ready PNGs for Parker.
-// Render.com deployment: uses Puppeteer for card rendering, env vars for data paths.
 'use strict';
 const http = require('http');
 const fs = require('fs');
@@ -14,11 +13,8 @@ const DATA_DIR = process.env.DATA_DIR || path.join(process.env.HOME || '/tmp', '
 const ORDERS_DIR = process.env.ORDERS_DIR || path.join(DATA_DIR, 'print-orders');
 const MAX_BODY = 25 * 1024 * 1024; // 25MB
 
-// Lazy-load puppeteer for card rendering (replaces Mac-only headless Chrome)
-let _puppeteer = null;
-function getPuppeteer() {
-  if (!_puppeteer) _puppeteer = require('puppeteer');
-  return _puppeteer;
+
+
 }
 
 const MIME = {
@@ -52,18 +48,14 @@ function sanitize(s) {
     .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'card';
 }
 
-// ---- server-side print rendering (Puppeteer / headless Chromium) ----
 // Loads print-render.html?order=<dir>&side=<side> and screenshots the
-// 816x1116 page. Uses Puppeteer on Render (replaces Mac-only Chrome execFile).
 async function renderSideAsync(dirName, base, side) {
   const dir = path.join(ORDERS_DIR, dirName);
   const out = path.join(dir, base + '-' + side + '.png');
   const url = 'http://localhost:' + PORT + '/print-render.html?order=' +
     encodeURIComponent(dirName) + '&side=' + side;
-  const puppeteer = getPuppeteer();
   let browser;
   try {
-    browser = await puppeteer.launch({
       headless: true,
       args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-gpu',
              '--disable-dev-shm-usage', '--hide-scrollbars'],
