@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <title>FAQ — Canvas Card</title>
+  <meta name="description" content="Answers about Canvas Card: card levels, hours, printed cards, shipping, Indigo the AI art coach, and safety for kids." />
+  <link rel="canonical" href="https://canvascard.ai/faq.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Canvas Card" />
+  <meta property="og:title" content="FAQ — Canvas Card" />
+  <meta property="og:description" content="Answers about Canvas Card: card levels, hours, printed cards, shipping, Indigo the AI art coach, and safety for kids." />
+  <meta property="og:url" content="https://canvascard.ai/faq.html" />
+  <meta property="og:image" content="https://canvascard.ai/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Canvas Card — your art turned into collectible trading cards" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="FAQ — Canvas Card" />
+  <meta name="twitter:description" content="Answers about Canvas Card: card levels, hours, printed cards, shipping, Indigo the AI art coach, and safety for kids." />
+  <meta name="twitter:image" content="https://canvascard.ai/og-image.jpg" />
+  <link rel="icon" type="image/png" href="canvascard-icon.png"/>
+  <link rel="stylesheet" href="cc-design/cc.css?v=13"/>
+  <link rel="stylesheet" href="cc-design/cc-card.css?v=23"/>
+  <style>
+    .faqpage { min-height: calc(100vh - 200px); }
+    .faqpage .cc-eyebrow { font-size: 14px; color: #c9b8f0; }
+    .faqpage .cc-h2 { font-size: clamp(2.6rem, 5.5vw, 3.6rem); color: #fdfcf9; }
+    .faqpage .cc-h2 em { color: #cdbcf5; }
+    .faqpage .cc-lede { color: #f2efe8; font-size: 1.15rem; line-height: 1.75; }
+    .ask { margin: 34px 0 10px; max-width: 760px; display: flex; gap: 10px; }
+    .ask input { flex: 1; min-width: 0; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--cc-rule-lt, rgba(255,255,255,0.2)); background: rgba(255,255,255,0.04); color: #fdfcf9; font: inherit; font-size: 1.05rem; }
+    .ask-out { max-width: 760px; margin-bottom: 18px; }
+    .ask-msg { padding: 14px 16px; border-radius: 12px; background: rgba(201,184,232,0.08); border: 1px solid rgba(201,184,232,0.35); color: #f2efe8; line-height: 1.6; }
+    .ask-msg a, .faq a { color: #cdbcf5; }
+    .faq-group { font-family: var(--font-serif); font-weight: 500; font-size: 1.6rem; color: #fdfcf9; margin: 34px 0 10px; }
+    .faq { max-width: 760px; border: 1px solid var(--cc-rule, rgba(255,255,255,0.12)); border-radius: 12px; margin-bottom: 10px; background: rgba(255,255,255,0.025); }
+    .faq summary { cursor: pointer; padding: 15px 44px 15px 18px; font-weight: 600; color: #fdfcf9; list-style: none; position: relative; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: '+'; position: absolute; right: 18px; top: 12px; font-size: 1.3rem; color: #cdbcf5; }
+    .faq[open] summary::after { content: '\2212'; }
+    .faq p { padding: 0 18px 16px; color: #e8e4ef; line-height: 1.7; margin: 0; }
+    .faq.hit { border-color: #cdbcf5; box-shadow: 0 0 0 1px rgba(205,188,245,0.4); }
+    @media (max-width: 560px) { .ask { flex-direction: column; } }
+    .faq.more { display: none; }
+    .faq.more.hit { display: block; }
+</style>
+  <link rel="manifest" href="manifest.webmanifest"/>
+  <meta name="theme-color" content="#201E27"/>
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="apple-mobile-web-app-title" content="Canvas Card"/>
+</head>
+<body>
+
+  <nav class="cc-nav">
+    <a class="cc-brand" href="canvascard.html?v=6">
+      <img class="cc-glow-logo" src="canvascard-icon.png" alt="Canvas Card"/>
+    </a>
+    <div class="nav-right">
+      <a href="canvascard-new-project.html?v=12" class="cc-btn cc-btn-primary">New Project</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="menuPanel">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <section class="faqpage cc-section">
+    <div class="cc-inner">
+      <div class="cc-eyebrow">FAQ</div>
+      <h2 class="cc-h2">Questions, <em>answered.</em></h2>
+      <p class="cc-lede">The most common question for each topic is below. Have a different question? Type it in the box and we’ll find the answer.</p>
+      <form class="ask" id="askForm" autocomplete="off"><input id="askIn" type="text" placeholder="Ask a question, like “How long does shipping take?”" aria-label="Ask a question"/><button class="cc-btn cc-btn-primary" type="submit">Ask</button></form>
+      <div class="ask-out" id="askOut" role="status" aria-live="polite"></div>
+      <h3 class="faq-group">Getting started</h3>
+      <details class="faq" id="q0-0"><summary>What is Canvas Card?</summary><p>Canvas Card turns your art into collectible trading cards. You time your art sessions, upload progress photos, and when your piece is finished it becomes a card. The more hours you put in, the higher (and rarer) the card’s level.</p></details>
+      <details class="faq more" id="q0-1"><summary>Is Canvas Card free?</summary><p>Yes! Making an account, timing your sessions, and creating digital cards is free. You only pay if you want your cards professionally printed, or for merch.</p></details>
+      <details class="faq more" id="q0-2"><summary>Who can use Canvas Card?</summary><p>Artists of all ages. Artists under 13 need a parent or guardian to set up their account, and all printed orders are placed by an adult (18+).</p></details>
+      <details class="faq more" id="q0-3"><summary>Where is my account saved?</summary><p>Your account, projects and cards are saved on your own device, not on our servers. That keeps them private, but it means they don’t move to a new phone or computer, and clearing your browser data erases them. You can see your info or delete your account on the <a href="account.html">My Account page</a>.</p></details>
+      <details class="faq more" id="q0-4"><summary>I forgot my password. What do I do?</summary><p>Because your account lives only on your device, we can’t reset it by email. If you’re still logged in, change it on the <a href="account.html">My Account page</a>. Otherwise, email <a href="mailto:sydney@canvascard.ai">sydney@canvascard.ai</a> and we’ll help.</p></details>
+      <h3 class="faq-group">Levels &amp; hours</h3>
+      <details class="faq" id="q1-0"><summary>How do card levels work?</summary><p>Every card earns one of six levels from the hours you put into the piece: Print, Original, Exhibit, Collection, Museum Piece, and the rare One of One. Your sign-up answers (age and experience) tune how fast you climb, so beginners level up sooner. See the <a href="levels.html">Levels page</a> for details.</p></details>
+      <details class="faq more" id="q1-1"><summary>What counts as hours?</summary><p>All the time you spent making the piece. When you start a project, enter how many hours you spent, then log your session with at least 3 photos: the start, the middle (progress), and the final piece. The photos prove your hours.</p></details>
+      <details class="faq more" id="q1-2"><summary>Why do I need progress photos?</summary><p>Your start, middle and final photos prove your hours are real, which is what makes every level fair and valuable. An AI check makes sure the photos show the same real, handmade piece and are appropriate.</p></details>
+      <details class="faq more" id="q1-3"><summary>Can I use sculptures, pottery, or other 3D art?</summary><p>Yes! Sculpture, ceramics and pottery, clay, wood carving and mixed media 3D are all welcome. Tip: photograph your piece in front of a plain, solid-color wall or backdrop in bright light.</p></details>
+      <details class="faq more" id="q1-4"><summary>Is AI-generated art allowed?</summary><p>No. Canvas Card is about the real hours you put into handmade art, so AI-generated art isn’t allowed.</p></details>
+      <h3 class="faq-group">Indigo</h3>
+      <details class="faq" id="q2-0"><summary>Who is Indigo?</summary><p>Indigo is Canvas Card’s friendly AI art coach. Show Indigo your work and get tips on color, composition and technique. Indigo only talks about art. Everyone gets 25 messages a day on each device, and packages come with more: Starter 40, Studio 60 and Gallery 100 a day. Messages refill at midnight (Eastern time).</p></details>
+      <details class="faq more" id="q2-1"><summary>What is Indigo’s Seal?</summary><p>If you use Indigo’s help on a piece, your finished card earns Indigo’s Seal, a small hexagon feather mark. When you log your session photos you’ll be asked “Did you use Indigo?” so the seal can be added.</p></details>
+      <details class="faq more" id="q2-2"><summary>Does using Indigo change my level?</summary><p>No. Indigo never changes your hours or your level.</p></details>
+      <h3 class="faq-group">Printed cards &amp; orders</h3>
+      <details class="faq more" id="q3-0"><summary>What do printed cards look like?</summary><p>Each level has its own real print finish: Print is matte, Original is gloss, Exhibit is full holographic foil, Collection has silver gilded edges, Museum Piece has gold gilded edges, and One of One is an extra-thick card that’s silver on both sides. Every order comes sealed in a Canvas Card foil pack with a Certificate of Authenticity.</p></details>
+      <details class="faq more" id="q3-1"><summary>How much do printed cards cost?</summary><p>Single cards are $14.99 to $38.99 depending on the level. Packages save money: Starter (3 cards) $28.99, Studio (8 cards) $58.99, Gallery (15 cards, free shipping) $98.99.</p></details>
+      <details class="faq" id="q3-2"><summary>How long does shipping take?</summary><p>Cards are printed in weekly batches, then hand-packed and shipped. Please allow about 3–4 weeks. If your order will take longer, we’ll email you, and you can cancel for a full refund.</p></details>
+      <details class="faq more" id="q3-3"><summary>How much is shipping? Do you ship internationally?</summary><p>In the US, shipping is $4.99, or free on orders of $50 or more. We also ship worldwide: Canada and Mexico $16.99, the UK and Europe $21.99, and everywhere else $24.99. International orders take about 4–7 weeks, and your country may charge import taxes or fees when the package arrives.</p></details>
+      <details class="faq more" id="q3-4"><summary>Can I cancel my order?</summary><p>Yes, until it goes to print at the end of the week. Use the Cancel order button on your <a href="orders.html">My Orders page</a>. Once it’s printing, it can’t be canceled.</p></details>
+      <details class="faq more" id="q3-5"><summary>My card arrived damaged or wrong. What now?</summary><p>Email <a href="mailto:sydney@canvascard.ai">sydney@canvascard.ai</a> within 5 days of receiving your order, with your order number and a photo. You can choose a free reprint or a refund. Because every card is custom-made, we can’t take returns if you change your mind.</p></details>
+      <details class="faq more" id="q3-6"><summary>Will I get emails about my order?</summary><p>Yes, from orders@canvascard.ai: when you order, when it goes to print, and when it ships (with tracking). Please don’t reply to those emails; write to <a href="mailto:sydney@canvascard.ai">sydney@canvascard.ai</a> instead.</p></details>
+      <h3 class="faq-group">Waitlist &amp; merch</h3>
+      <details class="faq more" id="q4-0"><summary>Why is there a waitlist?</summary><p>Printed cards aren’t open for ordering yet. Join the waitlist and we’ll email you the moment they are.</p></details>
+      <details class="faq" id="q4-1"><summary>Do waitlist members get anything?</summary><p>Yes! Everyone on the waitlist gets their first printed card free when ordering opens.</p></details>
+      <details class="faq more" id="q4-2"><summary>What merch is there?</summary><p>Card sleeves are $14.99 per 50, and magnetic display cases are $4.99 (every One of One card comes with one free). Embroidered patches (the Canvas Card logo, Indigo’s Seal and the One of One seal), binders and the Artist Case are coming soon.</p></details>
+      <h3 class="faq-group">Safety &amp; privacy</h3>
+      <details class="faq" id="q5-0"><summary>Is Canvas Card safe for kids?</summary><p>Yes, that’s a top priority. Accounts stay on your device, kids under 13 need a parent to sign up, adults place every order, uploads and Indigo chats are checked for appropriate content, and there are no ads.</p></details>
+      <details class="faq more" id="q5-1"><summary>Do you sell my information?</summary><p>Never. We only use order information to print and ship your cards. See the <a href="privacy.html">Privacy Policy</a> for everything.</p></details>
+      <p class="cc-lede" style="margin-top:34px">Still have a question? Email <a href="mailto:sydney@canvascard.ai" style="color:#cdbcf5">sydney@canvascard.ai</a>.</p>
+    </div>
+  </section>
+
+  <footer class="cc-footer">
+    <div class="f-mark"><img src="cc-design/assets/canvas-card-mark.svg" alt=""/></div>
+    <div class="f-word">Canvas Card</div>
+    <p>Every hour counts · © 2026 Canvas Card</p>
+  </footer>
+
+  <div class="menu-overlay" id="menuOverlay"></div>
+  <aside class="menu-panel" id="menuPanel" aria-hidden="true">
+    <div class="menu-label">Menu</div>
+    <ul>
+      <li><a href="canvascard.html?v=6">Home</a></li>
+      <li><a href="how-it-works.html?v=6">How It Works</a></li>
+      <li><a href="packages.html?v=6">Packages</a></li>
+      <li><a href="levels.html?v=6">Levels</a></li>
+      <li><a href="merch.html?v=6">Merch</a></li>
+      <li><a href="canvascard-new-project.html?v=12">New Project</a></li>
+      <li><a href="canvascard-indigo.html?v=7">Talk to Indigo</a></li>
+    </ul>
+    <a href="canvascard.html?v=6#waitlist" class="menu-waitlist">Join the Waitlist</a>
+  </aside>
+  <script>
+    (function () {
+      var toggle = document.getElementById('menuToggle');
+      var panel = document.getElementById('menuPanel');
+      var overlay = document.getElementById('menuOverlay');
+      function setMenu(open) {
+        toggle.classList.toggle('open', open);
+        panel.classList.toggle('open', open);
+        overlay.classList.toggle('open', open);
+        toggle.setAttribute('aria-expanded', open);
+        toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        panel.setAttribute('aria-hidden', !open);
+      }
+      toggle.addEventListener('click', function () { setMenu(!panel.classList.contains('open')); });
+      overlay.addEventListener('click', function () { setMenu(false); });
+      panel.addEventListener('click', function (e) { if (e.target.tagName === 'A') setMenu(false); });
+      if (location.hash === '#menu') setMenu(true);
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+    })();
+  </script>
+  <script>
+  (function () {
+    var FAQ = [{"id": "q0-0", "q": "What is Canvas Card?", "k": "what is canvas card about idea how it works explain"}, {"id": "q0-1", "q": "Is Canvas Card free?", "k": "free cost money pay price digital"}, {"id": "q0-2", "q": "Who can use Canvas Card?", "k": "age kids child under 13 parent who can join old young adult"}, {"id": "q0-3", "q": "Where is my account saved?", "k": "account saved device phone computer switch lost login delete"}, {"id": "q0-4", "q": "I forgot my password. What do I do?", "k": "forgot password reset login locked"}, {"id": "q1-0", "q": "How do card levels work?", "k": "level levels rarity rare print original exhibit collection museum one of one tier grade hours"}, {"id": "q1-1", "q": "What counts as hours?", "k": "hours count time timer session forgot log track starting"}, {"id": "q1-2", "q": "Why do I need progress photos?", "k": "photo photos progress proof verify verification picture upload check"}, {"id": "q1-3", "q": "Can I use sculptures, pottery, or other 3D art?", "k": "sculpture pottery ceramics clay 3d carving statue wood"}, {"id": "q1-4", "q": "Is AI-generated art allowed?", "k": "ai generated artificial intelligence midjourney digital allowed"}, {"id": "q2-0", "q": "Who is Indigo?", "k": "indigo ai coach feedback chat help tips limit messages day pass"}, {"id": "q2-1", "q": "What is Indigo\u2019s Seal?", "k": "indigo seal stamp hexagon feather mark"}, {"id": "q2-2", "q": "Does using Indigo change my level?", "k": "indigo level hours change affect"}, {"id": "q3-0", "q": "What do printed cards look like?", "k": "printed finish look holo holographic foil silver gold edges matte gloss quality physical real"}, {"id": "q3-1", "q": "How much do printed cards cost?", "k": "price cost how much package starter studio gallery expensive"}, {"id": "q3-2", "q": "How long does shipping take?", "k": "shipping delivery how long when arrive time wait weeks"}, {"id": "q3-3", "q": "How much is shipping? Do you ship internationally?", "k": "shipping cost free international country ship to canada mexico outside us usa abroad"}, {"id": "q3-4", "q": "Can I cancel my order?", "k": "cancel order change mind"}, {"id": "q3-5", "q": "My card arrived damaged or wrong. What now?", "k": "damaged broken wrong misprint refund return reprint bent ripped scratched came"}, {"id": "q3-6", "q": "Will I get emails about my order?", "k": "email emails tracking confirmation notification"}, {"id": "q4-0", "q": "Why is there a waitlist?", "k": "waitlist wait list join notify open launch when"}, {"id": "q4-1", "q": "Do waitlist members get anything?", "k": "waitlist free card perk reward bonus first card free deal discount"}, {"id": "q4-2", "q": "What merch is there?", "k": "merch patches patch binder sleeves case display magnetic bag shop"}, {"id": "q5-0", "q": "Is Canvas Card safe for kids?", "k": "safe safety kids child privacy parent"}, {"id": "q5-1", "q": "Do you sell my information?", "k": "sell data information privacy share"}];
+    // Is the question about Canvas Card at all?
+    var TOPIC = /\b(canvas ?card|card|cards|level|levels|hour|hours|timer|session|art|artist|paint|painting|draw|drawing|sculpt\w*|pottery|photo|photos|upload|order|orders|ship|shipping|deliver\w*|pack|packs|package|packages|print|printed|price|prices|cost|pay|refund|return|cancel|account|password|login|sign ?up|indigo|seal|waitlist|merch|patch|patches|sleeve|sleeves|binder|email|kid|kids|child|parent|privacy|safe|holo\w*|foil|certificate|rare|rarity|collection|museum|exhibit|original|one of one|app|website|site|free|damaged|ai)\b/i;
+    var STOP = { the: 1, a: 1, an: 1, is: 1, are: 1, do: 1, does: 1, i: 1, my: 1, me: 1, you: 1, your: 1, to: 1, of: 1, and: 1, or: 1, for: 1, can: 1, how: 1, what: 1, when: 1, where: 1, why: 1, who: 1, it: 1, in: 1, on: 1, with: 1, be: 1, if: 1, get: 1, this: 1, that: 1, there: 1, any: 1 };
+    var WEAK = { card: 1, cards: 1, canvas: 1, order: 1, orders: 1, make: 1, use: 1, have: 1, people: 1, get: 1, my: 1 };
+    function words(s) { return String(s).toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').split(/\s+/).filter(function (w) { return w && !STOP[w]; }); }
+    function score(qw, f) {
+      var hay = ' ' + (f.q + ' ' + f.k).toLowerCase().replace(/[^a-z0-9 ]+/g, ' ') + ' ', n = 0;
+      qw.forEach(function (w) {
+        if (WEAK[w]) { if (hay.indexOf(' ' + w + ' ') >= 0) n += 0.5; return; }
+        if (hay.indexOf(' ' + w + ' ') >= 0) n += w.length > 3 ? 3 : 1;
+        else if (w.length > 3 && hay.indexOf(' ' + w.slice(0, 4)) >= 0) n += 1;
+      });
+      return n;
+    }
+    var out = document.getElementById('askOut');
+    document.getElementById('askForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      Array.prototype.forEach.call(document.querySelectorAll('.faq.hit'), function (d) { d.classList.remove('hit'); });
+      var q = document.getElementById('askIn').value.trim();
+      if (!q) { out.innerHTML = ''; return; }
+      var onTopic = TOPIC.test(q);
+      var qw = words(q);
+      var ranked = FAQ.map(function (f) { return { f: f, s: score(qw, f) }; })
+        .filter(function (x) { return x.s >= 3; }).sort(function (a, b) { return b.s - a.s; });
+      if (ranked.length) { var top = ranked[0].s; ranked = ranked.filter(function (x) { return x.s >= top - 1.5; }).slice(0, 3); }
+      if (onTopic && ranked.length) {
+        out.innerHTML = '<div class="ask-msg">Here\u2019s what we found \u2193</div>';
+        ranked.forEach(function (x, i) {
+          var d = document.getElementById(x.f.id); d.classList.add('hit'); d.open = true;
+          if (i === 0) d.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+        return;
+      }
+      if (onTopic) {
+        out.innerHTML = '<div class="ask-msg">We don\u2019t have an answer for that one yet. Email <a href="mailto:sydney@canvascard.ai">sydney@canvascard.ai</a> and we\u2019ll help!</div>';
+      } else {
+        out.innerHTML = '<div class="ask-msg">That question isn\u2019t about Canvas Card, so we can\u2019t answer it here. This page only covers Canvas Card: levels, hours, printed cards, orders, Indigo and your account.</div>';
+      }
+    });
+  })();
+
+  </script>
+<script src="cc-design/auth-nav.js?v=9"></script>
+</body>
+</html>

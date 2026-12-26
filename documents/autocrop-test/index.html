@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="/"><style>body{background:#222;color:#eee;font:13px sans-serif;margin:0;padding:10px}.row{display:flex;gap:10px;align-items:flex-start;margin-bottom:14px}canvas,img{max-height:300px;border:1px solid #555}</style></head><body>
+<script src="/cc-design/cc-autocrop.js?v=12"></script>
+<div id="out"></div>
+<script>
+function load(src){return new Promise(function(r){var i=new Image();i.onload=function(){r(i)};i.src=src;});}
+function synth(art, bgKind, skew){ // build a fake phone photo
+  var c=document.createElement('canvas');c.width=1500;c.height=2000;var x=c.getContext('2d');
+  if(bgKind==='wood'){for(var y=0;y<2000;y+=6){x.fillStyle='hsl(28,'+(40+Math.random()*10)+'%,'+(35+Math.random()*12)+'%)';x.fillRect(0,y,1500,6);} }
+  else if(bgKind==='wall'){x.fillStyle='#e9e6df';x.fillRect(0,0,1500,2000);}
+  else {x.fillStyle='#7a8a96';x.fillRect(0,0,1500,2000);}
+  x.save();x.translate(750,1000);x.rotate(skew);x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=30;x.shadowOffsetX=12;x.shadowOffsetY=12;
+  var w=900,h=900*art.height/art.width;x.drawImage(art,-w/2,-h/2,w,h);x.restore();
+  return c;
+}
+function sculpt(bgKind){var c=document.createElement('canvas');c.width=1200;c.height=1600;var x=c.getContext('2d');
+  if(bgKind==='plain'){x.fillStyle='#d8d4cc';x.fillRect(0,0,1200,1600);} else {for(var i=0;i<400;i++){x.fillStyle='hsl('+Math.random()*360+',50%,'+(30+Math.random()*50)+'%)';x.fillRect(Math.random()*1200,Math.random()*1600,40+Math.random()*200,40+Math.random()*200);} }
+  x.fillStyle='#8a5a3a';x.beginPath();x.ellipse(600,900,260,380,0,0,7);x.fill();x.fillStyle='#6b4a2a';x.fillRect(400,1240,400,120);return c;}
+async function run(){
+  var out=document.getElementById('out'), res=[];
+  var t1=await load('/documents/autocrop-test/t1.jpg'), t2=await load('/documents/autocrop-test/t2.jpg'), art=await load('/documents/autocrop-test/art2.jpg');
+  var cases=[['ai photo 1',t1],['ai photo 2',t2],['wood skewed',synth(art,'wood',0.07)],['wall straight',synth(art,'wall',0)],['gray -0.1',synth(art,'gray',-0.1)],['already cropped',art]];
+  for (var k=0;k<cases.length;k++){
+    var name=cases[k][0], img=cases[k][1], t0=performance.now();
+    var d=CCAuto.detectArtwork(img), t1b=performance.now();
+    var row=document.createElement('div');row.className='row';
+    var src=document.createElement('canvas');var W=img.naturalWidth||img.width,H=img.naturalHeight||img.height;src.width=W;src.height=H;var sx=src.getContext('2d');sx.drawImage(img,0,0);
+    if(d){sx.strokeStyle='#0f0';sx.lineWidth=Math.max(4,W/150);sx.beginPath();d.quad.forEach(function(p,i){i?sx.lineTo(p[0],p[1]):sx.moveTo(p[0],p[1]);});sx.closePath();sx.stroke();}
+    row.appendChild(src);
+    var info=document.createElement('div');
+    if(d){var w0=performance.now();var wc=CCAuto.warp(img,d.quad);var w1=performance.now();row.appendChild(wc);info.textContent=name+': FOUND full='+d.full+' score='+(d.score||0).toFixed(2)+' detect='+Math.round(t1b-t0)+'ms warp='+Math.round(w1-w0)+'ms out='+wc.width+'x'+wc.height;}
+    else info.textContent=name+': not found ('+Math.round(t1b-t0)+'ms)';
+    row.appendChild(info);out.appendChild(row);res.push(info.textContent);
+  }
+  [['sculpture plain',sculpt('plain')],['sculpture busy',sculpt('busy')],['ai photo 1 (as bg test)',t1]].forEach(function(c){var b=CCAuto.backgroundCheck(c[1]);var p=document.createElement('div');p.textContent=c[0]+': solid='+b.solid+' score='+b.score.toFixed(2)+' smooth='+(b.smooth||0).toFixed(2);out.appendChild(p);res.push(p.textContent);});
+  window.__res=res;
+}
+run();
+</script></body></html>

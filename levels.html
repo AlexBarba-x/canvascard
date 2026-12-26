@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <title>Levels — Canvas Card</title>
+  <meta name="description" content="From Print to One of One: the more hours you put into a piece, the rarer your Canvas Card. See every level and how many hours it takes." />
+  <link rel="canonical" href="https://canvascard.ai/levels.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Canvas Card" />
+  <meta property="og:title" content="Card Levels — Canvas Card" />
+  <meta property="og:description" content="From Print to One of One: the more hours you put into a piece, the rarer your Canvas Card. See every level and how many hours it takes." />
+  <meta property="og:url" content="https://canvascard.ai/levels.html" />
+  <meta property="og:image" content="https://canvascard.ai/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Canvas Card — your art turned into collectible trading cards" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Card Levels — Canvas Card" />
+  <meta name="twitter:description" content="From Print to One of One: the more hours you put into a piece, the rarer your Canvas Card. See every level and how many hours it takes." />
+  <meta name="twitter:image" content="https://canvascard.ai/og-image.jpg" />
+  <link rel="icon" type="image/png" href="canvascard-icon.png"/>
+  <link rel="stylesheet" href="cc-design/cc.css?v=13"/>
+  <style>
+    /* ---------- PAGE HERO ---------- */
+    .page-hero {
+      text-align: center; padding: 110px 40px 90px;
+      background: var(--cc-night);
+      border-bottom: 1px solid var(--cc-rule);
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .page-hero h1 {
+      font-family: var(--font-serif); font-weight: 400; font-style: italic;
+      font-size: clamp(2.6rem, 6vw, 4.2rem); line-height: 1.12;
+      color: var(--cc-bone-bright); margin-bottom: 22px;
+    }
+    .page-hero p {
+      font-family: var(--font-sans); font-size: 1.1rem; color: var(--cc-bone-bright);
+      max-width: 600px; margin: 0 auto; line-height: 1.9;
+    }
+
+    /* ---------- CARD SHOWCASE (front & back) ---------- */
+    .card-showcase { background: var(--cc-night); border-bottom: 1px solid var(--cc-rule); }
+    .card-showcase .cc-inner { text-align: center; }
+    .level-block {
+      padding: 64px 0; border-bottom: 1px solid var(--cc-rule);
+      display: grid; grid-template-columns: minmax(240px, 1fr) auto;
+      align-items: center; gap: clamp(32px, 5vw, 80px); text-align: left;
+    }
+    .level-block:last-of-type { border-bottom: none; padding-bottom: 24px; }
+    .level-block-head { margin-bottom: 0; }
+    .level-block-name {
+      font-family: var(--font-serif); font-weight: 500; font-size: 2.1rem;
+      color: var(--cc-bone-bright);
+    }
+    .level-block.museum .level-block-name { color: var(--cc-gold); }
+    .level-block.oneofone .level-block-name { color: #E8EAF0; }
+    .level-block-range {
+      font-family: var(--font-sans); font-weight: 500; font-size: 12px;
+      letter-spacing: 0.28em; text-transform: uppercase; color: var(--cc-bone);
+      margin-top: 10px;
+    }
+    .level-block-desc {
+      font-family: var(--font-sans); font-size: 1.05rem; color: var(--cc-bone-bright);
+      max-width: 440px; margin: 16px 0 0; line-height: 1.8;
+    }
+    .card-duo {
+      display: flex; justify-content: flex-end;
+      gap: clamp(20px, 3vw, 40px); flex-wrap: wrap; align-items: flex-start;
+    }
+    @media (max-width: 980px) {
+      .level-block { grid-template-columns: 1fr; text-align: center; }
+      .level-block-desc { margin: 14px auto 0; }
+      .card-duo { justify-content: center; }
+    }
+    .card-col { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+    .card-side-label {
+      font-family: var(--font-sans); font-weight: 500; font-size: 12px;
+      letter-spacing: 0.28em; text-transform: uppercase; color: var(--cc-bone);
+    }
+    .tc-frame {
+      width: 200px; border-radius: var(--radius-frame); box-shadow: var(--shadow-card);
+    }
+    .tf-print, .tf-original { padding: 1px; background: rgba(255,255,255,0.35); }
+    .tf-exhibit { padding: 1px; background: rgba(201,204,214,0.6); }
+    .tf-collection { padding: 5px; background: var(--cc-silver-grad); }
+    .tf-museum { padding: 7px; background: var(--cc-gold-grad); }
+    .tf-oneofone { padding: 7px; background: var(--cc-silver-grad); }
+    .tc-body {
+      height: 280px; border-radius: 13px; overflow: hidden; position: relative;
+      display: flex; flex-direction: column;
+    }
+    .tf-museum .tc-body, .tf-oneofone .tc-body { border-radius: 7px; }
+    .tc-body.front { background: var(--cc-art); }
+    .tc-art {
+      flex: 1; background: var(--cc-art); position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .tc-body.front.matted { padding: 5px; background: var(--cc-card-face); }
+    .tc-body.front.matted .tc-art { border-radius: 6px; }
+    .tc-body.front.matted.speckle-mat {
+      background-image: radial-gradient(circle at 12% 30%, rgba(150,156,170,0.35) 1px, transparent 1.5px), radial-gradient(circle at 68% 12%, rgba(150,156,170,0.3) 1px, transparent 1.5px), radial-gradient(circle at 42% 78%, rgba(150,156,170,0.32) 1px, transparent 1.5px), radial-gradient(circle at 88% 58%, rgba(150,156,170,0.28) 1px, transparent 1.5px), radial-gradient(circle at 25% 92%, rgba(150,156,170,0.3) 1px, transparent 1.5px), linear-gradient(var(--cc-card-face), var(--cc-card-face));
+      background-size: 26px 26px, 26px 26px, 26px 26px, 26px 26px, 26px 26px, auto;
+    }
+    .tc-art-label {
+      font-family: var(--font-sans); font-weight: 500; font-size: 10px;
+      letter-spacing: 0.3em; text-transform: uppercase; color: #8A84A0;
+    }
+    .tc-overlay { position: absolute; inset: 0; pointer-events: none; }
+    .ov-gloss-dark { background-image: linear-gradient(115deg, rgba(255,255,255,0) 38%, rgba(232,234,240,0.14) 50%, rgba(255,255,255,0) 62%); }
+    .ov-gloss { background-image: linear-gradient(115deg, rgba(255,255,255,0) 38%, rgba(214,218,228,0.55) 50%, rgba(255,255,255,0) 62%); }
+    .ov-speckle-dark {
+      background-image: radial-gradient(circle at 15% 25%, rgba(224,228,236,0.5) 1px, transparent 1.5px), radial-gradient(circle at 70% 14%, rgba(224,228,236,0.4) 1px, transparent 1.5px), radial-gradient(circle at 45% 70%, rgba(224,228,236,0.45) 1px, transparent 1.5px), radial-gradient(circle at 86% 55%, rgba(224,228,236,0.38) 1px, transparent 1.5px), radial-gradient(circle at 28% 90%, rgba(224,228,236,0.42) 1px, transparent 1.5px);
+      background-size: 30px 30px;
+    }
+    .ov-speckle {
+      background-image: radial-gradient(circle at 12% 30%, rgba(150,156,170,0.35) 1px, transparent 1.5px), radial-gradient(circle at 68% 12%, rgba(150,156,170,0.3) 1px, transparent 1.5px), radial-gradient(circle at 42% 78%, rgba(150,156,170,0.32) 1px, transparent 1.5px), radial-gradient(circle at 88% 58%, rgba(150,156,170,0.28) 1px, transparent 1.5px), radial-gradient(circle at 25% 92%, rgba(150,156,170,0.3) 1px, transparent 1.5px);
+      background-size: 30px 30px;
+    }
+    .tc-body.back { background: var(--cc-card-face); padding: 14px 16px 10px; }
+    .tc-body.silverbody { background: var(--cc-silver-grad); }
+    .tc-seal {
+      width: 28px; height: 28px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-serif); font-size: 11px; color: #565B68;
+      background: linear-gradient(145deg, #F2F3F7, #C4C8D2);
+      box-shadow: inset 0 1px 2px rgba(255,255,255,0.9), inset 0 -1px 2px rgba(70,74,86,0.5);
+    }
+    .tc-seal.on-art { position: absolute; bottom: 10px; right: 10px; }
+    .silverbody .tc-lbl, .silverbody .tc-brandline { color: #4A4E5A; }
+    .silverbody .tc-title, .silverbody .tc-row, .silverbody .tc-sig { color: #1C1E26; }
+    .silverbody .tc-footer { border-top-color: rgba(34,36,44,0.25); }
+    .silverbody .tc-sig { text-shadow: 0 1px 0 rgba(255,255,255,0.6); }
+    .tc-title {
+      font-family: var(--font-serif); font-weight: 500; font-size: 22px;
+      color: var(--cc-card-ink); margin-bottom: 6px; text-align: left;
+    }
+    .tc-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 3px 0; font-family: var(--font-serif); font-size: 16px; color: var(--cc-card-ink);
+    }
+    .tc-lbl {
+      font-family: var(--font-sans); font-weight: 500; font-size: 10px;
+      letter-spacing: 0.18em; text-transform: uppercase; color: var(--cc-card-label);
+    }
+    .tc-palette { display: flex; gap: 4px; }
+    .tc-palette span { width: 12px; height: 12px; border-radius: 50%; border: 1px solid var(--cc-card-rule); }
+    .tc-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      border-top: 1px solid var(--cc-card-rule); margin-top: auto; padding-top: 9px;
+    }
+    .tc-sig { font-family: var(--font-script); font-weight: 500; font-size: 20px; color: var(--cc-card-ink); }
+    .tc-brandline {
+      display: flex; align-items: center; justify-content: center; padding: 9px 0 2px;
+      font-family: var(--font-sans); font-weight: 500; font-size: 7px;
+      letter-spacing: 0.26em; color: var(--cc-card-label);
+    }
+    .card-showcase-note {
+      margin-top: 48px; font-family: var(--font-serif); font-style: italic;
+      font-size: 1.2rem; color: var(--cc-bone);
+    }
+
+    /* ---------- LEVEL LIST (matches homepage) ---------- */
+    .levels { background: var(--cc-wall); }
+    .level-list { margin-top: 52px; }
+    .level-row {
+      display: grid; grid-template-columns: 64px 190px 1fr 90px;
+      align-items: center; gap: 28px;
+      padding: 28px 0; border-bottom: 1px solid var(--cc-rule);
+    }
+    .level-row:first-child { border-top: 1px solid var(--cc-rule); }
+
+    .mini-card {
+      width: 46px; height: 62px; border-radius: 6px;
+      background: var(--cc-card-face);
+      box-shadow: var(--shadow-card);
+      position: relative; overflow: hidden;
+    }
+    .mini-card::after {
+      content: ''; position: absolute; inset: 7px 7px 20px;
+      background: var(--cc-card-rule); border-radius: 2px;
+    }
+    .mini-card.print::before {
+      content: ''; position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(115deg, transparent 40%, rgba(255,255,255,0.75) 50%, transparent 60%);
+    }
+    .mini-card.original { background: #FBFAF7; }
+    .mini-card.exhibit::before {
+      content: ''; position: absolute; inset: 0; z-index: 1;
+      background-image: radial-gradient(circle, #9CA0AE 0.8px, transparent 0.9px),
+                        radial-gradient(circle, #C9CCD6 0.7px, transparent 0.8px);
+      background-size: 9px 9px, 13px 13px;
+      background-position: 0 0, 5px 6px;
+      opacity: 0.7;
+    }
+    .mini-wrap { width: 46px; }
+    .mini-frame { padding: 2.5px; border-radius: 8px; width: 51px; margin-left: -2.5px; box-shadow: var(--shadow-card); }
+    .mini-frame .mini-card { box-shadow: none; }
+    .mini-frame.silver { background: var(--cc-silver-grad); }
+    .mini-frame.gold { background: var(--cc-gold-grad); }
+    .mini-card.oneofone { background: var(--cc-silver-grad); }
+    .mini-card.oneofone::after { background: rgba(255,255,255,0.45); }
+    .mini-card.oneofone .seal {
+      position: absolute; right: 4px; bottom: 3px; z-index: 2;
+      font-family: var(--font-sans); font-size: 7px; font-weight: 600;
+      color: #6E7280; letter-spacing: 0.05em;
+    }
+
+    .level-name { font-family: var(--font-serif); font-weight: 500; font-size: 1.55rem; color: var(--cc-bone-bright); }
+    .level-row.museum .level-name { color: var(--cc-gold); }
+    .level-row.oneofone .level-name { color: #E8EAF0; }
+    .level-desc { font-size: 1rem; color: var(--cc-bone-bright); line-height: 1.7; }
+    .level-range {
+      font-family: var(--font-serif); font-size: 1.2rem; color: var(--cc-bone);
+      text-align: right; white-space: nowrap;
+    }
+    .levels-note {
+      margin-top: 44px; text-align: center;
+      font-family: var(--font-serif); font-style: italic; font-size: 1.2rem;
+      color: var(--cc-bone);
+    }
+
+    /* ---------- CTA ---------- */
+    .cta { text-align: center; padding: 110px 56px; background: var(--cc-night); }
+    .cta .cc-h2 { margin-bottom: 20px; }
+    .cta > p {
+      color: var(--cc-bone-bright); max-width: 420px; margin: 0 auto 44px;
+      line-height: 1.85; font-size: 1.05rem;
+    }
+
+    @media (max-width: 900px) {
+      .page-hero { padding: 70px 24px 60px; }
+      .level-row { grid-template-columns: 64px 1fr 80px; }
+      .level-desc { display: none; }
+      .cta { padding: 90px 24px; }
+    }
+      .mini-card.exhibit { background: linear-gradient(125deg, #ff9ad5, #ffd36e 25%, #9cff9e 45%, #7fd6ff 65%, #b493ff 85%, #ff9ad5) !important; }
+    .mini-frame { padding: 2px; }
+</style>
+  <link rel="stylesheet" href="cc-design/cc-card.css?v=23"/>
+  <link rel="manifest" href="manifest.webmanifest"/>
+  <meta name="theme-color" content="#201E27"/>
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="apple-mobile-web-app-title" content="Canvas Card"/>
+</head>
+<body>
+
+  <nav class="cc-nav">
+    <a class="cc-brand" href="canvascard.html?v=6">
+      <img class="cc-glow-logo" src="canvascard-icon.png" alt="Canvas Card"/>
+    </a>
+    <div class="nav-right">
+      <a href="canvascard.html?v=6#waitlist" class="cc-btn cc-btn-primary">Join the Waitlist</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="menuPanel">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <header class="page-hero">
+    <div class="cc-eyebrow">The Grading System</div>
+    <h1>Six levels.<br>Earned in hours.</h1>
+    <p>Levels are earned by hours invested — personalized to you. When you sign up, a short survey (your age, how long you've been making art) tunes the grading scale to your level. Beginners climb faster; seasoned artists earn their grades. You can also share works-in-progress for feedback to boost your final grade.</p>
+  </header>
+
+  <!-- CARD FRONT & BACK -->
+  <section class="card-showcase cc-section" id="the-card">
+    <div class="cc-inner">
+      <div class="cc-eyebrow">The Card</div>
+      <h2 class="cc-h2">Your art up front.<br><em>Your story on the back.</em></h2>
+
+      <!-- PRINT -->
+      <div class="level-block">
+        <div class="level-block-head">
+          <div class="level-block-name">Print</div>
+          <div class="level-block-range">1–3 Hours</div>
+          <p class="level-block-desc">A smooth matte finish — soft and clean. Where every collection begins.</p>
+        </div>
+        <div class="card-duo">
+          <div class="card-col">
+            <div class="tc-frame tf-print">
+              <div class="tc-body front matted">
+                <div class="tc-art">
+                  <span class="tc-art-label">Your artwork</span>
+                  <div class="tc-overlay ov-gloss-dark"></div>
+                </div>
+              </div>
+            </div>
+            <div class="card-side-label">Front</div>
+          </div>
+          <div class="card-col">
+            <div class="tc-frame tf-print">
+              <div class="tc-body back">
+                <div class="tc-overlay ov-gloss"></div>
+                <div class="tc-title">First Light</div>
+                <div class="tc-row"><span class="tc-lbl">Hours</span><span>2h</span></div>
+                <div class="tc-row"><span class="tc-lbl">Size</span><span>9 × 12&Prime;</span></div>
+                <div class="tc-row"><span class="tc-lbl">Medium</span><span>Watercolor</span></div>
+                <div class="tc-row"><span class="tc-lbl">Palette</span>
+                  <span class="tc-palette"><span style="background:#E8C766"></span><span style="background:#8FB6D9"></span><span style="background:#C9B8E8"></span></span>
+                </div>
+                <div class="tc-footer"><span class="tc-sig">Sydney B.</span><span class="tc-lbl">No. 001</span></div>
+                <div class="tc-brandline">CANVAS CARD</div>
+              </div>
+            </div>
+            <div class="card-side-label">Back</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ORIGINAL -->
+      <div class="level-block">
+        <div class="level-block-head">
+          <div class="level-block-name">Original</div>
+          <div class="level-block-range">4–6 Hours</div>
+          <p class="level-block-desc">A shiny gloss finish across the card — a true finished work, one of a kind.</p>
+        </div>
+        <div class="card-duo">
+          <div class="card-col">
+            <div class="tc-frame tf-original">
+              <div class="tc-body front matted">
+                <div class="tc-art"><span class="tc-art-label">Your artwork</span></div>
+              </div>
+            </div>
+            <div class="card-side-label">Front</div>
+          </div>
+          <div class="card-col">
+            <div class="tc-frame tf-original">
+              <div class="tc-body back">
+                <div class="tc-title">Blue Study</div>
+                <div class="tc-row"><span class="tc-lbl">Hours</span><span>5h</span></div>
+                <div class="tc-row"><span class="tc-lbl">Size</span><span>11 × 14&Prime;</span></div>
+                <div class="tc-row"><span class="tc-lbl">Medium</span><span>Gouache</span></div>
+                <div class="tc-row"><span class="tc-lbl">Palette</span>
+                  <span class="tc-palette"><span style="background:#3E5C7C"></span><span style="background:#8FB6D9"></span><span style="background:#EDE9E1"></span></span>
+                </div>
+                <div class="tc-footer"><span class="tc-sig">Sydney B.</span><span class="tc-lbl">No. 002</span></div>
+                <div class="tc-brandline">CANVAS CARD</div>
+              </div>
+            </div>
+            <div class="card-side-label">Back</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EXHIBIT -->
+      <div class="level-block">
+        <div class="level-block-head">
+          <div class="level-block-name">Exhibit</div>
+          <div class="level-block-range">7–9 Hours</div>
+          <p class="level-block-desc">Holographic foil — the whole card flashes rainbow light when you tilt it. A piece that belongs on a wall.</p>
+        </div>
+        <div class="card-duo">
+          <div class="card-col">
+            <div class="tc-frame tf-exhibit">
+              <div class="tc-body front matted speckle-mat">
+                <div class="tc-art">
+                  <span class="tc-art-label">Your artwork</span>
+                  <div class="tc-overlay ov-speckle-dark"></div>
+                </div>
+              </div>
+            </div>
+            <div class="card-side-label">Front</div>
+          </div>
+          <div class="card-col">
+            <div class="tc-frame tf-exhibit">
+              <div class="tc-body back">
+                <div class="tc-overlay ov-speckle"></div>
+                <div class="tc-title">Night Garden</div>
+                <div class="tc-row"><span class="tc-lbl">Hours</span><span>8h</span></div>
+                <div class="tc-row"><span class="tc-lbl">Size</span><span>12 × 16&Prime;</span></div>
+                <div class="tc-row"><span class="tc-lbl">Medium</span><span>Acrylic</span></div>
+                <div class="tc-row"><span class="tc-lbl">Palette</span>
+                  <span class="tc-palette"><span style="background:#2E4C3E"></span><span style="background:#C9B8E8"></span><span style="background:#1E1C24"></span></span>
+                </div>
+                <div class="tc-footer"><span class="tc-sig">Sydney B.</span><span class="tc-lbl">No. 003</span></div>
+                <div class="tc-brandline">CANVAS CARD</div>
+              </div>
+            </div>
+            <div class="card-side-label">Back</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COLLECTION -->
+      <div class="level-block">
+        <div class="level-block-head">
+          <div class="level-block-name">Collection</div>
+          <div class="level-block-range">10–15 Hours</div>
+          <p class="level-block-desc">Silver gilded edges — real metallic silver on all four edges of the card. A standout work collectors would want.</p>
+        </div>
+        <div class="card-duo">
+          <div class="card-col">
+            <div class="tc-frame tf-collection">
+              <div class="tc-body front">
+                <div class="tc-art"><span class="tc-art-label">Your artwork</span></div>
+              </div>
+            </div>
+            <div class="card-side-label">Front</div>
+          </div>
+          <div class="card-col">
+            <div class="tc-frame tf-collection">
+              <div class="tc-body back">
+                <div class="tc-title">Wildflower</div>
+                <div class="tc-row"><span class="tc-lbl">Hours</span><span>12h</span></div>
+                <div class="tc-row"><span class="tc-lbl">Size</span><span>16 × 20&Prime;</span></div>
+                <div class="tc-row"><span class="tc-lbl">Medium</span><span>Oil</span></div>
+                <div class="tc-row"><span class="tc-lbl">Palette</span>
+                  <span class="tc-palette"><span style="background:#B4552D"></span><span style="background:#D9C49A"></span><span style="background:#3E7C59"></span></span>
+                </div>
+                <div class="tc-footer"><span class="tc-sig">Sydney B.</span><span class="tc-lbl">No. 004</span></div>
+                <div class="tc-brandline">CANVAS CARD</div>
+              </div>
+            </div>
+            <div class="card-side-label">Back</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MUSEUM PIECE -->
+      <div class="level-block museum">
+        <div class="level-block-head">
+          <div class="level-block-name">Museum Piece</div>
+          <div class="level-block-range">16+ Hours</div>
+          <p class="level-block-desc">Gold gilded edges — real metallic gold on all four edges of the card. A landmark work — the rarest grade earned by hours alone.</p>
+        </div>
+        <div class="card-duo">
+          <div class="card-col">
+            <div class="tc-frame tf-museum">
+              <div class="tc-body front">
+                <div class="tc-art"><span class="tc-art-label">Your artwork</span></div>
+              </div>
+            </div>
+            <div class="card-side-label">Front</div>
+          </div>
+          <div class="card-col">
+            <div class="tc-frame tf-museum">
+              <div class="tc-body back">
+                <div class="tc-title">Golden Hour</div>
+                <div class="tc-row"><span class="tc-lbl">Hours</span><span>18h</span></div>
+                <div class="tc-row"><span class="tc-lbl">Size</span><span>16 × 20&Prime;</span></div>
+                <div class="tc-row"><span class="tc-lbl">Medium</span><span>Acrylic</span></div>
+                <div class="tc-row"><span class="tc-lbl">Palette</span>
+                  <span class="tc-palette"><span style="background:#D9A441"></span><span style="background:#B4552D"></span><span style="background:#3E7C59"></span></span>
+                </div>
+                <div class="tc-footer"><span class="tc-sig">Sydney B.</span><span class="tc-lbl">No. 005</span></div>
+                <div class="tc-brandline">CANVAS CARD</div>
+              </div>
+            </div>
+            <div class="card-side-label">Back</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ONE OF ONE -->
+      <div class="level-block oneofone">
+        <div class="level-block-head">
+          <div class="level-block-name">One of One</div>
+          <div class="level-block-range">30+ Hours</div>
+          <p class="level-block-desc">A full silver card, front and back. Your art prints right on the silver, so the colors stay bright with a metallic shine. The chase tier.</p>
+        </div>
+        <div class="card-duo">
+          <div class="card-col">
+            <div class="tc-frame tf-oneofone">
+              <div class="tc-body front silverbody">
+                <div class="tc-art">
+                  <span class="tc-art-label">Your artwork</span>
+                  <span class="tc-seal on-art">1/1</span>
+                </div>
+              </div>
+            </div>
+            <div class="card-side-label">Front</div>
+          </div>
+          <div class="card-col">
+            <div class="tc-frame tf-oneofone">
+              <div class="tc-body back silverbody">
+                <div class="tc-title">The Masterwork</div>
+                <div class="tc-row"><span class="tc-lbl">Hours</span><span>32h</span></div>
+                <div class="tc-row"><span class="tc-lbl">Size</span><span>24 × 36&Prime;</span></div>
+                <div class="tc-row"><span class="tc-lbl">Medium</span><span>Oil</span></div>
+                <div class="tc-row"><span class="tc-lbl">Palette</span>
+                  <span class="tc-palette"><span style="background:#22242C"></span><span style="background:#8E92A0"></span><span style="background:#E8EAF0"></span></span>
+                </div>
+                <div class="tc-footer"><span class="tc-sig">Sydney B.</span><span class="tc-seal">1/1</span></div>
+                <div class="tc-brandline">CANVAS CARD</div>
+              </div>
+            </div>
+            <div class="card-side-label">Back</div>
+          </div>
+        </div>
+      </div>
+
+      <p class="card-showcase-note">Every card — same art, same story. The hours decide the finish.</p>
+    </div>
+  </section>
+
+  <!-- LEVELS -->
+  <section class="levels cc-section" id="levels">
+    <div class="cc-inner">
+      <div class="cc-eyebrow">The Six Levels</div>
+      <h2 class="cc-h2">Hours become <em>the frame.</em></h2>
+      <div class="level-list">
+        <div class="level-row">
+          <div class="mini-wrap"><div class="mini-card print"></div></div>
+          <div class="level-name">Print</div>
+          <div class="level-desc">Smooth matte finish. Where every collection begins.</div>
+          <div class="level-range">1–3h</div>
+        </div>
+        <div class="level-row">
+          <div class="mini-wrap"><div class="mini-card original"></div></div>
+          <div class="level-name">Original</div>
+          <div class="level-desc">Shiny gloss finish — a true finished work, one of a kind.</div>
+          <div class="level-range">4–6h</div>
+        </div>
+        <div class="level-row">
+          <div class="mini-wrap"><div class="mini-card exhibit"></div></div>
+          <div class="level-name">Exhibit</div>
+          <div class="level-desc">Holographic foil across the whole card that flashes rainbow light. A piece that belongs on a wall.</div>
+          <div class="level-range">7–9h</div>
+        </div>
+        <div class="level-row">
+          <div class="mini-wrap"><div class="mini-frame silver"><div class="mini-card"></div></div></div>
+          <div class="level-name">Collection</div>
+          <div class="level-desc">Silver gilded edges on all four sides. A standout work collectors would want.</div>
+          <div class="level-range">10–15h</div>
+        </div>
+        <div class="level-row museum">
+          <div class="mini-wrap"><div class="mini-frame gold"><div class="mini-card"></div></div></div>
+          <div class="level-name">Museum Piece</div>
+          <div class="level-desc">Gold gilded edges on all four sides. A landmark work — the rarest grade earned by hours alone.</div>
+          <div class="level-range">16h+</div>
+        </div>
+        <div class="level-row oneofone">
+          <div class="mini-wrap"><div class="mini-card oneofone"><span class="seal">1/1</span></div></div>
+          <div class="level-name">One of One</div>
+          <div class="level-desc">Full silver card front and back, with your art printed on the silver. The chase tier.</div>
+          <div class="level-range">30h+</div>
+        </div>
+      </div>
+      <p class="levels-note">Under an hour? Your card shows minutes instead — and starts at Print level.</p>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="cc-eyebrow">Join Early</div>
+    <h2 class="cc-h2">Ready to earn<br><em>your first frame?</em></h2>
+    <p>Join the waitlist and be first in line when the gallery opens.</p>
+    <a class="cc-btn cc-btn-primary" href="canvascard.html?v=6#waitlist">Join the Waitlist</a>
+  </section>
+
+  <footer class="cc-footer">
+    <div class="f-mark"><img src="cc-design/assets/canvas-card-mark.svg" alt=""/></div>
+    <div class="f-word">Canvas Card</div>
+    <p>Every hour counts · © 2026 Canvas Card</p>
+  </footer>
+
+  <div class="menu-overlay" id="menuOverlay"></div>
+  <aside class="menu-panel" id="menuPanel" aria-hidden="true">
+    <div class="menu-label">Menu</div>
+    <ul>
+      <li><a href="canvascard.html?v=6">Home</a></li>
+      <li><a href="how-it-works.html?v=6">How It Works</a></li>
+      <li><a href="packages.html?v=6">Packages</a></li>
+      <li><a href="levels.html?v=6">Levels</a></li>
+      <li><a href="merch.html?v=6">Merch</a></li>
+      <li><a href="canvascard-new-project.html?v=12">New Project</a></li>
+      <li><a href="canvascard-indigo.html?v=7">Talk to Indigo</a></li>
+    </ul>
+    <a href="canvascard.html?v=6#waitlist" class="menu-waitlist">Join the Waitlist</a>
+  </aside>
+  <script>
+    (function () {
+      var toggle = document.getElementById('menuToggle');
+      var panel = document.getElementById('menuPanel');
+      var overlay = document.getElementById('menuOverlay');
+      function setMenu(open) {
+        toggle.classList.toggle('open', open);
+        panel.classList.toggle('open', open);
+        overlay.classList.toggle('open', open);
+        toggle.setAttribute('aria-expanded', open);
+        toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        panel.setAttribute('aria-hidden', !open);
+      }
+      toggle.addEventListener('click', function () { setMenu(!panel.classList.contains('open')); });
+      overlay.addEventListener('click', function () { setMenu(false); });
+      panel.addEventListener('click', function (e) { if (e.target.tagName === 'A') setMenu(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+    })();
+  </script>
+<script src="cc-design/cc-cards.js?v=37"></script>
+<script>
+  // Render the level showcase with the live card component (same as real cards)
+  (function () {
+    var S = [
+      { title: 'First Light',    hours: 2,  size: '9 × 12″',  medium: 'Watercolor', palette: ['#E8C766','#8FB6D9','#C9B8E8'], cardNo: 1 },
+      { title: 'Blue Study',     hours: 5,  size: '11 × 14″', medium: 'Gouache',    palette: ['#3E5C7C','#8FB6D9','#EDE9E1'], cardNo: 2 },
+      { title: 'Night Garden',   hours: 8,  size: '12 × 16″', medium: 'Acrylic',    palette: ['#2E4C3E','#C9B8E8','#1E1C24'], cardNo: 3 },
+      { title: 'Wildflower',     hours: 12, size: '16 × 20″', medium: 'Oil',        palette: ['#B4552D','#D9C49A','#3E7C59'], cardNo: 4 },
+      { title: 'Golden Hour',    hours: 18, size: '16 × 20″', medium: 'Acrylic',    palette: ['#D9A441','#B4552D','#3E7C59'], cardNo: 5 },
+      { title: 'The Masterwork', hours: 32, size: '24 × 36″', medium: 'Oil',        palette: ['#22242C','#8E92A0','#E8EAF0'], cardNo: 6 }
+    ];
+    document.querySelectorAll('.level-block .card-duo').forEach(function (duo, k) {
+      var p = S[k]; if (!p) return;
+      p.signature = 'Sydney B.'; p.sessions = []; p.status = 'generated'; p.opened = true; // example cards: hours count as-is
+      var cols = duo.querySelectorAll('.card-col');
+      ['front', 'back'].forEach(function (side, j) {
+        var fr = cols[j] && cols[j].querySelector('.tc-frame');
+        if (fr) fr.outerHTML = CC.cardHTML(p, side);
+      });
+    });
+  })();
+</script>
+<script src="cc-design/auth-nav.js?v=10"></script>
+</body>
+</html>

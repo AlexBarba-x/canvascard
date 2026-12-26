@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<title>Foil Pack Concepts — Canvas Card</title>
+<link rel="icon" type="image/png" href="canvascard-icon.png"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&family=Caveat:wght@500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --night:#0f0e14; --wall:#17151d; --bone:#e8e5df; --bone-bright:#fdfcf9;
+  --lav:#cdbcf5; --neon:#b266ff; --rule:rgba(255,255,255,0.12);
+  --serif:'Cormorant Garamond',serif; --sans:'Jost',sans-serif; --script:'Caveat',cursive;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--night);color:var(--bone);font-family:var(--sans);padding:64px 28px 110px}
+.head{text-align:center;max-width:660px;margin:0 auto 64px}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--lav);margin-bottom:14px}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.2rem,5vw,3.2rem);color:var(--bone-bright);margin-bottom:14px}
+.head p{line-height:1.8;font-size:1.05rem}
+
+.board{display:flex;flex-wrap:wrap;gap:64px 48px;justify-content:center;max-width:1400px;margin:0 auto}
+.concept{display:flex;flex-direction:column;align-items:center;width:300px}
+.caption{margin-top:22px;text-align:center;max-width:280px}
+.caption .num{font-size:10px;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:var(--lav)}
+.caption h2{font-family:var(--serif);font-weight:500;font-size:1.5rem;color:var(--bone-bright);margin:6px 0 8px}
+.caption p{font-size:.85rem;line-height:1.7;color:rgba(232,229,223,.78)}
+
+/* ---- pouch base: 2.75 x 4.25 in → 276 x 426 ---- */
+.pouch{width:276px;height:426px;position:relative;border-radius:5px;overflow:hidden;
+  box-shadow:0 20px 50px rgba(0,0,0,.6), inset 0 0 0 1px rgba(255,255,255,.07)}
+.crimp{position:absolute;left:0;right:0;height:26px;z-index:5;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.10) 0 3px,rgba(0,0,0,.30) 3px 6px),
+             linear-gradient(180deg,rgba(255,255,255,.06),rgba(0,0,0,.25))}
+.crimp.top{top:0;border-bottom:1px solid rgba(255,255,255,.15)}
+.crimp.bottom{bottom:0;border-top:1px solid rgba(255,255,255,.15)}
+.face{position:absolute;inset:26px 0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:26px 22px}
+img{user-select:none}
+
+/* animated sheen sweep */
+.sheen::after{content:'';position:absolute;inset:-40%;z-index:4;pointer-events:none;
+  background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.10) 50%,transparent 58%);
+  animation:sweep 6s ease-in-out infinite;mix-blend-mode:screen}
+@keyframes sweep{0%,100%{transform:translateX(-30%)}50%{transform:translateX(30%)}}
+
+.microtag{font-size:8px;font-weight:600;letter-spacing:.36em;text-transform:uppercase}
+
+/* ===== 1 · GALLERY SILVER ===== */
+.silver{background:
+  radial-gradient(120% 80% at 30% 12%,rgba(255,255,255,.28),transparent 45%),
+  linear-gradient(115deg,#b9bcc6 0%,#e6e8ee 16%,#9ca0ae 34%,#dfe2ea 52%,#a7abb8 68%,#e2e4ec 84%,#9298a6 100%)}
+.silver::before{content:'';position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.08) 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
+.silver .face{color:#2a2833}
+.silver .logo{width:96px;margin-top:56px;filter:drop-shadow(0 1px 4px rgba(0,0,0,.35))}
+.silver .tag{margin-top:auto;margin-bottom:16px;border:1px solid rgba(32,30,39,.45);padding:9px 14px;text-align:left;background:rgba(253,252,249,.4)}
+.silver .tag .t1{font-family:var(--serif);font-size:.95rem;color:#201e27}
+.silver .tag .t2{font-size:8px;letter-spacing:.22em;text-transform:uppercase;color:#4a4754;margin-top:3px}
+.silver .foot{font-size:8px;letter-spacing:.4em;text-transform:uppercase;color:#3a3742}
+
+/* ===== 2 · MIDNIGHT ===== */
+.midnight{background:
+  radial-gradient(110% 70% at 70% 20%,rgba(255,255,255,.05),transparent 50%),
+  linear-gradient(120deg,#111017 0%,#1c1a24 30%,#131119 55%,#1f1c28 80%,#100f15 100%)}
+.midnight .stripe{position:absolute;left:0;right:0;top:26px;height:3px;background:linear-gradient(90deg,transparent,var(--lav),transparent);z-index:6;opacity:.85}
+.midnight .stripe.b{top:auto;bottom:26px}
+.midnight .emboss{width:130px;margin-top:64px;opacity:.9;
+  filter:grayscale(1) brightness(.32) contrast(1.1) drop-shadow(0 1px 0 rgba(255,255,255,.10)) drop-shadow(0 -1px 1px rgba(0,0,0,.9))}
+.midnight .word{margin-top:20px;font-family:var(--serif);font-size:1.05rem;letter-spacing:.34em;text-transform:uppercase;color:rgba(253,252,249,.16);text-shadow:0 1px 0 rgba(255,255,255,.06),0 -1px 1px rgba(0,0,0,.8)}
+.midnight .foot{margin-top:auto;color:rgba(205,188,245,.55)}
+
+/* ===== 3 · LAVENDER WASH ===== */
+.wash{background:
+  radial-gradient(90% 60% at 12% 6%,rgba(205,188,245,.55),transparent 55%),
+  radial-gradient(70% 45% at 92% 96%,rgba(178,102,255,.28),transparent 60%),
+  linear-gradient(160deg,#8f7fb8 0%,#5d5378 26%,#332f42 58%,#1b1923 100%)}
+.wash::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:overlay;
+  background:
+   radial-gradient(40px 14px at 18% 10%,rgba(255,255,255,.5),transparent 70%),
+   radial-gradient(60px 20px at 8% 16%,rgba(255,255,255,.3),transparent 70%),
+   radial-gradient(50px 16px at 88% 92%,rgba(205,188,245,.5),transparent 70%),
+   radial-gradient(34px 12px at 80% 86%,rgba(255,255,255,.25),transparent 70%)}
+.wash .logo{width:150px;margin-top:64px;filter:brightness(0) invert(.97) sepia(.06) drop-shadow(0 2px 8px rgba(0,0,0,.4))}
+.wash .tagline{margin-top:20px;font-family:var(--serif);font-style:italic;font-size:1.05rem;color:var(--bone-bright)}
+.wash .foot{margin-top:auto;color:rgba(253,252,249,.7)}
+
+/* ===== 4 · CANVAS TEXTURE ===== */
+.canvas{background:
+  repeating-linear-gradient(0deg,rgba(0,0,0,.045) 0 1px,transparent 1px 3px),
+  repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 1px,transparent 1px 3px),
+  linear-gradient(150deg,#efece4 0%,#e2ddd1 48%,#eae6dc 100%)}
+.canvas .crimp{background:repeating-linear-gradient(90deg,rgba(0,0,0,.10) 0 3px,rgba(255,255,255,.25) 3px 6px),linear-gradient(180deg,#d9d4c8,#c9c4b6)}
+.canvas .twine{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+   linear-gradient(to bottom right,transparent calc(50% - 1px),#8a7f6b calc(50% - 1px),#8a7f6b calc(50% + 1px),transparent calc(50% + 1px)),
+   linear-gradient(to bottom left,transparent calc(50% - 1px),#8a7f6b calc(50% - 1px),#8a7f6b calc(50% + 1px),transparent calc(50% + 1px));
+  opacity:.5}
+.canvas .knot{position:absolute;left:50%;top:50%;width:14px;height:14px;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 35% 35%,#a4977f,#6f6552);z-index:2;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.canvas .face{z-index:3}
+.canvas .logo{width:120px;margin-top:40px;filter:brightness(0) opacity(.82)}
+.canvas .label{margin-top:auto;margin-bottom:8px;background:rgba(253,252,249,.85);border:1px solid #b8b0a0;padding:8px 16px}
+.canvas .label .t1{font-family:var(--script);font-size:1.1rem;color:#33302a}
+.canvas .label .t2{font-size:7px;letter-spacing:.3em;text-transform:uppercase;color:#6f6552;margin-top:2px}
+
+/* ===== 5 · SPOTLIGHT ===== */
+.spot{background:
+  radial-gradient(60% 42% at 50% 42%,rgba(205,188,245,.30),rgba(178,102,255,.10) 45%,transparent 68%),
+  linear-gradient(120deg,#14121b 0%,#1d1a26 40%,#12101a 70%,#1a1723 100%)}
+.spot .beam{position:absolute;left:50%;top:0;width:150px;height:230px;transform:translateX(-50%);
+  background:linear-gradient(180deg,rgba(253,252,249,.10),transparent 85%);
+  clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);z-index:1;pointer-events:none}
+.spot .face{z-index:2}
+.spot .icon{width:150px;margin-top:36px;filter:drop-shadow(0 0 18px rgba(178,102,255,.55)) drop-shadow(0 0 46px rgba(178,102,255,.25))}
+.spot .word{margin-top:18px;font-family:var(--serif);font-size:1.3rem;letter-spacing:.2em;text-transform:uppercase;color:var(--bone-bright)}
+.spot .foot{margin-top:auto;color:rgba(232,229,223,.55)}
+
+/* ===== 6 · SIGNATURE STRIP ===== */
+.sig{background:linear-gradient(120deg,#1c1a24 0%,#2b2834 45%,#191722 100%)}
+.sig .face{padding:0}
+.sig .upper{flex:2.05;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px}
+.sig .upper .logo{width:140px;filter:drop-shadow(0 0 10px rgba(178,102,255,.35))}
+.sig .upper .tagline{font-family:var(--serif);font-style:italic;font-size:1rem;color:var(--lav)}
+.sig .lower{flex:1;width:100%;background:linear-gradient(150deg,#f2efe8,#e4dfd4);color:#2a2833;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px 24px;border-top:2px solid var(--lav)}
+.sig .sigline{width:82%;border-bottom:1px solid #55515f;position:relative;height:26px}
+.sig .sigline span{position:absolute;left:2px;bottom:2px;font-family:var(--script);font-size:1.25rem;color:#4a4455;transform:rotate(-2deg)}
+.sig .no{font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:#55515f}
+.sig .no b{font-family:var(--serif);font-weight:600;letter-spacing:.1em}
+
+/* ===== SHARED BACK ===== */
+.backp{background:
+  radial-gradient(110% 70% at 70% 15%,rgba(255,255,255,.06),transparent 50%),
+  linear-gradient(120deg,#1a1822 0%,#26232f 35%,#171520 65%,#221f2b 100%)}
+.backp .icon{width:44px;margin-top:20px;filter:drop-shadow(0 0 8px rgba(178,102,255,.4))}
+.backp h3{font-family:var(--serif);font-weight:500;font-size:1.15rem;color:var(--bone-bright);margin-top:12px}
+.backp .copy{font-size:.72rem;line-height:1.75;color:rgba(232,229,223,.8);max-width:200px;margin-top:8px}
+.backp .rules{width:100%;margin-top:16px;border-top:1px solid var(--rule);padding-top:10px;text-align:left}
+.backp .rules div{display:flex;justify-content:space-between;font-size:.62rem;letter-spacing:.06em;padding:4px 2px;color:rgba(232,229,223,.75)}
+.backp .rules div span:last-child{color:var(--bone-bright)}
+.backp .barcode{margin-top:auto;width:110px;height:26px;opacity:.75;
+  background:repeating-linear-gradient(90deg,#dcd9e2 0 2px,transparent 2px 4px,#dcd9e2 4px 5px,transparent 5px 8px)}
+.backp .bc-num{font-size:7px;letter-spacing:.3em;color:rgba(232,229,223,.6);margin-top:5px}
+
+.back-note{margin-top:22px;text-align:center;max-width:280px}
+.footer-note{max-width:720px;margin:80px auto 0;text-align:center;font-size:.82rem;color:rgba(232,229,223,.55);line-height:1.8}
+@media (max-width:720px){.board{gap:56px 32px}}
+</style>
+  <link rel="manifest" href="manifest.webmanifest"/>
+  <meta name="theme-color" content="#201E27"/>
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="apple-mobile-web-app-title" content="Canvas Card"/>
+</head>
+<body>
+
+<div class="head">
+  <div class="eyebrow">Design Board · Internal</div>
+  <h1>Foil Pack Concepts</h1>
+  <p>Six directions for the sealed foil pouch — pick a direction. All builds center on the Canvas Card easel mark; shown at 2.75 × 4.25 in proportions with heat-crimp seals.</p>
+  <p style="margin-top:14px;font-size:.9rem;color:var(--lav);border:1px solid var(--lav);border-radius:999px;display:inline-block;padding:8px 20px">Direction chosen: <strong>Silver — Simple</strong> (centered mark, soft glow, blank back) — see <a href="foil-pack.html" style="color:var(--bone-bright)">foil-pack.html</a></p>
+</div>
+
+<div class="board">
+
+  <div class="concept">
+    <div class="pouch silver sheen">
+      <div class="crimp top"></div>
+      <div class="face">
+        <img class="logo" src="canvascard-icon.png" alt="Canvas Card mark"/>
+        <div class="tag">
+          <div class="t1">Canvas Card — Collector Pack</div>
+          <div class="t2">Original works · Graded by the hour</div>
+        </div>
+        <div class="foot">Every hour counts</div>
+      </div>
+      <div class="crimp bottom"></div>
+    </div>
+    <div class="caption">
+      <div class="num">Concept 01</div>
+      <h2>Gallery Silver</h2>
+      <p>Brushed silver foil, small centered mark, and a museum wall-tag label. Maximum negative space — the pack as a plinth.</p>
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="pouch midnight sheen">
+      <div class="crimp top"></div>
+      <div class="stripe"></div>
+      <div class="face">
+        <img class="emboss" src="canvascard-icon.png" alt=""/>
+        <div class="word">Canvas Card</div>
+        <div class="foot microtag">Every hour counts</div>
+      </div>
+      <div class="stripe b"></div>
+      <div class="crimp bottom"></div>
+    </div>
+    <div class="caption">
+      <div class="num">Concept 02</div>
+      <h2>Midnight</h2>
+      <p>Near-black matte foil with the logo blind-embossed tone-on-tone; a single thin lavender stripe at each crimp is the only color.</p>
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="pouch wash sheen">
+      <div class="crimp top"></div>
+      <div class="face">
+        <img class="logo" src="canvascard-icon.png" alt="Canvas Card mark"/>
+        <div class="tagline">Every hour counts.</div>
+        <div class="foot microtag">Canvas Card</div>
+      </div>
+      <div class="crimp bottom"></div>
+    </div>
+    <div class="caption">
+      <div class="num">Concept 03</div>
+      <h2>Lavender Wash</h2>
+      <p>Lavender-to-charcoal gradient foil with painterly wash flares in the corners, echoing the card faces; mark reversed out in bone.</p>
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="pouch canvas">
+      <div class="crimp top"></div>
+      <div class="twine"></div><div class="knot"></div>
+      <div class="face">
+        <img class="logo" src="canvascard-icon.png" alt="Canvas Card mark"/>
+        <div class="label">
+          <div class="t1">Canvas Card</div>
+          <div class="t2">Wrapped by hand · Every hour counts</div>
+        </div>
+      </div>
+      <div class="crimp bottom"></div>
+    </div>
+    <div class="caption">
+      <div class="num">Concept 04</div>
+      <h2>Canvas Texture</h2>
+      <p>Bone raw-canvas texture with a printed twine cross and hand-script label — the pack reads as a small wrapped artwork.</p>
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="pouch spot sheen">
+      <div class="crimp top"></div>
+      <div class="beam"></div>
+      <div class="face">
+        <img class="icon" src="canvascard-icon.png" alt="Canvas Card mark"/>
+        <div class="word">Canvas Card</div>
+        <div class="foot microtag">Every hour counts</div>
+      </div>
+      <div class="crimp bottom"></div>
+    </div>
+    <div class="caption">
+      <div class="num">Concept 05</div>
+      <h2>Spotlight</h2>
+      <p>Dark foil with a radial sheen and light beam trained on an enlarged, glowing easel mark — a gallery spotlight moment.</p>
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="pouch sig sheen">
+      <div class="crimp top"></div>
+      <div class="face">
+        <div class="upper">
+          <img class="logo" src="canvascard-icon.png" alt="Canvas Card mark"/>
+          <div class="tagline">Every hour counts.</div>
+        </div>
+        <div class="lower">
+          <div class="sigline"><span>Sydney</span></div>
+          <div class="no">Artist Signature · <b>No. ____ / ____</b></div>
+        </div>
+      </div>
+      <div class="crimp bottom"></div>
+    </div>
+    <div class="caption">
+      <div class="num">Concept 06</div>
+      <h2>Signature Strip</h2>
+      <p>Charcoal foil above, printed bone strip below with a real signature line and edition number — mirrors the card numbering.</p>
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="pouch backp">
+      <div class="crimp top"></div>
+      <div class="face">
+        <img class="icon" src="canvascard-icon.png" alt=""/>
+        <h3>Your hours, held in hand.</h3>
+        <p class="copy">Museum-grade printed cards of original artwork, graded by real painting hours. Handle by the edges; sleeve immediately.</p>
+        <div class="rules">
+          <div><span>Card size</span><span>2.5" × 3.5"</span></div>
+          <div><span>Contents</span><span>Cards + COA</span></div>
+          <div><span>Care</span><span>Keep cool · no direct sun</span></div>
+        </div>
+        <div class="barcode"></div>
+        <div class="bc-num">0 000000 000000</div>
+      </div>
+      <div class="crimp bottom"></div>
+    </div>
+    <div class="caption back-note">
+      <div class="num">Shared</div>
+      <h2>Back — All Concepts</h2>
+      <p>One back design across every direction: brand copy, care table, barcode zone, small mark.</p>
+    </div>
+  </div>
+
+</div>
+
+<p class="footer-note">Design board for direction review — not linked from site navigation.<br/>© 2026 Canvas Card · Every hour counts.</p>
+
+</body>
+</html>

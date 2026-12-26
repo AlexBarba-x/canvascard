@@ -1,0 +1,30 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>One of One on silver</title></head><body style="margin:0;background:#1f1c26;padding:14px"><style>
+.w{font-family:-apple-system,Helvetica,Arial,sans-serif;color:#eee;padding:6px 2px 12px}
+.n{color:#aaa;font-size:13px;margin:0 0 16px;line-height:1.5}
+.g{display:flex;flex-wrap:wrap;gap:26px;justify-content:center}
+.it{text-align:center}
+.c{--mx:30%;--my:20%;position:relative;width:200px;aspect-ratio:750/1050;border-radius:10px;overflow:hidden;box-shadow:0 12px 28px rgba(0,0,0,.45);transform:perspective(700px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transition:transform .12s ease-out;cursor:pointer;background:#fff}
+.c img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.c .foil{position:absolute;inset:0;background:linear-gradient(125deg,#9da2ae 0%,#eef0f4 20%,#a9aebb 40%,#ffffff 52%,#a3a8b5 70%,#e3e5ec 100%);background-size:220% 220%;background-position:var(--mx) var(--my)}
+.c.onfoil img{mix-blend-mode:multiply}
+.c.onfoil::after{content:'';position:absolute;inset:-20%;pointer-events:none;mix-blend-mode:screen;
+ background:radial-gradient(circle at var(--mx) var(--my),rgba(255,255,255,.55),transparent 35%),linear-gradient(115deg,transparent 40%,rgba(255,255,255,.22) 50%,transparent 60%);background-size:100% 100%,250% 250%;background-position:0 0,var(--mx) 0}
+.t{margin-top:12px;font-weight:600;font-size:14px}
+.d{font-size:12px;color:#aaa;max-width:210px;margin:3px auto 0;line-height:1.4}
+.tag{display:inline-block;margin-top:6px;font-size:11px;padding:2px 9px;border-radius:999px;background:rgba(80,200,120,.18);color:#5fd38a;font-weight:600}
+</style>
+<div class="w">
+<p class="n">Move your mouse over a card, or tap it, to tilt it. On real silver foil, the colors print right on top of the silver, so your art stays fully visible and the silver shines through, brightest in the light areas. This is a screen preview; the real foil is shinier.</p>
+<div class="g">
+ <div class="it"><div class="c"><img src="front.jpg"></div><div class="t">Regular print</div><div class="d">Normal card, for comparison</div></div>
+ <div class="it"><div class="c onfoil"><div class="foil"></div><img src="front.jpg"></div><div class="t">One of One front: on silver</div><div class="d">Art and colors visible, with a silver shine over everything</div><span class="tag">MPC website ✓</span></div>
+ <div class="it"><div class="c onfoil"><div class="foil"></div><img src="back.jpg"></div><div class="t">One of One back: on silver</div><div class="d">Full silver, with the black text printed on top</div><span class="tag">MPC website ✓</span></div>
+</div></div>
+<script>
+document.querySelectorAll('.c').forEach(function(c){
+ c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+  c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%');c.style.setProperty('--ry',(x-.5)*18+'deg');c.style.setProperty('--rx',(.5-y)*14+'deg');c.dataset.h=1});
+ c.addEventListener('pointerleave',function(){c.style.setProperty('--ry','0deg');c.style.setProperty('--rx','0deg');delete c.dataset.h});
+});
+var t=0;(function l(){t+=.012;document.querySelectorAll('.c:not([data-h])').forEach(function(c){c.style.setProperty('--mx',(50+40*Math.sin(t))+'%');c.style.setProperty('--my',(35+25*Math.cos(t*.8))+'%')});requestAnimationFrame(l)})();
+</script></body></html>

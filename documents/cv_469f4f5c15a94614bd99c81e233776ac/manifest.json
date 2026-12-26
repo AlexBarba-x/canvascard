@@ -1,0 +1,12 @@
+{
+  "id": "cv_469f4f5c15a94614bd99c81e233776ac",
+  "kind": "html_bundle",
+  "title": "Card finishes on a blank card",
+  "surface": "assistant_message",
+  "retentionScope": "1f6bdd70d620c5380d67305d610e43d451efbab14aceba1ab2a368943f7a97fa",
+  "cspSandbox": "scripts",
+  "createdAt": "2026-11-02T22:32:24.722Z",
+  "entryUrl": "/__openclaw__/canvas/documents/cv_469f4f5c15a94614bd99c81e233776ac/index.html",
+  "localEntrypoint": "index.html",
+  "assets": []
+}

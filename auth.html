@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <title>Log In or Sign Up — Canvas Card</title>
+  <meta name="description" content="Create your Canvas Card account and start turning your art into collectible trading cards." />
+  <link rel="canonical" href="https://canvascard.ai/auth.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Canvas Card" />
+  <meta property="og:title" content="Log In or Sign Up — Canvas Card" />
+  <meta property="og:description" content="Create your Canvas Card account and start turning your art into collectible trading cards." />
+  <meta property="og:url" content="https://canvascard.ai/auth.html" />
+  <meta property="og:image" content="https://canvascard.ai/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Canvas Card — your art turned into collectible trading cards" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Log In or Sign Up — Canvas Card" />
+  <meta name="twitter:description" content="Create your Canvas Card account and start turning your art into collectible trading cards." />
+  <meta name="twitter:image" content="https://canvascard.ai/og-image.jpg" />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/png" href="canvascard-icon.png"/>
+  <link rel="stylesheet" href="cc-design/cc.css?v=13"/>
+  <style>
+    .auth-wrap {
+      min-height: calc(100vh - 220px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 80px 24px;
+    }
+    .auth-card {
+      width: 100%; max-width: 460px;
+      background: var(--cc-wall); border: 1px solid var(--cc-rule);
+      border-radius: var(--radius-card); padding: 40px 36px;
+      box-shadow: var(--shadow-card);
+    }
+    .auth-card h1 {
+      font-family: var(--font-serif); font-weight: 500; font-size: 2rem;
+      color: var(--cc-bone-bright); text-align: center; margin-bottom: 8px;
+    }
+    .auth-sub {
+      text-align: center; font-family: var(--font-sans); font-size: 0.95rem;
+      color: var(--cc-bone); margin-bottom: 30px; line-height: 1.7;
+    }
+    .auth-tabs {
+      display: flex; border: 1px solid var(--cc-rule-lt); border-radius: var(--radius-chip);
+      overflow: hidden; margin-bottom: 30px;
+    }
+    .auth-tab {
+      flex: 1; padding: 12px; text-align: center; cursor: pointer;
+      font-family: var(--font-sans); font-size: 12px; font-weight: 600;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--cc-bone); background: transparent; border: none;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .auth-tab.active { background: var(--cc-bone); color: #22212B; }
+    .auth-form { display: none; }
+    .auth-form.active { display: block; }
+    .auth-form .field { margin-bottom: 18px; }
+    .auth-form .field label { color: var(--cc-bone); font-size: 12px; }
+    .auth-form .field input, .auth-form .field select {
+      font-size: 1rem; color: var(--cc-bone-bright); width: 100%;
+    }
+    .survey-head {
+      margin: 28px 0 16px; padding-top: 22px; border-top: 1px solid var(--cc-rule);
+      font-family: var(--font-sans); font-size: 11px; font-weight: 600;
+      letter-spacing: 0.24em; text-transform: uppercase; color: var(--cc-lavender);
+    }
+    .survey-note {
+      font-family: var(--font-sans); font-size: 0.85rem; color: var(--cc-bone);
+      line-height: 1.7; margin-bottom: 18px;
+    }
+    .auth-btn {
+      width: 100%; margin-top: 8px; border: none; cursor: pointer;
+      background: var(--cc-bone); color: #22212B;
+      font-family: var(--font-sans); font-size: 13px; font-weight: 600;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      padding: 15px; border-radius: var(--radius-chip);
+      transition: background 0.2s ease;
+    }
+    .auth-btn:hover { background: var(--cc-lavender); }
+    .auth-error {
+      display: none; margin-top: 16px; padding: 12px 16px;
+      background: rgba(180,85,45,0.15); border-left: 2px solid #B4552D;
+      font-family: var(--font-sans); font-size: 0.85rem; color: #E8A98F; line-height: 1.6;
+    }
+    .auth-error.active { display: block; }
+    .auth-success {
+      display: none; margin-top: 16px; padding: 12px 16px;
+      background: rgba(62,124,89,0.15); border-left: 2px solid #3E7C59;
+      font-family: var(--font-sans); font-size: 0.85rem; color: #9FD4B6; line-height: 1.6;
+    }
+    .auth-success.active { display: block; }
+      .agree { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0 4px; font-size: 0.86rem; line-height: 1.5; color: var(--cc-bone-bright, #e9e4f0); text-align: left; cursor: pointer; }
+    .agree input { margin-top: 3px; accent-color: var(--cc-lavender, #c9b8e8); }
+    .agree a { color: var(--cc-lavender, #c9b8e8); }
+    .parent-box { margin-top: 18px; padding: 14px 16px; border: 1px solid rgba(201,184,232,0.3); border-radius: 12px; }
+    .pw-wrap { position: relative; } .pw-wrap input { padding-right: 70px; }
+    .eye { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: none; border: none; color: #cdbcf5; font: inherit; font-size: 0.85rem; cursor: pointer; padding: 6px; }
+</style>
+  <link rel="manifest" href="manifest.webmanifest"/>
+  <meta name="theme-color" content="#201E27"/>
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="apple-mobile-web-app-title" content="Canvas Card"/>
+</head>
+<body>
+
+  <nav class="cc-nav">
+    <a class="cc-brand" href="canvascard.html?v=6">
+      <img class="cc-glow-logo" src="canvascard-icon.png" alt="Canvas Card"/>
+    </a>
+    <div class="nav-right">
+      <a href="canvascard.html?v=6#waitlist" class="cc-btn cc-btn-primary">Join the Waitlist</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="menuPanel">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <h1>Welcome to the gallery.</h1>
+      <p class="auth-sub">Log in to your studio, or create an account to start earning your first frame.</p>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabLogin" type="button">Log In</button>
+        <button class="auth-tab" id="tabSignup" type="button">Sign Up</button>
+      </div>
+
+      <!-- LOG IN -->
+      <form class="auth-form active" id="loginForm">
+        <div class="field">
+          <label>Email</label>
+          <input type="email" id="liEmail" placeholder="you@example.com" required />
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <div class="pw-wrap"><input type="password" id="liPass" placeholder="••••••••" required /><button type="button" class="eye" data-for="liPass">Show</button></div>
+        </div>
+        <button class="auth-btn" type="submit">Log In</button>
+        <div class="auth-error" id="liError"></div>
+      </form>
+
+      <!-- SIGN UP -->
+      <form class="auth-form" id="signupForm">
+        <div class="field">
+          <label>Artist Name</label>
+          <input type="text" id="suName" placeholder="e.g. Sydney B." required />
+        </div>
+        <div class="field">
+          <label>Email</label>
+          <input type="email" id="suEmail" placeholder="you@example.com" required />
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <div class="pw-wrap"><input type="password" id="suPass" placeholder="At least 6 characters" minlength="6" required /><button type="button" class="eye" data-for="suPass">Show</button></div>
+        </div>
+
+        <div class="survey-head">Tune Your Grading Scale</div>
+        <p class="survey-note">Two quick questions — your answers personalize how fast you climb the six levels. Beginners climb faster; seasoned artists earn their grades.</p>
+        <div class="field">
+          <label>Your Age</label>
+          <select id="suAge" required>
+            <option value="" disabled selected>Select…</option>
+            <option>Under 13</option>
+            <option>13–17</option>
+            <option>18–24</option>
+            <option>25–39</option>
+            <option>40+</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>How long have you been making art?</label>
+          <select id="suExp" required>
+            <option value="" disabled selected>Select…</option>
+            <option>Just getting started</option>
+            <option>Under 1 year</option>
+            <option>1–3 years</option>
+            <option>3–7 years</option>
+            <option>7+ years</option>
+          </select>
+        </div>
+        <div class="parent-box" id="parentBox" hidden>
+          <div class="survey-head">Parent or Guardian</div>
+          <p class="survey-note">Artists under 13 need a parent or guardian to set up their account.</p>
+          <div class="field">
+            <label>Parent or guardian's email</label>
+            <input type="email" id="suParentEmail" placeholder="parent@example.com" />
+          </div>
+          <label class="agree"><input type="checkbox" id="suParentOk" /><span>I'm this artist's parent or guardian, I'm setting up this account for them, and I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a> on their behalf.</span></label>
+        </div>
+        <label class="agree"><input type="checkbox" id="suAgree" required /><span>I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms &amp; Community Rules</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>. My art is my own — no AI-generated art. I understand that photos I upload and messages I send to Indigo are checked by our AI provider, Anthropic, as explained in the Privacy Policy.</span></label>
+        <button class="auth-btn" type="submit">Create Account</button>
+        <div class="auth-error" id="suError"></div>
+        <div class="auth-success" id="suSuccess"></div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="cc-footer">
+    <div class="f-mark"><img src="cc-design/assets/canvas-card-mark.svg" alt=""/></div>
+    <div class="f-word">Canvas Card</div>
+    <p>Every hour counts · © 2026 Canvas Card</p>
+  </footer>
+
+  <div class="menu-overlay" id="menuOverlay"></div>
+  <aside class="menu-panel" id="menuPanel" aria-hidden="true">
+    <div class="menu-label">Menu</div>
+    <ul>
+      <li><a href="canvascard.html?v=6">Home</a></li>
+      <li><a href="how-it-works.html?v=6">How It Works</a></li>
+      <li><a href="packages.html?v=6">Packages</a></li>
+      <li><a href="levels.html?v=6">Levels</a></li>
+      <li><a href="merch.html?v=6">Merch</a></li>
+      <li><a href="canvascard-new-project.html?v=12">New Project</a></li>
+      <li><a href="canvascard-indigo.html?v=7">Talk to Indigo</a></li>
+    </ul>
+    <a href="canvascard.html?v=6#waitlist" class="menu-waitlist">Join the Waitlist</a>
+  </aside>
+
+  <script>
+  Array.prototype.forEach.call(document.querySelectorAll('.eye'), function (b) {
+    b.addEventListener('click', function () { var i = document.getElementById(b.getAttribute('data-for')); var show = i.type === 'password'; i.type = show ? 'text' : 'password'; b.textContent = show ? 'Hide' : 'Show'; });
+  });
+</script>
+<script src="cc-design/auth-nav.js?v=10"></script>
+  <script>
+    (function () {
+      var toggle = document.getElementById('menuToggle');
+      var panel = document.getElementById('menuPanel');
+      var overlay = document.getElementById('menuOverlay');
+      function setMenu(open) {
+        toggle.classList.toggle('open', open);
+        panel.classList.toggle('open', open);
+        overlay.classList.toggle('open', open);
+        toggle.setAttribute('aria-expanded', open);
+        panel.setAttribute('aria-hidden', !open);
+      }
+      toggle.addEventListener('click', function () { setMenu(!panel.classList.contains('open')); });
+      overlay.addEventListener('click', function () { setMenu(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+    })();
+
+    (function () {
+      var tabLogin = document.getElementById('tabLogin');
+      var tabSignup = document.getElementById('tabSignup');
+      var loginForm = document.getElementById('loginForm');
+      var signupForm = document.getElementById('signupForm');
+
+      function show(which) {
+        var login = which === 'login';
+        tabLogin.classList.toggle('active', login);
+        tabSignup.classList.toggle('active', !login);
+        loginForm.classList.toggle('active', login);
+        signupForm.classList.toggle('active', !login);
+      }
+      tabLogin.addEventListener('click', function () { show('login'); });
+      tabSignup.addEventListener('click', function () { show('signup'); });
+      if (location.hash === '#signup') show('signup');
+      document.getElementById('suAge').addEventListener('change', function () {
+        document.getElementById('parentBox').hidden = this.value !== 'Under 13';
+      });
+
+      function getUsers() { try { return JSON.parse(localStorage.getItem('cc_users') || '{}'); } catch (e) { return {}; } }
+      function saveUsers(u) { localStorage.setItem('cc_users', JSON.stringify(u)); }
+      // Old prototype hash, kept only to upgrade existing accounts on their next login
+      function legacyHash(s) { var h = 0; for (var i = 0; i < s.length; i++) { h = ((h << 5) - h + s.charCodeAt(i)) | 0; } return String(h); }
+      // Real password hashing: PBKDF2-SHA256, random salt per account, 210k rounds.
+      // Accounts stay on this device only; the password itself is never stored.
+      var ITER = 210000;
+      function b64(buf) { return btoa(String.fromCharCode.apply(null, new Uint8Array(buf))); }
+      function unb64(s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); }
+      function derive(pass, salt, iter) {
+        return crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveBits'])
+          .then(function (k) { return crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: salt, iterations: iter }, k, 256); });
+      }
+      function makeHash(pass) {
+        if (!window.crypto || !crypto.subtle) return Promise.resolve(legacyHash(pass));
+        var salt = crypto.getRandomValues(new Uint8Array(16));
+        return derive(pass, salt, ITER).then(function (bits) { return 'pbkdf2$' + ITER + '$' + b64(salt) + '$' + b64(bits); });
+      }
+      function checkHash(pass, stored) {
+        stored = String(stored || '');
+        if (stored.indexOf('pbkdf2$') !== 0) return Promise.resolve(stored === legacyHash(pass));
+        if (!window.crypto || !crypto.subtle) return Promise.resolve(false);
+        var parts = stored.split('$');
+        return derive(pass, unb64(parts[2]), parseInt(parts[1], 10)).then(function (bits) {
+          var a = b64(bits), b = parts[3];
+          if (a.length !== b.length) return false;
+          var diff = 0; for (var i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+          return diff === 0;
+        });
+      }
+
+      signupForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var err = document.getElementById('suError');
+        var ok = document.getElementById('suSuccess');
+        err.classList.remove('active'); ok.classList.remove('active');
+        var email = document.getElementById('suEmail').value.trim().toLowerCase();
+        var under13 = document.getElementById('suAge').value === 'Under 13';
+        var parentEmail = document.getElementById('suParentEmail').value.trim().toLowerCase();
+        if (!document.getElementById('suAgree').checked) {
+          err.textContent = 'Please agree to the Terms and Privacy Policy to continue.'; err.classList.add('active'); return;
+        }
+        if (under13 && (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(parentEmail) || !document.getElementById('suParentOk').checked)) {
+          err.textContent = 'Artists under 13 need a parent or guardian to add their email and agree for them.'; err.classList.add('active'); return;
+        }
+        var users = getUsers();
+        if (users[email]) {
+          err.textContent = 'An account with that email already exists — try logging in instead.';
+          err.classList.add('active');
+          return;
+        }
+        makeHash(document.getElementById('suPass').value).then(function (ph) {
+          users = getUsers();
+          if (users[email]) { err.textContent = 'An account with that email already exists — try logging in instead.'; err.classList.add('active'); return; }
+          users[email] = {
+            name: document.getElementById('suName').value.trim(),
+            email: email,
+            pass: ph,
+            age: document.getElementById('suAge').value,
+            experience: document.getElementById('suExp').value,
+            agreedTerms: new Date().toISOString(),
+            parentEmail: under13 ? parentEmail : undefined,
+            parentConsent: under13 ? new Date().toISOString() : undefined,
+            created: new Date().toISOString(),
+            projects: []
+          };
+          saveUsers(users);
+          localStorage.setItem('cc_session', email);
+          ok.textContent = 'Account created! Welcome to the gallery, ' + users[email].name + '. Taking you to your studio…';
+          ok.classList.add('active');
+          setTimeout(function () { location.href = 'canvascard-new-project.html?v=12'; }, 1200);
+        });
+      });
+
+      loginForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var err = document.getElementById('liError');
+        err.classList.remove('active');
+        var email = document.getElementById('liEmail').value.trim().toLowerCase();
+        var pass = document.getElementById('liPass').value;
+        var users = getUsers();
+        var u = users[email];
+        var fail = function () {
+          err.textContent = 'Email or password doesn\u2019t match. Try again, or sign up if you\u2019re new.';
+          err.classList.add('active');
+        };
+        if (!u) return fail();
+        checkHash(pass, u.pass).then(function (ok) {
+          if (!ok) return fail();
+          var go = function () { localStorage.setItem('cc_session', email); location.href = 'canvascard-new-project.html?v=12'; };
+          // upgrade old prototype hashes to real ones on login
+          if (String(u.pass).indexOf('pbkdf2$') !== 0 && window.crypto && crypto.subtle) {
+            makeHash(pass).then(function (ph) { var all = getUsers(); if (all[email]) { all[email].pass = ph; saveUsers(all); } go(); });
+          } else go();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

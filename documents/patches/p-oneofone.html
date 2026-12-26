@@ -1,0 +1,47 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:'CG';src:url(/cc-design/fonts/cormorantgaramond-500-normal-latin.woff2) format('woff2')}
+body{margin:0;width:620px;height:620px;background:transparent!important;display:flex;align-items:center;justify-content:space-around;
+ font-family:Helvetica,Arial,sans-serif}
+.col{text-align:center}
+.lbl{margin-top:26px;font-size:20px;letter-spacing:.14em;text-transform:uppercase;color:#4a4552}
+.sub{font-size:15px;color:#7a7484;margin-top:6px}
+.shadow{filter:drop-shadow(0 10px 14px rgba(40,30,20,.35)) drop-shadow(0 2px 3px rgba(40,30,20,.3))}
+/* ---- satin stitch texture ---- */
+.stitch{position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+ background:repeating-linear-gradient(60deg,rgba(255,255,255,.10) 0 1.5px,rgba(0,0,0,.10) 1.5px 3px);mix-blend-mode:overlay}
+/* ---- 1) logo die-cut ---- */
+.logo{position:relative;width:300px;height:436px}
+.logo .cut{position:absolute;inset:0;-webkit-mask:url(icon-4x.png) center/100% 100% no-repeat;mask:url(icon-4x.png) center/100% 100% no-repeat}
+.logo .border{position:absolute;inset:-14px;background:#5d2c9a;filter:blur(0);-webkit-mask:url(icon-4x.png) center/100% 100% no-repeat;mask:url(icon-4x.png) center/100% 100% no-repeat;transform:scale(1.0)}
+.logo .twill{position:absolute;inset:-6px;background:#17131f;-webkit-mask:url(icon-4x.png) center/100% 100% no-repeat;mask:url(icon-4x.png) center/100% 100% no-repeat}
+.logo img{position:absolute;inset:0;width:100%;height:100%}
+.logo .neon{-webkit-mask:url(mask-a.png) center/100% 100% no-repeat;mask:url(mask-a.png) center/100% 100% no-repeat}
+.logo .twtex{position:absolute;inset:0;-webkit-mask:url(mask-a.png) center/100% 100% no-repeat;mask:url(mask-a.png) center/100% 100% no-repeat;background:repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 2px,transparent 2px 4px),repeating-linear-gradient(-45deg,rgba(255,255,255,.04) 0 2px,transparent 2px 4px)}
+.logo .merrowL{position:absolute;inset:0;-webkit-mask:url(mask-outer-a.png) center/100% 100% no-repeat;mask:url(mask-outer-a.png) center/100% 100% no-repeat;background:repeating-linear-gradient(90deg,rgba(255,255,255,.18) 0 2px,rgba(0,0,0,.2) 2px 4px);mix-blend-mode:overlay}
+.logo .tex{position:absolute;inset:0;-webkit-mask:url(mask-a.png) center/100% 100% no-repeat;mask:url(mask-a.png) center/100% 100% no-repeat;
+ background:repeating-linear-gradient(60deg,rgba(255,255,255,.18) 0 1.5px,rgba(0,0,0,.18) 1.5px 3px);mix-blend-mode:overlay}
+/* ---- 2) Indigo seal (exact card stamp) ---- */
+.seal{position:relative;width:300px;height:300px;border-radius:50%}
+.indigo{background:radial-gradient(circle at 40% 35%,#2a2438,#181522 70%);box-shadow:inset 0 0 0 7px #2b2440,inset 0 0 0 9px rgba(0,0,0,.25)}
+.indigo svg{position:absolute;inset:15px;width:270px;height:270px}
+/* ---- 3) One of One seal (exact card seal) ---- */
+.oneone{background:linear-gradient(145deg,#F2F3F7,#C4C8D2);display:flex;align-items:center;justify-content:center;
+ box-shadow:inset 0 3px 6px rgba(255,255,255,.9),inset 0 -4px 8px rgba(70,74,86,.5),inset 0 0 0 8px #b9bdc8,inset 0 0 0 10px rgba(255,255,255,.6)}
+.oneone span{font-family:'CG',Georgia,serif;font-weight:500;font-size:118px;color:#565B68;letter-spacing:2px;position:relative;z-index:2}
+.metal{position:absolute;inset:0;border-radius:50%;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.55) 45%,transparent 60%);mix-blend-mode:screen}
+.merrow{position:absolute;inset:-6px;border-radius:50%;border:8px solid transparent;
+ background:repeating-conic-gradient(var(--c) 0 2deg,var(--c2) 2deg 4deg) border-box;
+ -webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.logo2{position:relative;width:376px;height:510px}
+.logo2 .m{position:absolute;inset:0}
+.logo2 .out{background:#6a35b0;-webkit-mask:url(out-a.png) center/100% 100% no-repeat;mask:url(out-a.png) center/100% 100% no-repeat}
+.logo2 .outtex{background:repeating-linear-gradient(90deg,rgba(255,255,255,.2) 0 2px,rgba(0,0,0,.22) 2px 4px);mix-blend-mode:overlay;-webkit-mask:url(out-a.png) center/100% 100% no-repeat;mask:url(out-a.png) center/100% 100% no-repeat}
+.logo2 .in{background:#15121c;-webkit-mask:url(in-a.png) center/100% 100% no-repeat;mask:url(in-a.png) center/100% 100% no-repeat}
+.logo2 .intex{background:repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 2px,transparent 2px 4px),repeating-linear-gradient(-45deg,rgba(255,255,255,.04) 0 2px,transparent 2px 4px);-webkit-mask:url(in-a.png) center/100% 100% no-repeat;mask:url(in-a.png) center/100% 100% no-repeat}
+.logo2 img{position:absolute;inset:0;width:100%;height:100%}
+.hex{position:relative;width:300px;height:300px;background:linear-gradient(135deg,#C9B8E8 0%,#4A4468 35%,#232030 62%,#8FB6D9 100%);clip-path:polygon(50% 0%,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%);display:flex;align-items:center;justify-content:center}
+.hin{position:relative;width:86%;height:86%;clip-path:polygon(50% 0%,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%);background:linear-gradient(160deg,#26223A,#16141F);display:flex;align-items:center;justify-content:center}
+.hin svg{width:52%;height:52%;transform:rotate(14deg)}
+.hstitch{position:absolute;inset:0;background:repeating-linear-gradient(60deg,rgba(255,255,255,.06) 0 1.5px,rgba(0,0,0,.08) 1.5px 3px)}
+</style><style>.lbl,.sub{display:none}</style></head><body><div class="col"><div class="seal oneone shadow"><div class="merrow" style="--c:#c9ccd5;--c2:#9da2ae"></div><span>1/1</span><div class="metal"></div><div class="stitch"></div></div>
+ <div class="lbl">One of One seal patch</div><div class="sub">Silver, dark gray "1/1", same as on the card</div></div></body></html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<!-- QA harness: triggers CC.revealSequence with a fake project on load.
+     ?rvt=<seconds> seeks the reveal video to that time and pauses, so
+     headless screenshots can stage any moment of the sequence. -->
+<html><head>
+<meta charset="utf-8"/>
+<link rel="stylesheet" href="cc-design/cc.css?v=13"/>
+<link rel="stylesheet" href="cc-design/cc-card.css?v=23"/>
+<style>body{background:#0b0912;min-height:100vh;margin:0}</style>
+</head><body>
+<script>
+  if (/rvt=/.test(location.search)) {
+    window.__RV_QA = true;
+    // deterministic captures: CSS transitions snapshot nondeterministically
+    // under headless virtual time, so pin them off in QA mode
+    document.write('<style>.cc-reveal-ov, .cc-reveal-ov * { transition: none !important; }<\/style>');
+  }
+</script>
+<script src="cc-design/cc-cards.js?v=37"></script>
+<script>
+  var p = {
+    id: 'qa1', title: 'Sunset Over the Harbor', hours: 11, sessions: [],
+    size: '16 × 20 in', medium: 'Acrylic on canvas',
+    palette: ['#5a4a7a', '#c9a24a', '#2e4a3f', '#8a6a4a'],
+    signature: 'Sydney', cardNo: 7, image: ''
+  };
+  window.addEventListener('load', function () {
+    CC.revealSequence(p, function () { document.title = 'reveal-done'; });
+    // QA mode: replace the video with the exact extracted frame for time t
+    // and force currentTime, so the compositing math renders deterministically
+    // in headless Chrome (no media decode needed).
+    var m = location.search.match(/rvt=([\d.]+)/);
+    if (m) {
+      var t = parseFloat(m[1]);
+      var vid = document.querySelector('.rv-vid');
+      Object.defineProperty(vid, 'currentTime', { get: function () { return t; } });
+      // v3: force the video 'renderable' so the poster logic behaves like playback
+      Object.defineProperty(vid, 'readyState', { get: function () { return 4; } });
+      var img = document.createElement('img');
+      img.src = 'qa-frames/t' + m[1] + '.jpg';
+      img.className = 'rv-vid';
+      vid.parentNode.insertBefore(img, vid.nextSibling);
+      vid.style.display = 'none';
+      img.onload = function () { document.title = 'rvt-ready-' + t; };
+      // ?flip=1 — stage the settled card flipped to its stat back
+      if (/flip=1/.test(location.search)) {
+        var iv = setInterval(function () {
+          var ov = document.querySelector('.cc-reveal-ov');
+          if (ov && ov.classList.contains('settled')) {
+            clearInterval(iv);
+            document.querySelector('.rv-card').click();
+          }
+        }, 60);
+      }
+    }
+  });
+</script>
+</body></html>

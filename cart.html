@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <title>Cart — Canvas Card</title>
+  <meta name="description" content="Your Canvas Card cart." />
+  <link rel="canonical" href="https://canvascard.ai/cart.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Canvas Card" />
+  <meta property="og:title" content="Cart — Canvas Card" />
+  <meta property="og:description" content="Your Canvas Card cart." />
+  <meta property="og:url" content="https://canvascard.ai/cart.html" />
+  <meta property="og:image" content="https://canvascard.ai/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Canvas Card — your art turned into collectible trading cards" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Cart — Canvas Card" />
+  <meta name="twitter:description" content="Your Canvas Card cart." />
+  <meta name="twitter:image" content="https://canvascard.ai/og-image.jpg" />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/png" href="canvascard-icon.png"/>
+  <link rel="stylesheet" href="cc-design/cc.css?v=13"/>
+  <link rel="stylesheet" href="cc-design/cc-card.css?v=23"/>
+  <style>
+    .cartpage { min-height: calc(100vh - 200px); }
+    .cartpage .cc-eyebrow { font-size: 14px; color: #c9b8f0; }
+    .cartpage .cc-h2 { font-size: clamp(2.6rem, 5.5vw, 3.6rem); color: #fdfcf9; }
+    .cartpage .cc-h2 em { color: #cdbcf5; }
+    .cartpage .cc-lede { color: #f2efe8; font-size: 1.25rem; line-height: 1.75; }
+
+    .pkg-banner {
+      margin-top: 44px; padding: 20px 26px;
+      display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+      background: var(--cc-card); border: 1px solid var(--cc-rule-lt); border-radius: var(--radius-art);
+    }
+    .pkg-banner .pb-main { font-family: var(--font-serif); font-weight: 500; font-size: 1.3rem; color: #fdfcf9; }
+    .pkg-banner .pb-main em { color: #cdbcf5; font-style: normal; }
+    .pkg-banner .pb-sub { font-family: var(--font-sans); font-size: 0.95rem; color: #e8e5ef; margin-top: 4px; line-height: 1.6; }
+    .pkg-banner .pb-sub a { color: #cdbcf5; }
+    .pkg-banner .pb-meter {
+      font-family: var(--font-sans); font-size: 11px; font-weight: 600;
+      letter-spacing: var(--tracking-label); text-transform: uppercase;
+      color: #cdbcf5; border: 1px solid var(--cc-rule-lt); border-radius: 8px;
+      padding: 10px 14px; white-space: nowrap;
+    }
+    .ci-credit {
+      font-family: var(--font-sans); font-size: 11px; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase; color: #cdbcf5;
+    }
+
+    .cart-grid { display: grid; grid-template-columns: 1fr 340px; gap: 44px; margin-top: 52px; align-items: start; }
+    @media (max-width: 880px) { .cart-grid { grid-template-columns: 1fr; } }
+
+    .cart-item {
+      display: flex; align-items: center; gap: 26px;
+      padding: 26px 4px; border-bottom: 1px solid var(--cc-rule);
+    }
+    .cart-item:first-child { border-top: 1px solid var(--cc-rule); }
+    .ci-thumb { width: 96px; flex-shrink: 0; overflow: hidden; }
+    .ci-thumb .thumb-scale { transform: scale(0.48); transform-origin: top left; width: 200px; }
+    .ci-thumb { height: 176px; }
+    .ci-info { flex: 1; min-width: 0; }
+    .ci-info .t { font-family: var(--font-serif); font-weight: 500; font-size: 1.45rem; color: #fdfcf9; }
+    .ci-info .l {
+      font-family: var(--font-sans); font-size: 12px; font-weight: 600;
+      letter-spacing: var(--tracking-label); text-transform: uppercase;
+      color: #cdbcf5; margin-top: 4px;
+    }
+    .ci-info .unit { font-family: var(--font-sans); font-size: 0.95rem; color: #e8e5ef; margin-top: 8px; }
+    .ci-right { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+    .qty-stepper {
+      display: inline-flex; align-items: center; border: 1px solid var(--cc-rule-lt);
+      border-radius: 8px; overflow: hidden;
+    }
+    .qty-stepper button {
+      width: 34px; height: 34px; background: none; border: none; cursor: pointer;
+      color: #fdfcf9; font-size: 18px; font-family: var(--font-sans);
+    }
+    .qty-stepper button:hover { background: rgba(255,255,255,0.08); }
+    .qty-stepper .q {
+      min-width: 34px; text-align: center; font-family: var(--font-sans);
+      font-size: 1rem; color: #fdfcf9;
+    }
+    .ci-line { font-family: var(--font-sans); font-size: 1.1rem; font-weight: 500; color: #fdfcf9; }
+    .ci-remove {
+      background: none; border: none; cursor: pointer;
+      font-family: var(--font-sans); font-size: 11px; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--cc-text-faint); text-decoration: underline;
+      text-underline-offset: 3px; padding: 0;
+    }
+    .ci-remove:hover { color: #fdfcf9; }
+
+    .summary {
+      background: var(--cc-card); border: 1px solid var(--cc-rule);
+      border-radius: var(--radius-art); padding: 34px 30px; position: sticky; top: 100px;
+    }
+    .summary h3 {
+      font-family: var(--font-sans); font-weight: 600; font-size: 13px;
+      letter-spacing: var(--tracking-wide); text-transform: uppercase;
+      color: #cdbcf5; margin-bottom: 22px; padding-bottom: 14px;
+      border-bottom: 1px solid var(--cc-rule);
+    }
+    .sum-row {
+      display: flex; justify-content: space-between; margin-bottom: 14px;
+      font-family: var(--font-sans); font-size: 1.05rem; color: #f2efe8;
+    }
+    .sum-row.total {
+      margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--cc-rule-lt);
+      font-size: 1.25rem; font-weight: 500; color: #fdfcf9;
+    }
+
+    /* ---- Payment stack (Shopify-style accelerated buttons) ---- */
+    .pay-stack { display: flex; flex-direction: column; gap: 12px; margin-top: 24px; }
+    .pay-btn {
+      width: 100%; padding: 15px 18px; border-radius: 10px; border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      font-family: var(--font-sans); font-size: 1.02rem; font-weight: 600;
+      letter-spacing: 0.02em; transition: filter 0.15s ease, background 0.2s ease;
+    }
+    .pay-btn:hover { filter: brightness(1.08); }
+    .pay-btn .wordmark { font-weight: 700; letter-spacing: 0.01em; }
+    .pay-primary {
+      background: var(--cc-lavender, #cdbcf5); color: #22212B;
+      font-size: 13px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+    }
+    .pay-primary:hover { filter: none; background: #fdfcf9; }
+    .pay-divider {
+      display: flex; align-items: center; gap: 12px;
+      font-family: var(--font-sans); font-size: 10px; font-weight: 600;
+      letter-spacing: 0.22em; text-transform: uppercase; color: var(--cc-text-faint);
+      margin: 4px 0 -2px;
+    }
+    .pay-divider::before, .pay-divider::after { content: ''; flex: 1; height: 1px; background: var(--cc-rule); }
+    .pay-shoppay { background: #5A31F4; color: #fff; font-style: italic; }
+    .pay-applepay { background: #000; color: #fff; border: 1px solid rgba(255,255,255,0.18); font-family: -apple-system, 'Helvetica Neue', var(--font-sans); }
+    .pay-paypal { background: #FFC439; color: #003087; }
+    .pay-paypal .pal { font-style: italic; }
+    .pay-gpay { background: #fff; color: #1a1a1a; border: 1px solid #d9d9d9; font-family: 'Product Sans', Roboto, var(--font-sans); }
+    #placeFreeBtn { width: 100%; margin-top: 24px; text-align: center; }
+    .sum-note { font-family: var(--font-sans); font-size: 0.85rem; color: var(--cc-text-faint); margin-top: 14px; line-height: 1.6; text-align: center; }
+
+    .empty-cart {
+      margin-top: 52px; padding: 60px 40px; text-align: center;
+      background: var(--cc-wall); border: 1px solid var(--cc-rule); border-radius: var(--radius-art);
+    }
+    .empty-cart h3 { font-family: var(--font-serif); font-weight: 500; font-size: 1.8rem; color: #fdfcf9; margin-bottom: 12px; }
+    .empty-cart p { font-family: var(--font-sans); font-size: 1.15rem; color: #f0ece2; margin-bottom: 28px; line-height: 1.7; }
+
+    .order-confirm {
+      margin-top: 52px; padding: 70px 40px; text-align: center;
+      background: var(--cc-wall); border: 1px solid var(--cc-rule-lt); border-radius: var(--radius-art);
+    }
+    .order-confirm .check { font-size: 2.4rem; color: #cdbcf5; margin-bottom: 18px; }
+    .order-confirm h3 { font-family: var(--font-serif); font-weight: 500; font-size: 2.1rem; color: #fdfcf9; margin-bottom: 14px; }
+    .order-confirm p { font-family: var(--font-sans); font-size: 1.15rem; color: #f0ece2; line-height: 1.8; max-width: 480px; margin: 0 auto 10px; }
+    .order-confirm .onum {
+      font-family: var(--font-sans); font-size: 13px; font-weight: 600;
+      letter-spacing: var(--tracking-label); text-transform: uppercase;
+      color: #cdbcf5; margin: 22px 0 30px;
+    }
+
+    .login-prompt {
+      margin-top: 52px; padding: 48px 40px; text-align: center;
+      background: var(--cc-wall); border: 1px solid var(--cc-rule); border-radius: var(--radius-art);
+    }
+    .login-prompt h3 { font-family: var(--font-serif); font-weight: 500; font-size: 1.7rem; color: var(--cc-bone-bright); margin-bottom: 12px; }
+    .login-prompt p { color: var(--cc-bone-bright); margin-bottom: 26px; line-height: 1.8; }
+
+    /* ---------- Card preview modal (from my-collection pattern) ---------- */
+    .ci-thumb.clickable, .ci-info .t.clickable { cursor: pointer; }
+    .ci-thumb.clickable { transition: transform 0.18s ease, filter 0.18s ease; }
+    .ci-thumb.clickable:hover { transform: translateY(-3px); filter: brightness(1.12); }
+    .ci-info .t.clickable:hover { color: #cdbcf5; }
+    .card-modal-overlay {
+      position: fixed; inset: 0; z-index: 300;
+      background: rgba(18, 16, 24, 0.82); backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center; padding: 24px;
+    }
+    .card-modal-overlay.open { display: flex; }
+    .card-modal {
+      background: var(--cc-wall); border: 1px solid var(--cc-rule-lt);
+      border-radius: var(--radius-art); padding: 40px 36px 34px;
+      max-width: 480px; width: 100%; max-height: 92vh; overflow-y: auto;
+      text-align: center; position: relative;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.55);
+    }
+    .card-modal .cm-close {
+      position: absolute; top: 14px; right: 16px; background: none; border: none;
+      color: #E8E5EF; font-size: 26px; line-height: 1; cursor: pointer; padding: 6px;
+    }
+    .card-modal .cm-close:hover { color: #fff; }
+    .cm-preview { display: flex; justify-content: center; margin: 6px 0 10px; cursor: pointer; }
+    .cm-preview .tc-frame { transform: scale(1.08); transform-origin: top center; }
+    .cm-flip-hint {
+      font-family: var(--font-sans); font-size: 11px; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--cc-text-faint); margin: 44px 0 6px;
+    }
+    .cm-title { font-family: var(--font-serif); font-weight: 500; font-size: 1.6rem; color: #fdfcf9; margin-top: 8px; }
+    .cm-level {
+      font-family: var(--font-sans); font-size: 12px; font-weight: 600;
+      letter-spacing: var(--tracking-label); text-transform: uppercase;
+      color: #cdbcf5; margin: 6px 0 4px;
+    }
+
+    @media (max-width: 560px) {
+      .cart-item { flex-wrap: wrap; }
+      .ci-right { flex-direction: row; align-items: center; width: 100%; justify-content: space-between; }
+    }
+      .addon { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 18px 0 6px; padding: 12px 14px; border: 1px solid var(--cc-rule-lt, rgba(255,255,255,0.14)); border-radius: 10px; }
+    .addon-txt b { display: block; font-weight: 600; color: var(--cc-bone-bright, #f2efe8); font-size: 0.95rem; }
+    .addon-txt span { font-size: 0.8rem; color: var(--cc-text-faint, #a49fb0); }
+    .addon-qty { display: flex; align-items: center; gap: 10px; }
+    .addon-qty button { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--cc-rule-lt, rgba(255,255,255,0.2)); background: transparent; color: inherit; cursor: pointer; font-size: 1rem; }
+    .addon-qty span { min-width: 16px; text-align: center; }
+    .ship-form { margin: 14px 0 16px; display: flex; flex-direction: column; gap: 8px; }
+    .ship-form h4 { font-family: var(--font-sans); font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--cc-lavender, #c9b8e8); margin-bottom: 2px; }
+    .ship-form input { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--cc-rule-lt, rgba(255,255,255,0.16)); background: rgba(255,255,255,0.04); color: var(--cc-bone-bright, #f2efe8); font: inherit; font-size: 0.92rem; }
+    .ship-form input.bad { border-color: #e58a8a; }
+    .ship-row { display: flex; gap: 8px; }
+    .ship-err { min-height: 1.2em; font-size: 0.85rem; color: #f0a5a5; }
+    .policy-box { margin: 4px 0 10px; padding: 12px 14px; border-radius: 10px; background: rgba(201,184,232,0.07); border: 1px solid rgba(201,184,232,0.28); font-size: 0.84rem; line-height: 1.55; color: var(--cc-bone-bright, #e9e4f0); }
+    .policy-box b { display: block; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--cc-lavender, #c9b8e8); margin-bottom: 4px; }
+    .policy-box a, .agree a { color: var(--cc-lavender, #c9b8e8); word-break: break-all; }
+    .policy-box .pb-help { display: block; margin-top: 8px; }
+    .agree { display: flex; gap: 10px; align-items: flex-start; margin: 8px 0 14px; font-size: 0.84rem; line-height: 1.5; cursor: pointer; }
+    .agree input { margin-top: 3px; accent-color: var(--cc-lavender, #c9b8e8); }
+    body.checkout-closed #shipForm, body.checkout-closed .policy-box:not(.cert-box), body.checkout-closed label.agree,
+    body.checkout-closed #payStack, body.checkout-closed #placeFreeBtn, body.checkout-closed .sum-note, body.checkout-closed .addon,
+    body.checkout-closed #rowSleeves, body.checkout-closed #rowCases { display: none !important; }
+    .sum-row.free-case span { color: var(--cc-lavender, #cdbcf5); }
+    .wl-box { margin: 16px 0 6px; padding: 16px; border-radius: 12px; border: 1px solid rgba(201,184,232,0.4); background: rgba(201,184,232,0.08); }
+    .wl-box .wl-title { font-family: var(--font-serif); font-size: 1.35rem; color: var(--cc-bone-bright); margin-bottom: 6px; }
+    .wl-box p { font-size: 0.9rem; line-height: 1.6; color: var(--cc-bone-bright); margin-bottom: 10px; }
+    .wl-box input { width: 100%; margin-bottom: 8px; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--cc-rule-lt, rgba(255,255,255,0.16)); background: rgba(255,255,255,0.04); color: var(--cc-bone-bright); font: inherit; }
+    .wl-box .cc-btn { width: 100%; }
+    .wl-msg { margin-top: 10px; min-height: 1.2em; font-size: 0.9rem; color: var(--cc-lavender); }
+    .wl-msg.err { color: #f0a5a5; }
+    .patch-addon .patch-line { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; font-size: 0.9rem; }
+    .wl-age { display: flex; gap: 8px; align-items: flex-start; margin: 2px 0 10px; font-size: 0.85rem; line-height: 1.5; color: var(--cc-bone-bright); cursor: pointer; }
+    .wl-age input { width: auto !important; margin: 3px 0 0 !important; }
+    .intl-note { font-size: 0.8rem; line-height: 1.5; color: var(--cc-text-faint, #a49fb0); margin: 4px 0 8px; }
+</style>
+  <link rel="manifest" href="manifest.webmanifest"/>
+  <meta name="theme-color" content="#201E27"/>
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="apple-mobile-web-app-title" content="Canvas Card"/>
+</head>
+<body>
+
+  <nav class="cc-nav">
+    <a class="cc-brand" href="canvascard.html?v=6">
+      <img class="cc-glow-logo" src="canvascard-icon.png" alt="Canvas Card"/>
+    </a>
+    <div class="nav-right">
+      <a href="canvascard-new-project.html?v=12" class="cc-btn cc-btn-primary">New Project</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="menuPanel">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <section class="cartpage cc-section">
+    <div class="cc-inner">
+      <div class="cc-eyebrow">Cart</div>
+      <h2 class="cc-h2">Your cards, <em>printed for real.</em></h2>
+      <p class="cc-lede">Museum-grade printed collector cards of your own artwork, shipped to your door.</p>
+
+      <div class="login-prompt" id="loginPrompt" style="display:none">
+        <h3>Log in to see your cart.</h3>
+        <p>Your cart lives in your account.</p>
+        <a class="cc-btn cc-btn-primary" href="auth.html">Log In / Sign Up</a>
+      </div>
+
+      <div class="empty-cart" id="emptyCart" style="display:none">
+        <h3>Your cart is empty.</h3>
+        <p>Pick a card from your collection to have it printed.</p>
+        <a class="cc-btn cc-btn-primary" href="my-collection.html?v=5">Go to My Collection</a>
+      </div>
+
+      <div class="pkg-banner" id="pkgBanner" style="display:none"></div>
+
+      <div class="cart-grid" id="cartGrid" style="display:none">
+        <div id="itemList"></div>
+        <aside class="summary">
+          <h3>Order Summary</h3>
+          <div class="sum-row" id="rowCredits" style="display:none"><span>Package credits</span><span id="sumCredits"></span></div>
+          <div class="sum-row" id="rowExtras" style="display:none"><span>Extra cards</span><span id="sumExtras">$0.00</span></div>
+          <div class="sum-row" id="rowSleeves" style="display:none"><span>Card sleeves</span><span id="sumSleeves">$0.00</span></div>
+          <div class="sum-row" id="rowCases" style="display:none"><span>Display cases</span><span id="sumCases">$0.00</span></div>
+          <div class="sum-row free-case" id="rowFreeCase" style="display:none"><span id="freeCaseLbl">Display case (free with One of One)</span><span>Free</span></div>
+          <div class="sum-row" id="rowPatches" style="display:none"><span>Patches</span><span id="sumPatches">$0.00</span></div>
+          <div class="sum-row"><span>Subtotal</span><span id="sumSub">$0.00</span></div>
+          <div class="sum-row"><span id="shipLbl">Shipping</span><span id="sumShip">$4.99</span></div>
+          <div class="intl-note" id="intlNote" hidden>International orders take about 4–7 weeks. Your country may charge import taxes or fees when the package arrives; those are paid to your country, not to Canvas Card.</div>
+          <div class="sum-row total"><span>Total due</span><span id="sumTotal">$0.00</span></div>
+          <div class="addon">
+            <div class="addon-txt"><b>Card sleeves</b><span>Crystal-clear protectors · pack of 50 · $14.99</span></div>
+            <div class="addon-qty"><button type="button" id="slvDec" aria-label="Fewer sleeve packs">&minus;</button><span id="slvQty">0</span><button type="button" id="slvInc" aria-label="More sleeve packs">+</button></div>
+          </div>
+          <div class="addon">
+            <div class="addon-txt"><b>Magnetic display case</b><span>Shows off one card like a museum piece · $4.99</span></div>
+            <div class="addon-qty"><button type="button" id="caseDec" aria-label="Fewer display cases">&minus;</button><span id="caseQty">0</span><button type="button" id="caseInc" aria-label="More display cases">+</button></div>
+          </div>
+          <div class="addon patch-addon" id="patchAddon" style="display:none"></div>
+          <form class="ship-form" id="shipForm" autocomplete="on" novalidate>
+            <h4>Ship to</h4>
+            <input id="shName" name="name" autocomplete="name" placeholder="Full name" required />
+            <input id="shEmail" name="email" type="email" autocomplete="email" placeholder="Email (for order updates)" required />
+            <input id="shLine1" name="address-line1" autocomplete="address-line1" placeholder="Street address" required />
+            <input id="shLine2" name="address-line2" autocomplete="address-line2" placeholder="Apt, suite (optional)" />
+            <div class="ship-row">
+              <input id="shCity" name="city" autocomplete="address-level2" placeholder="City" required />
+              <input id="shState" name="state" autocomplete="address-level1" placeholder="State" required />
+            </div>
+            <div class="ship-row">
+              <input id="shZip" name="zip" autocomplete="postal-code" placeholder="ZIP" required />
+              <input id="shCountry" name="country" autocomplete="country-name" placeholder="Country" value="United States" required />
+            </div>
+            <div class="ship-err" id="shipErr"></div>
+          </form>
+          <div class="policy-box cert-box">
+            <b>Certificate of Authenticity</b>
+            Every order comes with a Certificate of Authenticity. It certifies that the artwork in your pack is an original creation &mdash; every Canvas Card represents real hours, real materials, and real vision.
+          </div>
+          <div class="policy-box">
+            <b>Reprints &amp; refunds</b>
+            Damaged, misprinted, or wrong card? Email <a href="mailto:sydney@canvascard.ai">sydney@canvascard.ai</a> <strong>within 5 days of receiving your order</strong> for a free reprint or a refund. Every card is custom-made, so we can't take returns for a change of mind. You can cancel for a full refund until your order goes to print; <strong>once it's printing, it can't be canceled.</strong>
+            <span class="pb-help">Need help or have an issue? Email <a href="mailto:sydney@canvascard.ai">sydney@canvascard.ai</a></span>
+          </div>
+          <label class="agree"><input type="checkbox" id="coAgree" /><span>I'm 18 or older (or a parent/guardian is placing this order), and I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms</a>, including the 3-week reprint &amp; refund policy.</span></label>
+          <div class="wl-box" id="wlBox" hidden>
+            <div class="wl-title">Printed cards are coming soon! ✦</div>
+            <p>We&rsquo;re putting the finishing touches on printing. Join the waitlist and we&rsquo;ll email you the moment ordering opens, and <strong>your first printed card is free</strong>. Your cart stays saved on this device. Your digital cards are already yours to keep.</p>
+            <input id="wlName" placeholder="Your name" autocomplete="name" />
+            <input id="wlEmail" type="email" placeholder="Your email" autocomplete="email" />
+            <label class="wl-age"><input type="checkbox" id="wlAge"/> <span>I&rsquo;m 13 or older, or I&rsquo;m a parent signing up for my child.</span></label>
+            <button class="cc-btn cc-btn-primary" type="button" id="wlJoin">Join the Waitlist</button>
+            <div class="wl-msg" id="wlMsg" role="status" aria-live="polite"></div>
+          </div>
+          <div class="pay-stack" id="payStack">
+            <button class="pay-btn pay-primary" type="button" data-method="Card">Check Out</button>
+            <div class="pay-divider">Express</div>
+            <button class="pay-btn pay-shoppay" type="button" data-method="Shop Pay"><span class="wordmark">Shop</span><span style="font-weight:400">Pay</span></button>
+            <button class="pay-btn pay-applepay" type="button" data-method="Apple Pay"><span class="wordmark">&#63743; Pay</span></button>
+            <button class="pay-btn pay-paypal" type="button" data-method="PayPal"><span class="wordmark"><span class="pal">Pay</span>Pal</span></button>
+            <button class="pay-btn pay-gpay" type="button" data-method="Google Pay"><span class="wordmark">G&nbsp;Pay</span></button>
+          </div>
+          <button class="cc-btn cc-btn-primary" type="button" id="placeFreeBtn" style="display:none">Place Order</button>
+          <div class="sum-note">Test mode — no payment is taken yet. Orders print in weekly batches; allow about 3–4 weeks for delivery.</div>
+        </aside>
+      </div>
+
+      <div class="order-confirm" id="orderConfirm" style="display:none">
+        <div class="check">✦</div>
+        <h3>Order placed.</h3>
+        <div class="onum" id="orderNum"></div>
+        <p>Your cards are headed to print. We'll email you when they ship. Thank you for making every hour count.</p>
+        <p style="margin-top:26px"><a class="cc-btn cc-btn-primary" href="orders.html?v=1">View My Orders</a> <a class="cc-btn cc-btn-ghost" href="my-collection.html?v=5">Back to My Collection</a></p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="cc-footer">
+    <div class="f-mark"><img src="cc-design/assets/canvas-card-mark.svg" alt=""/></div>
+    <div class="f-word">Canvas Card</div>
+    <p>Every hour counts · © 2026 Canvas Card</p>
+  </footer>
+
+  <div class="card-modal-overlay" id="cardModalOverlay">
+    <div class="card-modal" role="dialog" aria-modal="true" aria-label="Card preview">
+      <button class="cm-close" id="cmClose" aria-label="Close">&times;</button>
+      <div class="cm-preview" id="cmPreview" title="Click to flip"></div>
+      <div class="cm-flip-hint">Click card to flip</div>
+      <div class="cm-title" id="cmTitle"></div>
+      <div class="cm-level" id="cmLevel"></div>
+    </div>
+  </div>
+
+  <div class="menu-overlay" id="menuOverlay"></div>
+  <aside class="menu-panel" id="menuPanel" aria-hidden="true">
+    <div class="menu-label">Menu</div>
+    <ul>
+      <li><a href="canvascard.html?v=6">Home</a></li>
+      <li><a href="how-it-works.html?v=6">How It Works</a></li>
+      <li><a href="packages.html?v=6">Packages</a></li>
+      <li><a href="levels.html?v=6">Levels</a></li>
+      <li><a href="merch.html?v=6">Merch</a></li>
+      <li><a href="canvascard-new-project.html?v=12">New Project</a></li>
+      <li><a href="canvascard-indigo.html?v=7">Talk to Indigo</a></li>
+    </ul>
+    <a href="canvascard.html?v=6#waitlist" class="menu-waitlist">Join the Waitlist</a>
+  </aside>
+  <script>
+    (function () {
+      var toggle = document.getElementById('menuToggle');
+      var panel = document.getElementById('menuPanel');
+      var overlay = document.getElementById('menuOverlay');
+      function setMenu(open) {
+        toggle.classList.toggle('open', open);
+        panel.classList.toggle('open', open);
+        overlay.classList.toggle('open', open);
+        toggle.setAttribute('aria-expanded', open);
+        toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        panel.setAttribute('aria-hidden', !open);
+      }
+      toggle.addEventListener('click', function () { setMenu(!panel.classList.contains('open')); });
+      overlay.addEventListener('click', function () { setMenu(false); });
+      panel.addEventListener('click', function (e) { if (e.target.tagName === 'A') setMenu(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+    })();
+  </script>
+  <script src="cc-design/cc-waitlist.js?v=1"></script>
+  <script src="cc-design/cc-cards.js?v=37"></script>
+  <script>
+    (function () {
+      var sess = CC.currentUser();
+      if (!sess) {
+        document.getElementById('loginPrompt').style.display = 'block';
+        return;
+      }
+      var projects = sess.user.projects || [];
+      function projectById(id) {
+        return projects.find(function (p) { return String(p.id) === String(id); });
+      }
+
+      var grid = document.getElementById('cartGrid');
+      var list = document.getElementById('itemList');
+      var empty = document.getElementById('emptyCart');
+      var banner = document.getElementById('pkgBanner');
+
+      function money(n) { return '$' + n.toFixed(2); }
+
+      function cartItems() {
+        return CC.cart.get().filter(function (it) {
+          return it.type === 'package' ? !!CC.packageInfo(it.tier) : !!projectById(it.id);
+        });
+      }
+      function pkgInCart(items) {
+        var it = items.find(function (x) { return x.type === 'package'; });
+        return it ? CC.packageInfo(it.tier) : null;
+      }
+
+      // Allocate package credits across card units: most expensive units get credits first.
+      // If a package is in the cart, its credits apply to cards in this same order
+      // (it replaces any existing package at checkout — same as buying it first).
+      // Returns { perItem, creditsUsed, extrasDue, pkg, pkgDue, creditsAvail, freeShipping }
+      function allocate(allItems) {
+        var pkg = pkgInCart(allItems);
+        var items = allItems.filter(function (x) { return x.type !== 'package'; });
+        var c = CC.credits();
+        var left = pkg ? pkg.credits : (c ? c.left : 0);
+        var freeShip = pkg ? !!pkg.freeShipping : !!(c && c.freeShipping);
+        var units = [];
+        items.forEach(function (it) {
+          var p = projectById(it.id);
+          var unit = CC.priceForHours(CC.totalHours(p));
+          for (var i = 0; i < it.qty; i++) units.push({ id: it.id, unit: unit });
+        });
+        units.sort(function (a, b) { return b.unit - a.unit; });
+        var perItem = {}, used = 0, extras = 0;
+        items.forEach(function (it) {
+          perItem[it.id] = { credited: 0, charged: 0, unit: CC.priceForHours(CC.totalHours(projectById(it.id))) };
+        });
+        units.forEach(function (u) {
+          if (used < left) { perItem[u.id].credited++; used++; }
+          else { perItem[u.id].charged++; extras += u.unit; }
+        });
+        var pkgDue = pkg ? pkg.price : 0;
+        if (pkgDue + extras >= CC.FREE_SHIP_OVER) freeShip = true; // free shipping on $50+
+        return { perItem: perItem, creditsUsed: used, extrasDue: extras,
+                 pkg: pkg, pkgDue: pkgDue, creditsAvail: left,
+                 freeShipping: freeShip };
+      }
+
+      function renderBanner() {
+        var c = CC.credits();
+        var pkg = pkgInCart(cartItems());
+        banner.style.display = 'flex';
+        if (pkg) {
+          banner.innerHTML =
+            '<div><div class="pb-main"><em>' + CC.esc(pkg.name) + '</em> package in your cart</div>' +
+            '<div class="pb-sub">Its ' + pkg.credits + ' card credits apply to the cards in this order' +
+            (pkg.freeShipping ? ' — and shipping is free' : '') + '.</div></div>' +
+            '<div class="pb-meter">' + pkg.credits + ' credits on checkout</div>';
+        } else if (c) {
+          banner.innerHTML =
+            '<div><div class="pb-main"><em>' + CC.esc(c.name) + '</em> package</div>' +
+            '<div class="pb-sub">Cards in your cart use your credits first' +
+            (c.freeShipping ? ' — and your shipping is free' : '') + '.</div></div>' +
+            '<div class="pb-meter">' + c.left + ' of ' + c.total + ' cards left</div>';
+        } else {
+          banner.innerHTML =
+            '<div><div class="pb-main">No package yet</div>' +
+            '<div class="pb-sub">Singles are $14.99+ per card. The <a href="packages.html?v=6">Starter package</a> is $28.99 for 3 cards — most collectors start there. Free US shipping on orders of $50+.</div></div>' +
+            '<a class="cc-btn cc-btn-ghost" href="packages.html?v=6">See Packages</a>';
+        }
+      }
+
+      function render() {
+        renderBanner();
+        var items = cartItems();
+        if (!items.length && !patchCount() && !sleevesQty && !casesQty) {
+          grid.style.display = 'none';
+          empty.style.display = 'block';
+          return;
+        }
+        empty.style.display = 'none';
+        grid.style.display = 'grid';
+        list.innerHTML = '';
+
+        var alloc = allocate(items);
+
+        items.forEach(function (it) {
+          if (it.type === 'package') {
+            var info = CC.packageInfo(it.tier);
+            var row = document.createElement('div');
+            row.className = 'cart-item';
+            row.innerHTML =
+              '<div class="ci-info">' +
+                '<div class="t">' + CC.esc(info.name) + ' Package</div>' +
+                '<div class="l">' + info.credits + ' card credits' + (info.freeShipping ? ' · free shipping' : '') + '</div>' +
+                '<div class="unit">Credits apply to cards in this order, then future prints.</div>' +
+              '</div>' +
+              '<div class="ci-right">' +
+                '<div class="ci-line">' + money(info.price) + '</div>' +
+                '<button type="button" class="ci-remove" data-act="rm">Remove</button>' +
+              '</div>';
+            row.addEventListener('click', function (e) {
+              if (e.target.getAttribute && e.target.getAttribute('data-act') === 'rm') {
+                CC.cart.remove(it.id); render();
+              }
+            });
+            list.appendChild(row);
+            return;
+          }
+          var p = projectById(it.id);
+          var lvl = CC.levelForHours(CC.totalHours(p));
+          var a = alloc.perItem[it.id];
+          var line = a.charged * a.unit;
+
+          var priceBits = [];
+          if (a.credited > 0) priceBits.push('<span class="ci-credit">' + a.credited + ' credit' + (a.credited === 1 ? '' : 's') + '</span>');
+          if (a.charged > 0) priceBits.push(money(line));
+          if (!priceBits.length) priceBits.push(money(0));
+
+          var row = document.createElement('div');
+          row.className = 'cart-item';
+          row.innerHTML =
+            '<div class="ci-thumb clickable" data-act="view" title="View card"><div class="thumb-scale">' + CC.cardHTML(p, 'front') + '</div></div>' +
+            '<div class="ci-info">' +
+              '<div class="t clickable" data-act="view" title="View card">' + CC.esc(p.title || 'Untitled') + '</div>' +
+              '<div class="l">' + CC.esc(lvl.name) + ' · ' + CC.esc(CC.totalHours(p)) + 'h</div>' +
+              '<div class="unit">' + money(a.unit) + ' per card as a single</div>' +
+            '</div>' +
+            '<div class="ci-right">' +
+              '<div class="qty-stepper">' +
+                '<button type="button" data-act="dec" aria-label="Decrease quantity">−</button>' +
+                '<span class="q">' + it.qty + '</span>' +
+                '<button type="button" data-act="inc" aria-label="Increase quantity">+</button>' +
+              '</div>' +
+              '<div class="ci-line">' + priceBits.join(' + ') + '</div>' +
+              '<button type="button" class="ci-remove" data-act="rm">Remove</button>' +
+            '</div>';
+          row.addEventListener('click', function (e) {
+            var el = e.target.closest ? e.target.closest('[data-act]') : null;
+            var act = el && el.getAttribute('data-act');
+            if (!act) return;
+            if (act === 'view') { openCardModal(p); return; }
+            if (act === 'inc') CC.cart.setQty(it.id, it.qty + 1);
+            else if (act === 'dec') CC.cart.setQty(it.id, it.qty - 1);
+            else if (act === 'rm') CC.cart.remove(it.id);
+            render();
+          });
+          list.appendChild(row);
+        });
+
+        var tot = totals(alloc);
+        var rowCredits = document.getElementById('rowCredits');
+        var rowExtras = document.getElementById('rowExtras');
+        if (alloc.creditsUsed > 0) {
+          rowCredits.style.display = 'flex';
+          document.getElementById('sumCredits').textContent =
+            alloc.creditsUsed + ' card' + (alloc.creditsUsed === 1 ? '' : 's') + ' — $0.00';
+        } else rowCredits.style.display = 'none';
+        if (alloc.creditsUsed > 0 && alloc.extrasDue > 0) {
+          rowExtras.style.display = 'flex';
+          document.getElementById('sumExtras').textContent = money(alloc.extrasDue);
+        } else rowExtras.style.display = 'none';
+        document.getElementById('rowSleeves').style.display = sleevesQty ? 'flex' : 'none';
+        document.getElementById('sumSleeves').textContent = money(tot.sleeves);
+        document.getElementById('slvQty').textContent = sleevesQty;
+        document.getElementById('rowCases').style.display = casesQty ? 'flex' : 'none';
+        document.getElementById('sumCases').textContent = money(tot.cases);
+        document.getElementById('caseQty').textContent = casesQty || 0;
+        var oo = freeCaseCount();
+        document.getElementById('rowFreeCase').style.display = oo ? 'flex' : 'none';
+        document.getElementById('freeCaseLbl').textContent = 'Display case' + (oo > 1 ? 's \u00d7 ' + oo : '') + ' (free with One of One)';
+        document.getElementById('rowPatches').style.display = patchCount() ? 'flex' : 'none';
+        document.getElementById('sumPatches').textContent = money(tot.patches);
+        renderPatchAddon();
+
+        document.getElementById('sumSub').textContent = money(tot.subtotal);
+        document.getElementById('sumShip').textContent = tot.shipping ? money(tot.shipping) : 'Free';
+        var zz = currentZone();
+        document.getElementById('shipLbl').textContent = zz.zone === 'US' ? 'Shipping' : 'Shipping (' + zz.name + ')';
+        document.getElementById('intlNote').hidden = zz.zone === 'US';
+        document.getElementById('sumTotal').textContent = money(tot.total);
+        // $0 due → single Place Order button; otherwise show the payment stack
+        var zero = tot.total <= 0;
+        document.getElementById('payStack').style.display = zero ? 'none' : 'flex';
+        document.getElementById('placeFreeBtn').style.display = zero ? 'block' : 'none';
+      }
+
+      // ---- card sleeves add-on (pack of 50) ----
+      var SLEEVE_PRICE = 14.99;
+      var sleevesQty = parseInt(localStorage.getItem('cc_sleeves') || sessionStorage.getItem('cc_sleeves') || '0', 10) || 0;
+      function setSleeves(n) { sleevesQty = Math.max(0, Math.min(20, n)); localStorage.setItem('cc_sleeves', String(sleevesQty)); render(); }
+      document.getElementById('slvInc').addEventListener('click', function () { setSleeves(sleevesQty + 1); });
+      document.getElementById('slvDec').addEventListener('click', function () { setSleeves(sleevesQty - 1); });
+      // ---- magnetic display case add-on (every One of One card also gets one free) ----
+      var CASE_PRICE = 4.99;
+      var casesQty = parseInt(localStorage.getItem('cc_cases') || '0', 10) || 0;
+      function setCases(n) { casesQty = Math.max(0, Math.min(20, n)); localStorage.setItem('cc_cases', String(casesQty)); render(); }
+      function freeCaseCount() {
+        return cartItems().reduce(function (n, it) {
+          if (it.type === 'package') return n;
+          var p = projectById(it.id);
+          return n + (p && CC.levelForHours(CC.totalHours(p)).name === 'One of One' ? (it.qty || 1) : 0);
+        }, 0);
+      }
+      document.getElementById('caseInc').addEventListener('click', function () { setCases(casesQty + 1); });
+      document.getElementById('caseDec').addEventListener('click', function () { setCases(casesQty - 1); });
+      // ---- embroidered patches (added from the Merch page) ----
+      var PATCH_PRICE = 6.99, PATCH_KEY = 'cc_patches';
+      var PATCHES_OPEN = false; // patches are "Coming Soon" on the Merch page; flip to true to sell them again
+      var PATCH_NAMES = { logo: 'Canvas Card logo patch', indigo: 'Indigo\u2019s Seal patch', oneofone: 'One of One patch' };
+      function getPatches() { var o = {}; try { o = PATCHES_OPEN ? JSON.parse(localStorage.getItem(PATCH_KEY) || '{}') : {}; } catch (e) {} var r = {}; Object.keys(PATCH_NAMES).forEach(function (k) { r[k] = Math.max(0, Math.min(20, parseInt(o[k], 10) || 0)); }); return r; }
+      function setPatch(k, n) { var o = getPatches(); o[k] = Math.max(0, Math.min(20, n)); localStorage.setItem(PATCH_KEY, JSON.stringify(o)); render(); }
+      function patchCount() { var o = getPatches(); return o.logo + o.indigo + o.oneofone; }
+      function renderPatchAddon() {
+        var el = document.getElementById('patchAddon'), o = getPatches();
+        if (!patchCount()) { el.style.display = 'none'; el.innerHTML = ''; return; }
+        el.style.display = 'block';
+        el.innerHTML = '<div class="addon-txt"><b>Embroidered patches</b><span>$' + PATCH_PRICE + ' each</span></div>' +
+          Object.keys(PATCH_NAMES).filter(function (k) { return o[k]; }).map(function (k) {
+            return '<div class="patch-line"><span>' + PATCH_NAMES[k] + '</span><div class="addon-qty"><button type="button" data-pk="' + k + '" data-pd="-1" aria-label="Fewer">&minus;</button><span>' + o[k] + '</span><button type="button" data-pk="' + k + '" data-pd="1" aria-label="More">+</button></div></div>';
+          }).join('');
+      }
+      document.getElementById('patchAddon').addEventListener('click', function (e) {
+        var b = e.target.closest('button[data-pk]'); if (!b) return;
+        var k = b.getAttribute('data-pk'); setPatch(k, getPatches()[k] + parseInt(b.getAttribute('data-pd'), 10));
+      });
+      // ---- shipping zones (US $4.99, free on $50+ / Gallery; international flat rates) ----
+      var EUROPE = ['united kingdom','uk','england','scotland','wales','northern ireland','great britain','ireland','france','germany','deutschland','spain','italy','portugal','netherlands','holland','belgium','luxembourg','austria','switzerland','sweden','norway','denmark','finland','iceland','poland','czech republic','czechia','slovakia','hungary','romania','bulgaria','greece','croatia','slovenia','estonia','latvia','lithuania','malta','cyprus','monaco','liechtenstein','andorra','san marino','serbia','bosnia','montenegro','albania','north macedonia','ukraine','moldova'];
+      function shipZone(country) {
+        var c = String(country || '').trim().toLowerCase().replace(/[.]/g, '');
+        if (!c || /^(us|usa|united states|united states of america|america|u s a?)$/.test(c)) return { zone: 'US', name: 'United States', rate: CC.SHIPPING_FLAT };
+        if (/^(canada|ca)$/.test(c)) return { zone: 'CAMX', name: 'Canada', rate: 16.99 };
+        if (/^(mexico|méxico|mx)$/.test(c)) return { zone: 'CAMX', name: 'Mexico', rate: 16.99 };
+        if (EUROPE.indexOf(c) >= 0) return { zone: 'EU', name: 'UK & Europe', rate: 21.99 };
+        return { zone: 'WORLD', name: 'International', rate: 24.99 };
+      }
+      function currentZone() { var el = document.getElementById('shCountry'); return shipZone(el ? el.value : ''); }
+      function totals(alloc) {
+        var sl = sleevesQty * SLEEVE_PRICE;
+        var cs = (casesQty || 0) * 4.99;
+        var pt = patchCount() * PATCH_PRICE;
+        var sub = alloc.pkgDue + alloc.extrasDue + sl + pt + cs;
+        var z = currentZone();
+        var free = z.zone === 'US' && (alloc.freeShipping || sub >= CC.FREE_SHIP_OVER);
+        var ship = free ? 0 : z.rate;
+        var r2 = function (x) { return Math.round(x * 100) / 100; };
+        return { sleeves: r2(sl), cases: r2(cs), patches: r2(pt), subtotal: r2(sub), shipping: ship, shipZone: z.zone, total: r2(sub + ship) };
+      }
+
+      // ---- ship-to form (remembered on this device only) ----
+      var SHIP_FIELDS = { name: 'shName', email: 'shEmail', line1: 'shLine1', line2: 'shLine2', city: 'shCity', state: 'shState', zip: 'shZip', country: 'shCountry' };
+      var shipKey = 'cc_ship_' + sess.email;
+      (function prefillShip() {
+        var saved = {}; try { saved = JSON.parse(localStorage.getItem(shipKey) || '{}'); } catch (e) {}
+        if (!saved.name && sess.user.name) saved.name = sess.user.name;
+        if (!saved.email) saved.email = sess.email;
+        Object.keys(SHIP_FIELDS).forEach(function (k) { if (saved[k]) document.getElementById(SHIP_FIELDS[k]).value = saved[k]; });
+      })();
+      Object.keys(SHIP_FIELDS).forEach(function (k) {
+        document.getElementById(SHIP_FIELDS[k]).addEventListener('input', function () { this.classList.remove('bad'); });
+      });
+      document.getElementById('shCountry').addEventListener('input', function () { render(); });
+      try { render(); } catch (e) {}
+      function readShip() {
+        var out = {}, bad = [];
+        Object.keys(SHIP_FIELDS).forEach(function (k) {
+          var el = document.getElementById(SHIP_FIELDS[k]);
+          out[k] = el.value.trim();
+          var required = k !== 'line2';
+          var invalid = required && !out[k] || (k === 'email' && out[k] && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(out[k]));
+          el.classList.toggle('bad', !!invalid);
+          if (invalid) bad.push(k);
+        });
+        return { data: out, ok: !bad.length };
+      }
+
+      var TERMS_VERSION = '2026-11-06c';
+      var agreedAt = null;
+      document.getElementById('coAgree').addEventListener('change', function () {
+        agreedAt = this.checked ? new Date().toISOString() : null;
+      });
+      var placing = false;
+      function placeOrder(method) {
+        var items = cartItems();
+        if ((!items.length && !sleevesQty && !casesQty && !patchCount()) || placing) return;
+        var patchesNow = getPatches();
+        var ship = readShip();
+        var errEl = document.getElementById('shipErr');
+        if (!ship.ok) {
+          errEl.textContent = 'Please fill in your shipping info so we can send your cards.';
+          document.getElementById('shipForm').scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+        if (!document.getElementById('coAgree').checked || !agreedAt) {
+          errEl.textContent = 'Please confirm the age and Terms checkbox to place your order.';
+          document.getElementById('coAgree').focus();
+          return;
+        }
+        errEl.textContent = '';
+        localStorage.setItem(shipKey, JSON.stringify(ship.data));
+        var alloc = allocate(items);
+        var tot = totals(alloc);
+        placing = true;
+        var btns = document.querySelectorAll('#payStack .pay-btn, #placeFreeBtn');
+        btns.forEach(function (x) { x.disabled = true; });
+        var done = function () { placing = false; btns.forEach(function (x) { x.disabled = false; }); };
+
+        // full card data (with artwork) so the order can be printed later
+        Promise.all(items.map(function (it) {
+          if (it.type === 'package') {
+            var info = CC.packageInfo(it.tier);
+            return Promise.resolve({ type: 'package', tier: it.tier, title: info.name + ' Package', unit: info.price });
+          }
+          var p = projectById(it.id) || {};
+          var a = alloc.perItem[it.id];
+          return CC.imgResolve(p.image).then(function (src) {
+            var proj = JSON.parse(JSON.stringify(p)); proj.image = src || '';
+            return { type: 'card', title: p.title || 'Untitled', level: CC.levelForHours(CC.totalHours(p)).name,
+                     qty: it.qty, unit: a.unit, credited: a.credited, project: proj };
+          });
+        })).then(function (payloadItems) {
+          return fetch('/api/orders', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email: ship.data.email, shipping: ship.data, items: payloadItems, sleeves: sleevesQty, cases: casesQty, patches: patchesNow,
+                                   paymentMethod: method || 'Card', totals: tot,
+                                   policy: { agreedAt: agreedAt, version: TERMS_VERSION,
+                                             text: (document.querySelector('.policy-box').innerText + '\n' + document.querySelector('label.agree').innerText).replace(/\s+\n/g, '\n').trim() } })
+          }).then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.ok) throw new Error(j.error || 'order failed'); return j; }); });
+        }).then(function (res) {
+          // saved on our side — now finish locally
+          if (alloc.pkg) CC.buyPackage(alloc.pkg.tier);
+          if (alloc.creditsUsed > 0) CC.useCredits(alloc.creditsUsed);
+          var n = res.orderNo;
+          if (res.indigoPass) CC.setIndigoPass(res.indigoPass); // package = more daily Indigo messages on this device
+          CC.orders.add({
+            orderNo: n,
+            week: res.week,
+            serverToken: res.token,
+            policyAgreedAt: agreedAt,
+            date: Date.now(),
+            status: 'Placed',
+            paymentMethod: method || 'Card',
+            items: items.map(function (it) {
+              if (it.type === 'package') {
+                var info = CC.packageInfo(it.tier);
+                return { type: 'package', tier: it.tier, title: info.name + ' Package',
+                         credits: info.credits, qty: 1, unit: info.price, charged: 1 };
+              }
+              var p = projectById(it.id);
+              var a = alloc.perItem[it.id];
+              return { projectId: p.id, title: p.title || 'Untitled',
+                       level: CC.levelForHours(CC.totalHours(p)).name, qty: it.qty,
+                       credited: a.credited, charged: a.charged, unit: a.unit };
+            }).concat(sleevesQty ? [{ type: 'sleeves', title: 'Card sleeves (pack of 50)', qty: sleevesQty, unit: SLEEVE_PRICE, charged: sleevesQty }] : [])
+              .concat(casesQty ? [{ type: 'cases', title: 'Magnetic display case', qty: casesQty, unit: CASE_PRICE, charged: casesQty }] : [])
+              .concat(Object.keys(PATCH_NAMES).filter(function (k) { return patchesNow[k]; }).map(function (k) { return { type: 'patch', title: PATCH_NAMES[k], qty: patchesNow[k], unit: PATCH_PRICE, charged: patchesNow[k] }; })),
+            creditsUsed: alloc.creditsUsed,
+            shipping: tot.shipping,
+            amountDue: tot.total
+          });
+          CC.cart.clear();
+          sessionStorage.removeItem('cc_sleeves'); localStorage.removeItem('cc_sleeves'); sleevesQty = 0;
+          localStorage.removeItem('cc_cases'); casesQty = 0;
+          localStorage.removeItem(PATCH_KEY);
+          grid.style.display = 'none';
+          empty.style.display = 'none';
+          banner.style.display = 'none';
+          document.getElementById('orderNum').textContent = 'Order No. ' + n;
+          var c = CC.credits();
+          var extra = '';
+          if (alloc.creditsUsed > 0 && c) {
+            extra = ' You used ' + alloc.creditsUsed + ' package credit' + (alloc.creditsUsed === 1 ? '' : 's') +
+                    ' — ' + c.left + ' of ' + c.total + ' left.';
+          }
+          if (alloc.pkg) {
+            extra += ' Your ' + alloc.pkg.name + ' package is active' +
+                     (c ? ' — ' + c.left + ' of ' + c.total + ' credits left' : '') + '.';
+          }
+          document.querySelector('#orderConfirm p').textContent =
+            "Your cards are headed to print. We'll email you when they ship." + extra +
+            (method ? ' Paid with ' + method + ' (test order — no charge).' : '') +
+            ' Thank you for making every hour count.';
+          document.getElementById('orderConfirm').style.display = 'block';
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          done();
+        }).catch(function (e) {
+          errEl.textContent = (e && e.message === 'inappropriate')
+            ? 'One of your cards has a title or signature that isn\u2019t allowed on Canvas Card. Please edit it in My Collection, then try again.'
+            : 'We couldn\u2019t place your order right now. Nothing was charged — please try again in a moment.';
+          done();
+        });
+      }
+
+      // ---- Card preview modal (view a card from the cart; flip to see the back) ----
+      var mOverlay = document.getElementById('cardModalOverlay');
+      var mPreview = document.getElementById('cmPreview');
+      var modalProject = null, modalSide = 'front';
+      function openCardModal(p) {
+        modalProject = p; modalSide = 'front';
+        var hrs = CC.totalHours(p);
+        var lvl = CC.levelForHours(hrs);
+        mPreview.innerHTML = CC.cardHTML(p, 'front');
+        document.getElementById('cmTitle').textContent = p.title || 'Untitled';
+        document.getElementById('cmLevel').textContent = lvl.name + ' \u00b7 ' + hrs + 'h';
+        mOverlay.classList.add('open');
+      }
+      function closeCardModal() { mOverlay.classList.remove('open'); }
+      mPreview.addEventListener('click', function () {
+        if (!modalProject) return;
+        modalSide = modalSide === 'front' ? 'back' : 'front';
+        mPreview.innerHTML = CC.cardHTML(modalProject, modalSide);
+      });
+      document.getElementById('cmClose').addEventListener('click', closeCardModal);
+      mOverlay.addEventListener('click', function (e) { if (e.target === mOverlay) closeCardModal(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeCardModal(); });
+
+      document.querySelectorAll('#payStack .pay-btn').forEach(function (b) {
+        b.addEventListener('click', function () { placeOrder(b.getAttribute('data-method')); });
+      });
+      document.getElementById('placeFreeBtn').addEventListener('click', function () { placeOrder('Credits'); });
+
+      // ---- checkout closed (no payments yet) -> waitlist ----
+      document.body.classList.add('checkout-closed'); // closed until the server says otherwise
+      document.getElementById('wlBox').hidden = false;
+      document.getElementById('wlName').value = sess.user.name || '';
+      document.getElementById('wlEmail').value = sess.email || '';
+      CCWaitlist.checkoutOpen().then(function (open) {
+        if (open) { document.body.classList.remove('checkout-closed'); document.getElementById('wlBox').hidden = true; }
+      });
+      document.getElementById('wlJoin').addEventListener('click', function () {
+        var btn = this, m = document.getElementById('wlMsg');
+        var email = document.getElementById('wlEmail').value.trim();
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) { m.className = 'wl-msg err'; m.textContent = 'Please enter a valid email.'; return; }
+        if (!document.getElementById('wlAge').checked) { m.className = 'wl-msg err'; m.textContent = 'Please check the box: kids under 13 need a parent to sign up.'; return; }
+        var interest = cartItems().map(function (it) {
+          if (it.type === 'package') { var info = CC.packageInfo(it.tier) || {}; return { type: 'package', title: (info.name || it.tier) + ' Package', qty: 1 }; }
+          var p = projectById(it.id) || {};
+          return { type: 'card', title: p.title || 'Untitled', level: CC.levelForHours(CC.totalHours(p)).name, qty: it.qty };
+        });
+        btn.disabled = true; m.className = 'wl-msg'; m.textContent = 'Adding you\u2026';
+        CCWaitlist.join({ ageOk: true, email: email, name: document.getElementById('wlName').value.trim(), source: 'checkout', interest: interest }).then(function (r) {
+          btn.disabled = false;
+          if (r && r.ok) { m.className = 'wl-msg'; m.textContent = r.already ? 'You\u2019re already on the waitlist \u2014 we updated what you\u2019re waiting for. \u2726' : 'You\u2019re on the waitlist, and your first card is free! We\u2019ll email you as soon as ordering opens. \u2726'; }
+          else { m.className = 'wl-msg err'; m.textContent = (r && r.error) || 'Something went wrong \u2014 please try again.'; }
+        });
+      });
+
+      render();
+    })();
+  </script>
+<script src="cc-design/auth-nav.js?v=10"></script>
+</body>
+</html>

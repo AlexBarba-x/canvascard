@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <title>My Orders — Canvas Card</title>
+  <meta name="description" content="Your Canvas Card orders." />
+  <link rel="canonical" href="https://canvascard.ai/orders.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Canvas Card" />
+  <meta property="og:title" content="My Orders — Canvas Card" />
+  <meta property="og:description" content="Your Canvas Card orders." />
+  <meta property="og:url" content="https://canvascard.ai/orders.html" />
+  <meta property="og:image" content="https://canvascard.ai/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Canvas Card — your art turned into collectible trading cards" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="My Orders — Canvas Card" />
+  <meta name="twitter:description" content="Your Canvas Card orders." />
+  <meta name="twitter:image" content="https://canvascard.ai/og-image.jpg" />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/png" href="canvascard-icon.png"/>
+  <link rel="stylesheet" href="cc-design/cc.css?v=13"/>
+  <link rel="stylesheet" href="cc-design/cc-card.css?v=23"/>
+  <style>
+    .orderspage { min-height: calc(100vh - 200px); }
+    .orderspage .cc-eyebrow { font-size: 14px; color: #c9b8f0; }
+    .orderspage .cc-h2 { font-size: clamp(2.6rem, 5.5vw, 3.6rem); color: #fdfcf9; }
+    .orderspage .cc-h2 em { color: #cdbcf5; }
+    .orderspage .cc-lede { color: #f2efe8; font-size: 1.25rem; line-height: 1.75; }
+
+    .login-prompt, .empty-orders {
+      margin-top: 52px; padding: 48px 40px; text-align: center;
+      background: var(--cc-wall); border: 1px solid var(--cc-rule); border-radius: var(--radius-art);
+    }
+    .login-prompt h3, .empty-orders h3 { font-family: var(--font-serif); font-weight: 500; font-size: 1.7rem; color: #fdfcf9; margin-bottom: 12px; }
+    .login-prompt p, .empty-orders p { color: #f0ece2; font-size: 1.15rem; margin-bottom: 26px; line-height: 1.8; }
+
+    .order-list { display: flex; flex-direction: column; gap: 30px; margin-top: 52px; }
+    .order-card {
+      background: var(--cc-card); border: 1px solid var(--cc-rule);
+      border-radius: var(--radius-art); padding: 28px 30px;
+    }
+    .oc-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      padding-bottom: 18px; border-bottom: 1px solid var(--cc-rule); margin-bottom: 18px;
+    }
+    .oc-num { font-family: var(--font-sans); font-size: 13px; font-weight: 600; letter-spacing: var(--tracking-label); text-transform: uppercase; color: #cdbcf5; }
+    .oc-date { font-family: var(--font-sans); font-size: 0.95rem; color: #e8e5ef; }
+    .oc-badge {
+      font-family: var(--font-sans); font-size: 11px; font-weight: 600;
+      letter-spacing: 0.14em; text-transform: uppercase; color: #cdbcf5;
+      border: 1px solid var(--cc-rule-lt); border-radius: 999px; padding: 6px 14px;
+    }
+    .oc-item {
+      display: flex; align-items: center; gap: 20px; padding: 14px 0;
+      border-bottom: 1px solid var(--cc-rule);
+    }
+    .oc-item:last-of-type { border-bottom: none; }
+    .oc-thumb { width: 62px; height: 112px; flex-shrink: 0; overflow: hidden; }
+    .oc-thumb .thumb-scale { transform: scale(0.31); transform-origin: top left; width: 200px; }
+    .oc-item .t { font-family: var(--font-serif); font-weight: 500; font-size: 1.25rem; color: #fdfcf9; }
+    .oc-item .l {
+      font-family: var(--font-sans); font-size: 11px; font-weight: 600;
+      letter-spacing: var(--tracking-label); text-transform: uppercase; color: #cdbcf5; margin-top: 3px;
+    }
+    .oc-item .info { flex: 1; min-width: 0; }
+    .oc-item .qty { font-family: var(--font-sans); font-size: 0.95rem; color: #e8e5ef; white-space: nowrap; }
+    .oc-totals {
+      display: flex; gap: 26px; flex-wrap: wrap; margin-top: 16px; padding-top: 16px;
+      border-top: 1px solid var(--cc-rule);
+      font-family: var(--font-sans); font-size: 0.98rem; color: #f2efe8;
+    }
+    .oc-totals .due { color: #fdfcf9; font-weight: 500; }
+    .oc-totals em { color: #cdbcf5; font-style: normal; }
+      .oc-live { margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.08); font-size: 0.9rem; line-height: 1.6; }
+    .oc-live:empty { display: none; }
+    .oc-note { color: var(--cc-bone-bright, #e9e4f0); }
+    .oc-track, .oc-help { margin-top: 6px; color: var(--cc-text-faint, #a49fb0); }
+    .oc-track a, .oc-help a { color: var(--cc-lavender, #c9b8e8); }
+    .oc-cancel, .oc-confirm button { margin-top: 10px; padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(240,165,165,0.6); background: transparent; color: #f0a5a5; font: inherit; font-size: 0.85rem; cursor: pointer; }
+    .oc-confirm { margin-top: 10px; color: var(--cc-bone-bright, #e9e4f0); }
+    .oc-confirm .oc-no { border-color: rgba(255,255,255,0.25); color: inherit; }
+</style>
+  <link rel="manifest" href="manifest.webmanifest"/>
+  <meta name="theme-color" content="#201E27"/>
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="apple-mobile-web-app-title" content="Canvas Card"/>
+</head>
+<body>
+
+  <nav class="cc-nav">
+    <a class="cc-brand" href="canvascard.html?v=6">
+      <img class="cc-glow-logo" src="canvascard-icon.png" alt="Canvas Card"/>
+    </a>
+    <div class="nav-right">
+      <a href="canvascard-new-project.html?v=12" class="cc-btn cc-btn-primary">New Project</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="menuPanel">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <section class="orderspage cc-section">
+    <div class="cc-inner">
+      <div class="cc-eyebrow">My Orders</div>
+      <h2 class="cc-h2">Every card, <em>on its way.</em></h2>
+      <p class="cc-lede">Your print orders — what you ordered, when, and where it stands.</p>
+
+      <div class="login-prompt" id="loginPrompt" style="display:none">
+        <h3>Log in to see your orders.</h3>
+        <p>Your orders live in your account.</p>
+        <a class="cc-btn cc-btn-primary" href="auth.html">Log In / Sign Up</a>
+      </div>
+
+      <div class="empty-orders" id="emptyOrders" style="display:none">
+        <h3>No orders yet.</h3>
+        <p>Pick a card from your collection and have it printed for real.</p>
+        <a class="cc-btn cc-btn-primary" href="my-collection.html?v=5">Go to My Collection</a>
+      </div>
+
+      <div class="order-list" id="orderList"></div>
+    </div>
+  </section>
+
+  <footer class="cc-footer">
+    <div class="f-mark"><img src="cc-design/assets/canvas-card-mark.svg" alt=""/></div>
+    <div class="f-word">Canvas Card</div>
+    <p>Every hour counts · © 2026 Canvas Card</p>
+  </footer>
+
+  <div class="menu-overlay" id="menuOverlay"></div>
+  <aside class="menu-panel" id="menuPanel" aria-hidden="true">
+    <div class="menu-label">Menu</div>
+    <ul>
+      <li><a href="canvascard.html?v=6">Home</a></li>
+      <li><a href="how-it-works.html?v=6">How It Works</a></li>
+      <li><a href="packages.html?v=6">Packages</a></li>
+      <li><a href="levels.html?v=6">Levels</a></li>
+      <li><a href="merch.html?v=6">Merch</a></li>
+      <li><a href="canvascard-new-project.html?v=12">New Project</a></li>
+      <li><a href="canvascard-indigo.html?v=7">Talk to Indigo</a></li>
+    </ul>
+    <a href="canvascard.html?v=6#waitlist" class="menu-waitlist">Join the Waitlist</a>
+  </aside>
+  <script>
+    (function () {
+      var toggle = document.getElementById('menuToggle');
+      var panel = document.getElementById('menuPanel');
+      var overlay = document.getElementById('menuOverlay');
+      function setMenu(open) {
+        toggle.classList.toggle('open', open);
+        panel.classList.toggle('open', open);
+        overlay.classList.toggle('open', open);
+        toggle.setAttribute('aria-expanded', open);
+        toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        panel.setAttribute('aria-hidden', !open);
+      }
+      toggle.addEventListener('click', function () { setMenu(!panel.classList.contains('open')); });
+      overlay.addEventListener('click', function () { setMenu(false); });
+      panel.addEventListener('click', function (e) { if (e.target.tagName === 'A') setMenu(false); });
+      if (location.hash === '#menu') setMenu(true);
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+    })();
+  </script>
+  <script src="cc-design/cc-cards.js?v=37"></script>
+  <script>
+    (function () {
+      var sess = CC.currentUser();
+      if (!sess) {
+        document.getElementById('loginPrompt').style.display = 'block';
+        return;
+      }
+      var orders = CC.orders.list().slice().sort(function (a, b) { return (b.date || 0) - (a.date || 0); });
+      if (!orders.length) {
+        document.getElementById('emptyOrders').style.display = 'block';
+        return;
+      }
+      var projects = sess.user.projects || [];
+      function projectById(id) {
+        return projects.find(function (p) { return String(p.id) === String(id); });
+      }
+      function money(n) { return '$' + (parseFloat(n) || 0).toFixed(2); }
+      var list = document.getElementById('orderList');
+      orders.forEach(function (o) {
+        var card = document.createElement('div');
+        card.className = 'order-card';
+        var html =
+          '<div class="oc-head">' +
+            '<div><div class="oc-num">Order ' + CC.esc(o.orderNo) + '</div>' +
+            '<div class="oc-date">' + new Date(o.date).toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' }) + '</div></div>' +
+            '<div class="oc-badge">' + CC.esc(o.status || 'Placed') + '</div>' +
+          '</div>';
+        (o.items || []).forEach(function (it) {
+          if (it.type === 'package') {
+            html += '<div class="oc-item">' +
+              '<div class="info"><div class="t">' + CC.esc(it.title) + '</div>' +
+              '<div class="l">' + (it.credits || 0) + ' card credits</div></div>' +
+              '<div class="qty">' + money(it.unit) + '</div>' +
+            '</div>';
+            return;
+          }
+          var p = projectById(it.projectId);
+          html += '<div class="oc-item">' +
+            (p ? '<div class="oc-thumb"><div class="thumb-scale">' + CC.cardHTML(p, 'front') + '</div></div>' : '') +
+            '<div class="info"><div class="t">' + CC.esc(it.title) + '</div>' +
+            '<div class="l">' + CC.esc(it.level || '') + '</div></div>' +
+            '<div class="qty">× ' + (it.qty || 1) +
+            (it.credited ? ' · ' + it.credited + ' credit' + (it.credited === 1 ? '' : 's') : '') +
+            (it.charged ? ' · ' + money(it.charged * it.unit) : '') + '</div>' +
+          '</div>';
+        });
+        html += '<div class="oc-totals">' +
+          (o.creditsUsed ? '<span><em>' + o.creditsUsed + '</em> credit' + (o.creditsUsed === 1 ? '' : 's') + ' used</span>' : '') +
+          '<span>Shipping ' + (o.shipping ? money(o.shipping) : 'Free') + '</span>' +
+          '<span class="due">Paid ' + money(o.amountDue) + '</span>' +
+          (o.paymentMethod ? '<span>via <em>' + CC.esc(o.paymentMethod) + '</em></span>' : '') +
+        '</div>';
+        html += '<div class="oc-live" data-ono="' + CC.esc(o.orderNo) + '"></div>';
+        card.innerHTML = html;
+        list.appendChild(card);
+        if (o.serverToken) loadLive(o, card.querySelector('.oc-live'), card);
+      });
+
+      // ---- live status from Canvas Card: cancel button, deadline, tracking ----
+      var TRACK = {
+        USPS: 'https://tools.usps.com/go/TrackConfirmAction?tLabels=',
+        UPS: 'https://www.ups.com/track?tracknum=',
+        FedEx: 'https://www.fedex.com/fedextrack/?trknbr='
+      };
+      function sundayOf(week) {
+        if (!week) return '';
+        var d = new Date(week + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + 6);
+        return d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' });
+      }
+      function post(path, o) {
+        return fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ orderNo: o.orderNo, token: o.serverToken }) })
+          .then(function (r) { return r.json(); });
+      }
+      function paint(o, box, card, st) {
+        var badge = card.querySelector('.oc-badge');
+        var label = st.status === 'New' ? 'Placed' : (st.status === 'Ordered at MPC' ? 'Printing' : st.status);
+        if (badge) badge.textContent = label;
+        var h = '';
+        if (st.status === 'New') {
+          h = '<div class="oc-note">You can cancel for a full refund until your order goes to print — usually by the end of <b>' + CC.esc(sundayOf(st.week)) + '</b>. Once it\u2019s printing, it can\u2019t be canceled.</div>' +
+              '<button class="oc-cancel" type="button">Cancel order</button>' +
+              '<div class="oc-confirm" hidden>Cancel this order for a full refund? <button class="oc-yes" type="button">Yes, cancel it</button> <button class="oc-no" type="button">Keep it</button></div>';
+        } else if (st.status === 'Ordered at MPC') {
+          h = '<div class="oc-note">This order is already being printed, so it can\u2019t be canceled.' + (st.tracking && st.tracking.number ? '' : ' We\u2019ll add tracking as soon as it ships.') + '</div>';
+        } else if (st.status === 'Shipped') {
+          h = '<div class="oc-note">Your order is on its way!</div>';
+        } else if (st.status === 'Cancelled' || st.status === 'Refunded') {
+          h = '<div class="oc-note">This order was cancelled. ' + (st.status === 'Refunded' ? 'Your refund has been sent.' : 'You\u2019ll get a full refund.') + '</div>';
+        }
+        if (st.tracking && st.tracking.number) {
+          var url = (TRACK[st.tracking.carrier] || TRACK.USPS) + encodeURIComponent(st.tracking.number);
+          h += '<div class="oc-track">Tracking (' + CC.esc(st.tracking.carrier) + '): <a href="' + url + '" target="_blank" rel="noopener noreferrer">' + CC.esc(st.tracking.number) + '</a></div>';
+        }
+        h += '<div class="oc-help">Problem with your order? Email <a href="mailto:sydney@canvascard.ai">sydney@canvascard.ai</a> within 5 days of receiving it.</div>';
+        box.innerHTML = h;
+        var btn = box.querySelector('.oc-cancel'), conf = box.querySelector('.oc-confirm');
+        if (btn) {
+          btn.onclick = function () { btn.hidden = true; conf.hidden = false; };
+          box.querySelector('.oc-no').onclick = function () { conf.hidden = true; btn.hidden = false; };
+          box.querySelector('.oc-yes').onclick = function () {
+            this.disabled = true;
+            post('/api/orders/cancel', o).then(function (r) {
+              if (r.ok) {
+                CC.orders.update(o.orderNo, { status: 'Cancelled' });
+                CC.orders.undoCredits(o.orderNo);
+              }
+              paint(o, box, card, r.status ? r : st);
+            }).catch(function () { box.querySelector('.oc-confirm').textContent = 'Couldn\u2019t reach Canvas Card — try again in a moment.'; });
+          };
+        }
+      }
+      function loadLive(o, box, card) {
+        post('/api/orders/status', o).then(function (st) { if (st && st.ok) paint(o, box, card, st); }).catch(function () {});
+      }
+    })();
+  </script>
+<script src="cc-design/auth-nav.js?v=10"></script>
+</body>
+</html>

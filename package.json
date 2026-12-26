@@ -1,0 +1,17 @@
+{
+  "name": "canvascard",
+  "version": "1.0.0",
+  "description": "Canvas Card — trading card platform for young artists",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node start.js",
+    "build": "echo 'No build step needed'"
+  },
+  "dependencies": {
+    "puppeteer": "^22.0.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

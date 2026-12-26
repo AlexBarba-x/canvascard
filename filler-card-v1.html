@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@400;500;600&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  body {
+    margin: 0;
+    background: #D8D5CF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 60px 0;
+  }
+
+  .card {
+    width: 560px;
+    height: 784px;
+    background: #FFFFFF;
+    border-radius: 12px;
+    box-shadow: 0 24px 70px rgba(0,0,0,0.22);
+    padding: 29px 34px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+
+  /* Corner washes */
+  .card::before {
+    content: '';
+    position: absolute;
+    top: -90px; right: -90px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(94,147,160,0.35), rgba(226,112,91,0.25) 55%, transparent 75%);
+    filter: blur(26px);
+    z-index: 0;
+  }
+  .card::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: -90px;
+    width: 310px; height: 310px;
+    background: radial-gradient(circle, rgba(214,69,80,0.22), rgba(240,201,122,0.2) 55%, transparent 75%);
+    filter: blur(26px);
+    z-index: 0;
+  }
+
+  .inner { position: relative; z-index: 1; display: flex; flex-direction: column; height: 100%; }
+
+  /* ===== TOP: Certificate ===== */
+  .seal {
+    width: 54px; height: 54px;
+    margin: 20px auto 14px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #F0C97A, #D9A94E 65%, #B8862F);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 10px rgba(184,134,47,0.35);
+    position: relative;
+  }
+  .seal::before {
+    content: '';
+    position: absolute;
+    inset: 5px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.55);
+  }
+  .seal span {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: #FFFDF6;
+    letter-spacing: 0.5px;
+  }
+
+  .brand {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.68rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #8A8378;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+  .cert-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.15rem;
+    font-weight: 600;
+    color: #1E2528;
+    text-align: center;
+    line-height: 1.1;
+    margin: 0 0 18px;
+  }
+
+  .cert-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.13rem;
+    font-weight: 500;
+    color: #3A423F;
+    text-align: center;
+    line-height: 1.55;
+    margin: 0 auto 26px;
+    max-width: 380px;
+  }
+
+  .cert-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 380px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .field-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .field-label {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.68rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #8A8378;
+    font-weight: 500;
+  }
+  .field-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #1E2528;
+  }
+  .field-value.hand {
+    font-family: 'Caveat', cursive;
+    font-size: 1.5rem;
+    font-weight: 600;
+  }
+
+  /* ===== Divider ===== */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 26px 0 18px;
+  }
+  .divider .line { flex: 1; height: 1px; background: rgba(30,37,40,0.12); }
+  .divider .diamond {
+    width: 6px; height: 6px;
+    background: #D9A94E;
+    transform: rotate(45deg);
+  }
+
+  /* ===== BOTTOM: Rarity Check ===== */
+  .rarity-title {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #1E2528;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 4px;
+  }
+  .rarity-sub {
+    font-family: 'Caveat', cursive;
+    font-size: 1.15rem;
+    color: #8A8378;
+    text-align: center;
+    margin-bottom: 14px;
+  }
+
+  .rarity-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 400px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .rarity-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .box {
+    width: 15px; height: 15px;
+    border: 1.5px solid #9A938A;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .r-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.12rem;
+    font-weight: 600;
+    color: #1E2528;
+    flex: 1;
+  }
+  .r-hours {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.66rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #8A8378;
+  }
+  .rarity-row.oneofone .box {
+    border-color: #C79A3F;
+    box-shadow: 0 0 0 1px rgba(217,169,78,0.3), 0 0 8px rgba(217,169,78,0.25);
+  }
+  .rarity-row.oneofone .r-name {
+    color: #A87C28;
+  }
+  .rarity-row.oneofone .r-hours { color: #C79A3F; }
+
+  .footer {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid rgba(30,37,40,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer .hand { font-family: 'Caveat', cursive; font-size: 1.35rem; color: #1E2528; }
+  .footer .no {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.62rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #8A8378;
+  }
+</style>
+  <link rel="manifest" href="manifest.webmanifest"/>
+  <meta name="theme-color" content="#201E27"/>
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="apple-mobile-web-app-title" content="Canvas Card"/>
+</head>
+<body>
+  <div class="card">
+    <div class="inner">
+      <div class="seal"><span>CC</span></div>
+      <div class="brand">CanvasCard</div>
+      <div class="cert-title">Certificate of Authenticity</div>
+      <p class="cert-text">This certifies that the artwork in this pack is an original creation. Every CanvasCard represents real hours, real materials, and real vision.</p>
+
+      <div class="cert-fields">
+        <div class="field-row"><div class="field-label">Artist</div><div class="field-value hand">Sydney B.</div></div>
+        <div class="field-row"><div class="field-label">Pack No.</div><div class="field-value">No. 001</div></div>
+        <div class="field-row"><div class="field-label">Date</div><div class="field-value">August 2026</div></div>
+      </div>
+
+      <div class="divider"><div class="line"></div><div class="diamond"></div><div class="line"></div></div>
+
+      <div class="rarity-title">Rarity Check</div>
+      <div class="rarity-sub">check the level you pulled</div>
+      <div class="rarity-list">
+        <div class="rarity-row"><div class="box"></div><div class="r-name">Print</div><div class="r-hours">1–3 hrs</div></div>
+        <div class="rarity-row"><div class="box"></div><div class="r-name">Original</div><div class="r-hours">4–6 hrs</div></div>
+        <div class="rarity-row"><div class="box"></div><div class="r-name">Exhibit</div><div class="r-hours">7–9 hrs</div></div>
+        <div class="rarity-row"><div class="box"></div><div class="r-name">Collection</div><div class="r-hours">10–15 hrs</div></div>
+        <div class="rarity-row"><div class="box"></div><div class="r-name">Museum Piece</div><div class="r-hours">16+ hrs</div></div>
+        <div class="rarity-row oneofone"><div class="box"></div><div class="r-name">One of One</div><div class="r-hours">30+ hrs</div></div>
+      </div>
+
+      <div class="footer">
+        <div class="hand">Sydney B.</div>
+        <div class="no">CanvasCard · Authentic</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

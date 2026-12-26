@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <title>Start a New Project — Canvas Card</title>
+  <meta name="description" content="Start a new Canvas Card project: add your hours, your progress photos and your finished art to make your card." />
+  <link rel="canonical" href="https://canvascard.ai/canvascard-new-project.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Canvas Card" />
+  <meta property="og:title" content="Start a New Project — Canvas Card" />
+  <meta property="og:description" content="Start a new Canvas Card project: add your hours, your progress photos and your finished art to make your card." />
+  <meta property="og:url" content="https://canvascard.ai/canvascard-new-project.html" />
+  <meta property="og:image" content="https://canvascard.ai/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Canvas Card — your art turned into collectible trading cards" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Start a New Project — Canvas Card" />
+  <meta name="twitter:description" content="Start a new Canvas Card project: add your hours, your progress photos and your finished art to make your card." />
+  <meta name="twitter:image" content="https://canvascard.ai/og-image.jpg" />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/png" href="canvascard-icon.png"/>
+  <link rel="stylesheet" href="cc-design/cc.css?v=13"/>
+  <link rel="stylesheet" href="cc-design/cc-card.css?v=23"/>
+  <style>
+    .project { min-height: calc(100vh - 200px); }
+    .project .cc-lede { color: var(--cc-bone-bright); font-size: 1.1rem; line-height: 1.9; }
+    .project-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 44px; align-items: start; margin-top: 52px;
+    }
+
+    /* ---------- FORM ---------- */
+    .project-form {
+      background: var(--cc-wall); border: 1px solid var(--cc-rule);
+      border-radius: var(--radius-art); padding: 36px 32px;
+    }
+    .project-form h3 {
+      font-family: var(--font-serif); font-weight: 500; font-size: 1.75rem;
+      color: var(--cc-bone-bright); margin-bottom: 26px;
+    }
+    .project-form .cc-btn { margin-top: 6px; border: none; }
+
+    .palette-row { display: flex; gap: 12px; align-items: center; }
+    .palette-row input[type=color] {
+      width: 44px; height: 44px; padding: 2px; cursor: pointer;
+      border: 1px solid var(--cc-rule-lt); border-radius: 50%;
+      background: var(--cc-night); appearance: none; -webkit-appearance: none;
+    }
+    .palette-row input[type=color]::-webkit-color-swatch-wrapper { padding: 3px; }
+    .palette-row input[type=color]::-webkit-color-swatch { border: none; border-radius: 50%; }
+    .palette-hint { font-size: 11px; color: var(--cc-text-faint); letter-spacing: 0.04em; }
+
+    .size-row { display: flex; align-items: center; gap: 8px; }
+    .size-row input[type=number] { width: 86px; text-align: center; -moz-appearance: textfield; }
+    .size-row input[type=number]::-webkit-outer-spin-button,
+    .size-row input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    .size-unit { font-family: var(--font-serif); font-size: 1.3rem; color: var(--cc-bone-bright); margin-left: -4px; }
+    .size-x { font-family: var(--font-serif); font-size: 1.2rem; color: var(--cc-text-faint); padding: 0 4px; }
+    .field input[type=file] { padding: 9px 12px; font-size: 0.82rem; cursor: pointer; }
+    .field input[type=file]::file-selector-button {
+      font-family: var(--font-sans); font-size: 10px; font-weight: 600;
+      letter-spacing: var(--tracking-label); text-transform: uppercase;
+      background: var(--cc-bone); color: #22212B; border: none; padding: 8px 14px;
+      margin-right: 12px; cursor: pointer;
+    }
+    .sig-preview {
+      font-family: var(--font-script); font-size: 1.7rem; color: var(--cc-lavender);
+      min-height: 34px; margin-top: 6px;
+    }
+    .upload-preview {
+      margin-top: 10px; display: none; width: 120px; border-radius: var(--radius-art);
+      border: 1px solid var(--cc-rule-lt);
+    }
+    .form-msg { margin-top: 14px; font-size: 0.92rem; color: var(--cc-lavender); min-height: 1.4em; }
+
+    /* ---------- SESSIONS / TIMER ---------- */
+    .sessions-box {
+      border: 1px solid var(--cc-rule-lt); border-radius: var(--radius-art);
+      padding: 16px 16px 14px; margin-top: 6px;
+    }
+    .sess-hint { font-size: 0.85rem; color: var(--cc-text-faint); line-height: 1.6; margin-bottom: 12px; }
+    .sess-total { font-family: var(--font-serif); font-size: 1.15rem; color: var(--cc-bone-bright); margin-bottom: 10px; }
+    .sess-total em { color: var(--cc-lavender); font-style: normal; }
+    .sess-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+    .sess-row {
+      display: flex; align-items: center; gap: 12px;
+      font-family: var(--font-sans); font-size: 0.88rem; color: var(--cc-bone-bright);
+      padding: 7px 10px; background: var(--cc-night); border-radius: 8px;
+    }
+    .sess-row img { width: 38px; height: 38px; object-fit: cover; border-radius: 6px; border: 1px solid var(--cc-rule-lt); flex-shrink: 0; }
+    .sess-row .sd { flex: 1; }
+    .sess-row .sm { color: var(--cc-lavender); white-space: nowrap; }
+    .sess-row .thumb-pair { display: flex; gap: 4px; flex-shrink: 0; }
+    .sess-tag {
+      font-family: var(--font-sans); font-size: 9px; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap;
+      padding: 3px 8px; border-radius: 999px; flex-shrink: 0;
+    }
+    .sess-tag.verified { color: var(--cc-lavender); border: 1px solid rgba(205,188,245,0.45); }
+    .sess-tag.review { color: #d9b45c; border: 1px solid rgba(217,180,92,0.45); }
+    .manual-link {
+      background: none; border: none; cursor: pointer; padding: 0; margin-top: 10px;
+      display: block; font-family: var(--font-sans); font-size: 11px; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--cc-text-faint);
+      text-decoration: underline; text-underline-offset: 3px;
+    }
+    .manual-link:hover { color: var(--cc-lavender); }
+    .manual-form {
+      display: none; margin-top: 14px; padding: 14px 14px 12px;
+      background: var(--cc-night); border: 1px solid var(--cc-rule-lt); border-radius: 8px;
+    }
+    .manual-form.open { display: block; }
+    .manual-form h5 {
+      font-family: var(--font-sans); font-size: 11px; font-weight: 600;
+      letter-spacing: 0.16em; text-transform: uppercase; color: var(--cc-lavender);
+      margin-bottom: 4px;
+    }
+    .manual-form .mf-hint { font-size: 0.8rem; color: var(--cc-text-faint); line-height: 1.55; margin-bottom: 12px; }
+    .mf-photos { display: flex; gap: 12px; }
+    .mf-photos .field { flex: 1; margin-bottom: 12px; }
+    .mf-photos img { display: none; margin-top: 8px; width: 64px; height: 64px; object-fit: cover; border-radius: 6px; border: 1px solid var(--cc-rule-lt); }
+    .mf-row { display: flex; gap: 12px; }
+    .mf-row .field { flex: 1; }
+    .manual-form .field label { font-size: 10px; }
+    .mf-actions { display: flex; gap: 10px; margin-top: 4px; }
+    .mf-msg { margin-top: 10px; font-size: 0.85rem; color: var(--cc-lavender); min-height: 1.3em; }
+    .timer-live {
+      display: none; align-items: center; gap: 14px; margin-top: 4px;
+    }
+    .timer-live.on { display: flex; }
+    .timer-clock {
+      font-family: var(--font-sans); font-variant-numeric: tabular-nums;
+      font-size: 1.5rem; color: var(--cc-lavender); letter-spacing: 0.04em;
+    }
+    .timer-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--cc-lavender);
+      animation: pulse 1.6s infinite;
+    }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.25; } }
+
+    /* ---------- INDIGO STATUS ROW ---------- */
+    .indigo-row {
+      display: flex; align-items: center; gap: 10px;
+      font-family: var(--font-sans); font-size: 0.92rem; color: var(--cc-bone-bright);
+    }
+    .indigo-row a { color: var(--cc-lavender); text-underline-offset: 3px; }
+    .indigo-row .ok { color: var(--cc-lavender); }
+    .recrop-btn {
+      display: none; margin-top: 8px; background: none; border: none; cursor: pointer;
+      font-family: var(--font-sans); font-size: 11px; font-weight: 600;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--cc-lavender);
+      padding: 0; text-decoration: underline; text-underline-offset: 3px;
+    }
+
+    /* ---------- CROP MODAL ---------- */
+    .crop-overlay {
+      position: fixed; inset: 0; z-index: 300; display: none;
+      align-items: center; justify-content: center;
+      background: rgba(10, 9, 14, 0.82); padding: 20px;
+    }
+    .crop-overlay.open { display: flex; }
+    .crop-box {
+      background: var(--cc-wall); border: 1px solid var(--cc-rule);
+      border-radius: var(--radius-art); padding: 26px 26px 22px;
+      display: flex; flex-direction: column; align-items: center; gap: 16px;
+      max-width: calc(100vw - 32px);
+    }
+    .crop-box h4 {
+      font-family: var(--font-serif); font-weight: 500; font-size: 1.3rem;
+      color: var(--cc-bone-bright);
+    }
+    .crop-box .crop-hint { font-size: 0.85rem; color: var(--cc-text-faint); margin-top: -8px; }
+    #cropCanvas {
+      border: 1px solid var(--cc-rule-lt); border-radius: 4px;
+      cursor: grab; touch-action: none; background: #17151D;
+      max-width: 100%; height: auto;
+    }
+    #cropCanvas.dragging { cursor: grabbing; }
+    .crop-zoom { display: flex; align-items: center; gap: 12px; width: 100%; }
+    .crop-zoom label {
+      font-family: var(--font-sans); font-size: 10px; font-weight: 600;
+      letter-spacing: 0.18em; text-transform: uppercase; color: var(--cc-bone);
+    }
+    .crop-zoom input[type=range] { flex: 1; accent-color: var(--cc-lavender); }
+    .crop-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+
+    .login-prompt {
+      margin-top: 52px; padding: 40px;
+      background: var(--cc-wall); border: 1px solid var(--cc-rule);
+      border-radius: var(--radius-art); text-align: center;
+    }
+    .login-prompt h3 { font-family: var(--font-serif); font-weight: 500; font-size: 1.6rem; color: var(--cc-bone-bright); margin-bottom: 12px; }
+    .login-prompt p { color: var(--cc-bone-bright); margin-bottom: 26px; line-height: 1.8; }
+
+    /* ---------- CARD PREVIEW COLUMN ---------- */
+    .card-stage {
+      background: var(--cc-card); border: 1px solid var(--cc-rule);
+      border-radius: var(--radius-card); padding: 34px 26px 30px;
+      display: flex; flex-direction: column; align-items: center; gap: 22px;
+      min-height: 420px; justify-content: center;
+    }
+    .card-stage .stage-label {
+      font-family: var(--font-sans); font-size: 11px; font-weight: 600;
+      letter-spacing: var(--tracking-wide); text-transform: uppercase; color: var(--cc-bone);
+    }
+    .card-stage .stage-empty {
+      font-family: var(--font-serif); font-style: italic; font-size: 1.15rem;
+      color: var(--cc-text-faint); text-align: center; line-height: 1.7; max-width: 280px;
+    }
+    .card-duo { display: flex; gap: 28px; flex-wrap: wrap; justify-content: center; }
+    .card-col { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .card-side-label {
+      font-family: var(--font-sans); font-weight: 500; font-size: 11px;
+      letter-spacing: 0.28em; text-transform: uppercase; color: var(--cc-bone);
+    }
+    .stage-level {
+      font-family: var(--font-serif); font-weight: 500; font-size: 1.4rem; color: var(--cc-gold);
+    }
+    .stage-actions { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+
+    /* ---------- CARD REVEAL ---------- */
+    @keyframes cc-reveal {
+      0%   { opacity: 0; transform: perspective(1100px) rotateY(78deg) scale(0.86); filter: brightness(0.6); }
+      55%  { opacity: 1; transform: perspective(1100px) rotateY(-8deg) scale(1.03); filter: brightness(1.15); }
+      100% { opacity: 1; transform: perspective(1100px) rotateY(0deg) scale(1); filter: brightness(1); }
+    }
+    @keyframes cc-reveal-glow {
+      0%   { box-shadow: 0 0 0 rgba(205,188,245,0); }
+      55%  { box-shadow: 0 0 46px rgba(205,188,245,0.35); }
+      100% { box-shadow: 0 18px 40px rgba(0,0,0,0.45); }
+    }
+    @keyframes cc-fade-up {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .revealing .card-col { animation: cc-reveal 1.1s cubic-bezier(0.19, 1, 0.22, 1) both; }
+    .revealing .card-col:nth-child(2) { animation-delay: 0.35s; }
+    .revealing .card-col .tc-frame { animation: cc-reveal-glow 1.4s ease both; }
+    .revealing .card-col:nth-child(2) .tc-frame { animation-delay: 0.35s; }
+    .reveal-meta { animation: cc-fade-up 0.8s ease 1.1s both; }
+    @media (prefers-reduced-motion: reduce) {
+      .revealing .card-col, .revealing .card-col .tc-frame, .reveal-meta { animation: none; }
+    }
+
+    /* ---------- FOIL PACK STAGE ---------- */
+    .pack-stage { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+    .pack-hint {
+      font-family: var(--font-sans); font-size: 11px; font-weight: 600;
+      letter-spacing: 0.24em; text-transform: uppercase; color: var(--cc-lavender);
+      animation: cc-fade-up 0.7s ease 0.3s both;
+    }
+
+    .verified-note {
+      margin-top: 28px; padding: 20px 22px;
+      background: var(--cc-card);
+      border-left: 2px solid var(--cc-lavender);
+    }
+    .verified-note h4 {
+      font-family: var(--font-sans); font-size: 12px; font-weight: 600;
+      letter-spacing: var(--tracking-label); text-transform: uppercase;
+      color: var(--cc-lavender); margin-bottom: 10px;
+    }
+    .verified-note p { font-size: 0.98rem; color: var(--cc-bone-bright); line-height: 1.8; }
+
+    @media (max-width: 900px) {
+      .project-grid { grid-template-columns: 1fr; }
+    }
+      .field input.mod-bad { border-color: #e58a8a !important; box-shadow: 0 0 0 2px rgba(229,138,138,0.25); }
+    .mod-msg { color: #f0a5a5; font-size: 0.88rem; margin-top: 6px; min-height: 1.2em; }
+    .res-notice { margin-top: 12px; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(233,196,106,0.55); background: rgba(233,196,106,0.08); }
+    .res-notice.bad { border-color: rgba(240,165,165,0.6); background: rgba(240,165,165,0.08); }
+    .res-title { font-weight: 600; color: #f2d58f; margin-bottom: 4px; }
+    .res-notice.bad .res-title { color: #f0a5a5; }
+    .res-body { font-size: 0.88rem; line-height: 1.6; color: var(--cc-bone-bright); }
+    .res-body ul { margin: 6px 0 0 18px; }
+    .res-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .res-btn { padding: 9px 14px; border-radius: 999px; border: 1px solid var(--cc-lavender); background: var(--cc-lavender); color: #1a1625; font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+    .res-btn.ghost { background: transparent; color: var(--cc-lavender); }
+    .proof-box { margin-top: 10px; padding: 12px 14px; border-radius: 12px; border: 1px dashed rgba(201,184,232,0.45); }
+    .proof-hint { font-size: 0.86rem; line-height: 1.55; color: var(--cc-bone-bright); margin-bottom: 8px; }
+    .proof-thumbs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+    .proof-thumbs .pt { position: relative; }
+    .proof-thumbs img { width: 64px; height: 64px; object-fit: cover; border-radius: 6px; border: 1px solid var(--cc-rule-lt); display: block; }
+    .proof-thumbs .px { position: absolute; top: -7px; right: -7px; width: 22px; height: 22px; border-radius: 50%; border: none; background: #f0a5a5; color: #1a1625; font-weight: 700; cursor: pointer; line-height: 22px; padding: 0; }
+    .proof-status { margin-top: 8px; font-size: 0.86rem; min-height: 1.2em; }
+    .proof-status.ok { color: #7fc8a0; } .proof-status.warn { color: #e9c46a; } .proof-status.bad { color: #f0a5a5; }
+    .sess-tag.unchecked { background: rgba(233,196,106,0.15); color: #e9c46a; }
+    .indigo-q { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 10px 0 12px; font-size: 0.88rem; color: var(--cc-bone-bright); }
+    .indigo-q span { flex-basis: 100%; }
+    .indigo-q label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+    .indigo-q.need span { color: #f0a5a5; }
+    .indigo-ask { margin: 10px 0; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(201,184,232,0.45); background: rgba(201,184,232,0.08); }
+    .indigo-ask .ia-q { font-weight: 600; color: var(--cc-bone-bright); margin-bottom: 8px; }
+    .indigo-ask .ia-btns { display: flex; gap: 8px; }
+    .indigo-ask .ia-sub { margin-top: 6px; font-size: 0.8rem; color: var(--cc-text-faint, #a49fb0); }
+    .sess-tag.indigo { background: rgba(178,102,255,0.16); color: #cdbcf5; }
+    .photo-tip { margin-top: 8px; padding: 10px 12px; border-radius: 10px; background: rgba(201,184,232,0.08); border: 1px solid rgba(201,184,232,0.3); font-size: 0.85rem; line-height: 1.5; color: var(--cc-bone-bright); }
+    .field-help { font-size: 0.85rem; color: var(--cc-text-faint, #a49fb0); margin: -2px 0 8px; }
+    .proof-thumbs .pt { position: relative; }
+    .proof-thumbs .pt-lbl { position: absolute; left: 4px; bottom: 4px; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 6px; border-radius: 6px; background: rgba(20,17,28,0.8); color: #cdbcf5; }
+    .crop-note { margin: 0 0 10px; padding: 8px 12px; border-radius: 10px; font-size: 0.85rem; line-height: 1.5; background: rgba(201,184,232,0.1); border: 1px solid rgba(201,184,232,0.35); color: var(--cc-bone-bright, #f2efe8); }
+    .bgwarn-box { max-width: 420px; }
+</style>
+  <link rel="manifest" href="manifest.webmanifest"/>
+  <meta name="theme-color" content="#201E27"/>
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="apple-mobile-web-app-title" content="Canvas Card"/>
+</head>
+<body>
+
+  <nav class="cc-nav">
+    <a class="cc-brand" href="canvascard.html?v=6">
+      <img class="cc-glow-logo" src="canvascard-icon.png" alt="Canvas Card"/>
+    </a>
+    <div class="nav-right">
+      <a href="canvascard.html?v=6#waitlist" class="cc-btn cc-btn-primary">Join the Waitlist</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="menuPanel">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- START A NEW PROJECT -->
+  <section class="project cc-section" id="new-project">
+    <div class="cc-inner">
+      <div class="cc-eyebrow">Projects</div>
+      <h2 class="cc-h2">Start a <em>new project.</em></h2>
+      <p class="cc-lede">Every card begins as a project. Name it, log your hours, upload your finished piece — then generate your card. Levels are earned from real hours, never claimed.</p>
+
+      <!-- shown when logged out -->
+      <div class="login-prompt" id="loginPrompt" style="display:none">
+        <h3>Log in to start a project.</h3>
+        <p>Projects and generated cards live in your account, so your collection follows you.</p>
+        <a class="cc-btn cc-btn-primary" href="auth.html">Log In / Sign Up</a>
+      </div>
+
+      <div class="project-grid" id="projectGrid">
+        <div class="project-form">
+          <h3 id="formHeading">New Project</h3>
+          <div class="field">
+            <label>Project Title</label>
+            <input type="text" id="pTitle" placeholder="e.g. Harbor at Dusk" maxlength="40" />
+            <div class="mod-msg" id="titleMsg"></div>
+          </div>
+          <div class="field">
+            <label>Hours Spent</label>
+            <div class="field-help">How many hours did you spend on this piece?</div>
+            <input type="number" id="pHours" min="0" step="0.5" placeholder="e.g. 6.5" />
+          </div>
+          <div class="field">
+            <label>Log Your Session <span class="opt">(at least 3 photos)</span></label>
+            <div class="proof-box" id="proofBox">
+              <div class="proof-hint" id="proofHint"></div>
+              <div class="proof-thumbs" id="proofThumbs"></div>
+              <input type="file" id="proofInput" accept="image/*" multiple hidden />
+              <button type="button" class="res-btn ghost" id="proofAdd">+ Add photos</button>
+              <div class="proof-status" id="proofStatus"></div>
+              <div class="indigo-q" id="procIndigoWrap"><span>Did you use Indigo on this piece?</span><label><input type="radio" name="procIndigo" value="yes"/> Yes</label><label><input type="radio" name="procIndigo" value="no"/> No</label></div>
+            </div>
+          </div>
+          <div class="field" id="sessionsField" hidden>
+            <label>Painting Sessions <span class="opt">(verified hours)</span></label>
+            <div class="sessions-box">
+              <div class="sess-hint">Start a session and upload your progress here. Timed sessions count toward your card level.</div>
+              <div class="sess-total" id="sessTotal"></div>
+              <div class="sess-list" id="sessList"></div>
+              <button class="cc-btn cc-btn-ghost" type="button" id="timerBtn">Start Timer</button>
+              <div class="indigo-ask" id="indigoAsk" hidden>
+                <div class="ia-q">Did you use Indigo during this session?</div>
+                <div class="ia-btns"><button type="button" class="res-btn" data-ans="yes">Yes</button><button type="button" class="res-btn ghost" data-ans="no">No</button></div>
+                <div class="ia-sub">Then add your progress photo.</div>
+              </div>
+              <div class="timer-live" id="timerLive">
+                <span class="timer-dot"></span>
+                <span class="timer-clock" id="timerClock">0:00:00</span>
+                <button class="cc-btn cc-btn-primary" type="button" id="timerStop">Stop</button>
+              </div>
+              <input type="file" id="sessPhoto" accept="image/*" hidden />
+              <button class="manual-link" type="button" id="manualOpenBtn">Forgot to time it? Log a session</button>
+              <div class="manual-form" id="manualForm">
+                <h5>Log an untimed session</h5>
+                <div class="mf-hint">Upload a before and after photo — our AI compares them against your claimed time to verify the session.</div>
+                <div class="mf-photos">
+                  <div class="field">
+                    <label>Before Photo</label>
+                    <input type="file" id="mfBefore" accept="image/*"/>
+                    <img id="mfBeforePrev" alt="Before preview"/>
+                  </div>
+                  <div class="field">
+                    <label>After Photo</label>
+                    <input type="file" id="mfAfter" accept="image/*"/>
+                    <img id="mfAfterPrev" alt="After preview"/>
+                  </div>
+                </div>
+                <div class="mf-row">
+                  <div class="field">
+                    <label>Duration <span class="opt">(h:mm or hours)</span></label>
+                    <input type="text" id="mfDuration" placeholder="e.g. 1:30 or 1.5"/>
+                  </div>
+                  <div class="field">
+                    <label>Date <span class="opt">(optional)</span></label>
+                    <input type="date" id="mfDate"/>
+                  </div>
+                </div>
+                <div class="indigo-q" id="mfIndigoWrap"><span>Did you use Indigo during this session?</span><label><input type="radio" name="mfIndigo" value="yes"/> Yes</label><label><input type="radio" name="mfIndigo" value="no"/> No</label></div>
+                <div class="mf-actions">
+                  <button class="cc-btn cc-btn-primary" type="button" id="mfSave">Log Session</button>
+                  <button class="cc-btn cc-btn-ghost" type="button" id="mfCancel">Cancel</button>
+                </div>
+                <div class="mf-msg" id="mfMsg"></div>
+              </div>
+            </div>
+          </div>
+          <div class="field" id="indigoField" style="display:none">
+            <label>Indigo</label>
+            <div class="indigo-row" id="indigoStatus"></div>
+          </div>
+          <div class="field">
+            <label>Size <span class="opt">(display only — not graded)</span></label>
+            <div class="size-row">
+              <input type="number" id="pSizeW" min="0" step="any" inputmode="decimal" placeholder="16" aria-label="Width in inches" />
+              <span class="size-unit">&Prime;</span>
+              <span class="size-x">&times;</span>
+              <input type="number" id="pSizeH" min="0" step="any" inputmode="decimal" placeholder="20" aria-label="Height in inches" />
+              <span class="size-unit">&Prime;</span>
+            </div>
+            <input type="hidden" id="pSize" />
+          </div>
+          <div class="field">
+            <label>Medium</label>
+            <select id="pMedium">
+              <option>Oil</option>
+              <option>Acrylic</option>
+              <option>Watercolor</option>
+              <option>Gouache</option>
+              <option>Colored Pencil</option>
+              <option>Graphite / Charcoal</option>
+              <option>Mixed Media</option>
+              <optgroup label="3D art">
+                <option>Sculpture</option>
+                <option>Ceramics / Pottery</option>
+                <option>Clay</option>
+                <option>Wood Carving</option>
+                <option>Mixed Media 3D</option>
+              </optgroup>
+            </select>
+            <div class="photo-tip" id="tip3d" hidden>📸 <b>3D art tip:</b> photograph your piece in front of a plain, solid-color wall or backdrop (a sheet or poster board works), in bright light, so it fills the frame.</div>
+          </div>
+          <div class="field">
+            <label>Color Palette <span class="opt">(up to 4)</span></label>
+            <div class="palette-row">
+              <input type="color" class="pal" value="#C9B8E8"/>
+              <input type="color" class="pal" value="#8FB6D9"/>
+              <input type="color" class="pal" value="#D9C49A"/>
+              <input type="color" class="pal" value="#22212B"/>
+            </div>
+            <div class="palette-hint" style="margin-top:8px">Tap a swatch to pick your colors.</div>
+          </div>
+          <div class="field">
+            <label>Artwork Photo</label>
+            <input type="file" id="pImage" accept="image/*" />
+            <img class="upload-preview" id="uploadPreview" alt="Artwork preview"/>
+            <div class="res-notice" id="resNotice" hidden>
+              <div class="res-title" id="resTitle"></div>
+              <div class="res-body" id="resBody"></div>
+              <div class="res-actions">
+                <button type="button" class="res-btn" id="resUpload">Upload a better photo</button>
+                <button type="button" class="res-btn ghost" id="resKeep">Use this one anyway</button>
+              </div>
+            </div>
+            <div class="palette-hint" style="margin-top:6px">Upload art you made yourself — no AI-generated art. <a href="terms.html" target="_blank" rel="noopener" style="color:var(--cc-lavender)">Community rules</a></div>
+            <button type="button" class="recrop-btn" id="recropBtn">Re-crop photo</button>
+          </div>
+          <div class="field">
+            <label>Signature</label>
+            <input type="text" id="pSig" placeholder="e.g. Sydney B." />
+            <div class="mod-msg" id="sigMsg"></div>
+            <div class="sig-preview" id="sigPreview"></div>
+          </div>
+          <button class="cc-btn cc-btn-primary" type="button" id="saveBtn">Save Project</button>
+          <div class="form-msg" id="formMsg"></div>
+          <div class="verified-note">
+            <h4>Verified Hours</h4>
+            <p>Every hour on a Canvas Card needs proof. Enter your hours, then add at least 3 photos: the start, the middle, and the final piece. Our AI checks every photo, that it’s the same handmade piece and not AI art. That’s what makes every level real.</p>
+          </div>
+        </div>
+
+        <div>
+          <div class="card-stage" id="cardStage">
+            <div class="stage-label">Your Card</div>
+            <div class="stage-empty" id="stageEmpty">Save your project, then generate your card to see it graded and framed.</div>
+            <div class="card-duo" id="cardDuo"></div>
+            <div class="reveal-meta" id="revealMeta" style="display:none; text-align:center">
+              <div id="stageLevel" class="stage-level"></div>
+            </div>
+            <div class="stage-actions">
+              <button class="cc-btn cc-btn-ghost" type="button" id="genBtn" style="display:none">Generate Card</button>
+              <button class="cc-btn cc-btn-primary" type="button" id="buyBtn" style="display:none">Buy &amp; Print</button>
+              <a class="cc-btn cc-btn-primary" href="my-collection.html?v=5" id="collectionLink" style="display:none">View in My Collection</a>
+              <a class="cc-btn cc-btn-ghost" href="canvascard-new-project.html?v=12" id="anotherLink" style="display:none">Start Another Project</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="cc-footer">
+    <div class="f-mark"><img src="cc-design/assets/canvas-card-mark.svg" alt=""/></div>
+    <div class="f-word">Canvas Card</div>
+    <p>Every hour counts · © 2026 Canvas Card</p>
+  </footer>
+
+  <!-- CROP MODAL -->
+  <div class="crop-overlay" id="cropOverlay">
+    <div class="crop-box">
+      <h4>Frame your artwork</h4>
+      <div class="crop-hint">Drag to position · slide to zoom. The frame matches your card’s art area.</div>
+      <div class="crop-note" id="cropNote" hidden></div>
+      <canvas id="cropCanvas" width="300" height="426"></canvas>
+      <div class="crop-zoom">
+        <label for="cropZoom">Zoom</label>
+        <input type="range" id="cropZoom" min="0" max="100" value="0"/>
+      </div>
+      <div class="crop-actions">
+        <button class="cc-btn cc-btn-ghost" type="button" id="cropRotate" title="Turn the artwork sideways">↻ Turn sideways</button>
+        <button class="cc-btn cc-btn-ghost" type="button" id="cropOriginal" hidden>Use original photo</button>
+        <button class="cc-btn cc-btn-ghost" type="button" id="cropCancel">Cancel</button>
+        <button class="cc-btn cc-btn-primary" type="button" id="cropConfirm">Use This Crop</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3D BACKGROUND WARNING -->
+  <div class="crop-overlay" id="bgWarn">
+    <div class="crop-box bgwarn-box">
+      <h4>Your background isn’t a solid color</h4>
+      <div class="crop-hint" style="text-align:left;line-height:1.6">For the best card, photograph your sculpture in front of a <b>plain, solid-color wall or backdrop</b> (a sheet or poster board works), in bright light. You can retake the photo, or continue with this one.</div>
+      <img id="bgWarnPrev" alt="" style="max-width:100%;max-height:260px;border-radius:10px;margin:10px auto;display:block"/>
+      <div class="crop-actions">
+        <button class="cc-btn cc-btn-ghost" type="button" id="bgContinue">Continue anyway</button>
+        <button class="cc-btn cc-btn-primary" type="button" id="bgRetake">Retake photo</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-overlay" id="menuOverlay"></div>
+  <aside class="menu-panel" id="menuPanel" aria-hidden="true">
+    <div class="menu-label">Menu</div>
+    <ul>
+      <li><a href="canvascard.html?v=6">Home</a></li>
+      <li><a href="how-it-works.html?v=6">How It Works</a></li>
+      <li><a href="packages.html?v=6">Packages</a></li>
+      <li><a href="levels.html?v=6">Levels</a></li>
+      <li><a href="merch.html?v=6">Merch</a></li>
+      <li><a href="canvascard-new-project.html?v=12">New Project</a></li>
+      <li><a href="canvascard-indigo.html?v=7">Talk to Indigo</a></li>
+    </ul>
+    <a href="canvascard.html?v=6#waitlist" class="menu-waitlist">Join the Waitlist</a>
+  </aside>
+  <script>
+    (function () {
+      var toggle = document.getElementById('menuToggle');
+      var panel = document.getElementById('menuPanel');
+      var overlay = document.getElementById('menuOverlay');
+      function setMenu(open) {
+        toggle.classList.toggle('open', open);
+        panel.classList.toggle('open', open);
+        overlay.classList.toggle('open', open);
+        toggle.setAttribute('aria-expanded', open);
+        toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        panel.setAttribute('aria-hidden', !open);
+      }
+      toggle.addEventListener('click', function () { setMenu(!panel.classList.contains('open')); });
+      overlay.addEventListener('click', function () { setMenu(false); });
+      panel.addEventListener('click', function (e) { if (e.target.tagName === 'A') setMenu(false); });
+      if (location.hash === '#menu') setMenu(true);
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+    })();
+  </script>
+  <script src="cc-design/cc-moderation.js?v=1"></script>
+  <script src="cc-design/cc-cards.js?v=37"></script>
+  <script src="cc-design/cc-autocrop.js?v=7"></script>
+  <script>
+    (function () {
+      var sess = CC.currentUser();
+      if (!sess) {
+        document.getElementById('projectGrid').style.display = 'none';
+        document.getElementById('loginPrompt').style.display = 'block';
+        return;
+      }
+
+      var user = sess.user;
+      var imageData = null;
+      var editingId = null;
+      var msg = document.getElementById('formMsg');
+      var saveBtn = document.getElementById('saveBtn');
+      var genBtn = document.getElementById('genBtn');
+
+      // signature live preview
+      var sigInput = document.getElementById('pSig');
+      // No signature typed? Use first name + last initial, like "Sydney B."
+      function defaultSig(name) {
+        var w = String(name || '').trim().split(/\s+/).filter(Boolean);
+        if (!w.length) return '';
+        if (w.length === 1) return w[0];
+        var last = w[w.length - 1].replace(/[^A-Za-z\u00C0-\u024F]/g, '');
+        return w[0] + (last ? ' ' + last.charAt(0).toUpperCase() + '.' : '');
+      }
+      try { if (defaultSig(user.name)) sigInput.placeholder = defaultSig(user.name) + ' (leave blank to use this)'; } catch (e) {}
+      sigInput.addEventListener('input', function () {
+        document.getElementById('sigPreview').textContent = sigInput.value;
+      });
+      // (placeholder set above: first name + last initial)
+
+      // ---------- image upload → crop UI → cropped dataURL ----------
+      // Art area on the card is ~190×270 (front matted) → aspect ≈ 0.7037
+      var CROP_ASPECT = 190 / 270;
+      var cropSrcImg = null;   // full-res Image kept in memory for re-crop
+      var crop = { scale: 1, minScale: 1, x: 0, y: 0 }; // x,y = top-left of image in canvas coords
+      var cropCanvas = document.getElementById('cropCanvas');
+      var cropCtx = cropCanvas.getContext('2d');
+      var cropOverlayEl = document.getElementById('cropOverlay');
+      var cropZoom = document.getElementById('cropZoom');
+      var recropBtn = document.getElementById('recropBtn');
+      var fileInput = document.getElementById('pImage');
+      // ---- photo resolution check (printed card needs ~1100px tall after cropping) ----
+      var imageRes = null;
+      var RES_GOOD = 1100, RES_MIN = 800, RES_POOR = 500;
+      function showResNotice(r) {
+        var box = document.getElementById('resNotice');
+        if (!r || r.h >= RES_MIN) { box.hidden = true; return; }
+        var poor = r.h < RES_POOR;
+        box.classList.toggle('bad', poor);
+        document.getElementById('resTitle').textContent = poor ? 'This photo is too small to print well' : 'Your printed card may look a little blurry';
+        document.getElementById('resBody').innerHTML =
+          'The part you cropped is ' + r.w + ' \u00d7 ' + r.h + ' pixels. For a sharp printed card, we recommend at least <b>' + Math.round(RES_GOOD * 0.704) + ' \u00d7 ' + RES_GOOD + '</b>.' +
+          '<ul><li>Use your phone\u2019s main camera (not a screenshot or a photo sent over text)</li>' +
+          '<li>Shoot in bright, even daylight and fill the frame with your artwork</li>' +
+          '<li>Hold the camera straight above the piece</li></ul>';
+        box.hidden = false;
+      }
+      document.getElementById('resUpload').addEventListener('click', function () { fileInput.value = ''; fileInput.click(); });
+      document.getElementById('resKeep').addEventListener('click', function () { document.getElementById('resNotice').hidden = true; });
+
+      function clampCrop() {
+        var w = cropSrcImg.width * crop.scale, h = cropSrcImg.height * crop.scale;
+        crop.x = Math.min(0, Math.max(cropCanvas.width - w, crop.x));
+        crop.y = Math.min(0, Math.max(cropCanvas.height - h, crop.y));
+      }
+      function drawCrop() {
+        cropCtx.fillStyle = '#17151D';
+        cropCtx.fillRect(0, 0, cropCanvas.width, cropCanvas.height);
+        cropCtx.drawImage(cropSrcImg, crop.x, crop.y,
+          cropSrcImg.width * crop.scale, cropSrcImg.height * crop.scale);
+      }
+      function setZoomFromSlider() {
+        // keep the viewport center fixed while zooming
+        var cx = (cropCanvas.width / 2 - crop.x) / crop.scale;
+        var cy = (cropCanvas.height / 2 - crop.y) / crop.scale;
+        var t = cropZoom.value / 100;
+        crop.scale = crop.minScale * (1 + t * 2); // up to 3× cover-zoom
+        crop.x = cropCanvas.width / 2 - cx * crop.scale;
+        crop.y = cropCanvas.height / 2 - cy * crop.scale;
+        clampCrop(); drawCrop();
+      }
+      function openCrop(img) {
+        cropSrcImg = img;
+        crop.minScale = Math.max(cropCanvas.width / img.width, cropCanvas.height / img.height);
+        crop.scale = crop.minScale;
+        crop.x = (cropCanvas.width - img.width * crop.scale) / 2;
+        crop.y = (cropCanvas.height - img.height * crop.scale) / 2;
+        cropZoom.value = 0;
+        drawCrop();
+        cropOverlayEl.classList.add('open');
+      }
+      function closeCrop() { cropOverlayEl.classList.remove('open'); }
+
+      // drag to pan (pointer events cover mouse + touch)
+      var dragging = false, lastX = 0, lastY = 0;
+      cropCanvas.addEventListener('pointerdown', function (e) {
+        dragging = true; lastX = e.clientX; lastY = e.clientY;
+        cropCanvas.classList.add('dragging');
+        cropCanvas.setPointerCapture(e.pointerId);
+        e.preventDefault();
+      });
+      cropCanvas.addEventListener('pointermove', function (e) {
+        if (!dragging || !cropSrcImg) return;
+        var r = cropCanvas.getBoundingClientRect();
+        var k = cropCanvas.width / r.width; // CSS px → canvas px
+        crop.x += (e.clientX - lastX) * k;
+        crop.y += (e.clientY - lastY) * k;
+        lastX = e.clientX; lastY = e.clientY;
+        clampCrop(); drawCrop();
+      });
+      function endDrag() { dragging = false; cropCanvas.classList.remove('dragging'); }
+      cropCanvas.addEventListener('pointerup', endDrag);
+      cropCanvas.addEventListener('pointercancel', endDrag);
+      cropZoom.addEventListener('input', setZoomFromSlider);
+
+      document.getElementById('cropCancel').addEventListener('click', function () {
+        closeCrop();
+        if (!imageData) { fileInput.value = ''; } // fresh upload cancelled → clear picker
+      });
+      document.getElementById('cropConfirm').addEventListener('click', function () {
+        if (!cropSrcImg) return;
+        // Export the visible region at up to 1200px tall (print needs ~1100px for a sharp card)
+        var outH = 1200, outW = Math.round(outH * CROP_ASPECT);
+        // source rect in image coords
+        var sx = -crop.x / crop.scale, sy = -crop.y / crop.scale;
+        var sw = cropCanvas.width / crop.scale, sh = cropCanvas.height / crop.scale;
+        if (sh < outH) { outH = Math.max(1, Math.round(sh)); outW = Math.round(outH * CROP_ASPECT); }
+        var c = document.createElement('canvas');
+        c.width = outW; c.height = outH;
+        c.getContext('2d').drawImage(cropSrcImg, sx, sy, sw, sh, 0, 0, outW, outH);
+        imageData = c.toDataURL('image/jpeg', 0.86);
+        imageRes = { w: Math.round(sw), h: Math.round(sh) };
+        showResNotice(imageRes);
+        var prev = document.getElementById('uploadPreview');
+        prev.src = imageData; prev.style.display = 'block';
+        recropBtn.style.display = 'inline-block';
+        closeCrop();
+        msg.textContent = '';
+      });
+
+      fileInput.addEventListener('change', function (e) {
+        var f = e.target.files && e.target.files[0];
+        if (!f) return;
+        msg.textContent = 'Loading image…';
+        var reader = new FileReader();
+        reader.onerror = function () { msg.textContent = 'Could not read that image.'; };
+        reader.onload = function () {
+          var img = new Image();
+          img.onerror = function () { msg.textContent = 'Could not read that image.'; };
+          img.onload = function () { msg.textContent = ''; prepareArtwork(img); };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(f);
+      });
+
+      // ---- auto-framing: paintings/drawings get their background removed + straightened;
+      //      3D pieces keep the full photo but get a solid-background check ----
+      var origImg = null;
+      var cropNote = document.getElementById('cropNote'), cropOrigBtn = document.getElementById('cropOriginal');
+      function is3D() { return /Sculpture|Ceramics|Clay|Carving|3D/.test(document.getElementById('pMedium').value); }
+      function setCropNote(text, showOriginal) {
+        cropNote.hidden = !text; cropNote.innerHTML = text || '';
+        cropOrigBtn.hidden = !showOriginal;
+      }
+      function prepareArtwork(img) {
+        origImg = img;
+        if (!window.CCAuto) { setCropNote('', false); openCrop(img); return; }
+        if (is3D()) {
+          var bgc = CCAuto.backgroundCheck(img);
+          if (!bgc.solid) {
+            document.getElementById('bgWarnPrev').src = img.src;
+            document.getElementById('bgWarn').classList.add('open');
+            return;
+          }
+          setCropNote('Slide to zoom and drag to choose how your piece fills the card.', false);
+          openCrop(img); return;
+        }
+        msg.textContent = 'Finding your artwork\u2026';
+        setTimeout(function () {
+          var c = null;
+          try { c = CCAuto.frame(img, 2400); } catch (e) { c = null; }
+          msg.textContent = '';
+          if (!c) {
+            setCropNote('We couldn\u2019t find the edges of your artwork automatically. Drag and zoom to frame it.', false);
+            openCrop(img); return;
+          }
+          var out = new Image();
+          out.onload = function () {
+            if (isWide(out)) {
+              rotateImage(out, false).then(function (r) {
+                setCropNote('\u2728 We found your artwork and removed the background. It\u2019s a wide piece, so we turned it sideways to fill the card. Turn the card to view it.', true);
+                openCrop(r);
+              });
+              return;
+            }
+            setCropNote('\u2728 We found your artwork, removed the background, and straightened it.', true);
+            openCrop(out);
+          };
+          out.src = c.toDataURL('image/jpeg', 0.92);
+        }, 30);
+      }
+      // Wide (landscape) art is turned sideways so it fills the tall card; you turn the card to view it.
+      // The art's top ends up on the card's left edge (turn the card clockwise to see it upright).
+      function rotateImage(img, cw) {
+        var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+        var c = document.createElement('canvas'); c.width = h; c.height = w;
+        var x = c.getContext('2d');
+        x.translate(h / 2, w / 2); x.rotate((cw ? 90 : -90) * Math.PI / 180); x.drawImage(img, -w / 2, -h / 2);
+        return new Promise(function (res) { var o = new Image(); o.onload = function () { res(o); }; o.src = c.toDataURL('image/jpeg', 0.92); });
+      }
+      function isWide(img) { var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height; return w > h * 1.12; }
+      document.getElementById('cropRotate').addEventListener('click', function () {
+        if (!cropSrcImg) return;
+        rotateImage(cropSrcImg, false).then(function (o) {
+          setCropNote(isWide(o) ? 'Turned. Tap again to keep turning.' : 'Turned sideways. To view it, turn the card. Tap again to keep turning.', !cropOrigBtn.hidden);
+          openCrop(o);
+        });
+      });
+      cropOrigBtn.addEventListener('click', function () {
+        if (!origImg) return;
+        setCropNote('Showing your original photo. Drag and zoom to frame it.', false);
+        openCrop(origImg);
+      });
+      document.getElementById('bgRetake').addEventListener('click', function () {
+        document.getElementById('bgWarn').classList.remove('open');
+        fileInput.value = ''; fileInput.click();
+      });
+      document.getElementById('bgContinue').addEventListener('click', function () {
+        document.getElementById('bgWarn').classList.remove('open');
+        setCropNote('Slide to zoom and drag to choose how your piece fills the card.', false);
+        if (origImg) openCrop(origImg);
+      });
+
+      recropBtn.addEventListener('click', function () {
+        if (cropSrcImg) { openCrop(cropSrcImg); return; }
+        // continuing a saved project: re-crop from the stored (already cropped) image
+        if (imageData) {
+          var img = new Image();
+          img.onload = function () { openCrop(img); };
+          img.src = imageData;
+        }
+      });
+
+      // Continue an existing project? (?project=<id>)
+      // Size: two number slots; the " marks and × are added automatically.
+      var sizeW = document.getElementById('pSizeW'), sizeH = document.getElementById('pSizeH');
+      var sizeHidden = document.getElementById('pSize');
+      function syncSize() {
+        var w = String(sizeW.value || '').trim(), h = String(sizeH.value || '').trim();
+        sizeHidden.value = (w && h) ? (w + '" \u00d7 ' + h + '"') : (w ? w + '"' : (h ? h + '"' : ''));
+      }
+      function fillSizeSlots(str) {
+        var n = String(str || '').match(/\d+(?:\.\d+)?/g) || [];
+        sizeW.value = n[0] || ''; sizeH.value = n[1] || '';
+        syncSize();
+      }
+      sizeW.addEventListener('input', syncSize);
+      sizeH.addEventListener('input', syncSize);
+
+      var qid = new URLSearchParams(location.search).get('project');
+      if (qid) {
+        var p = (user.projects || []).find(function (x) { return String(x.id) === String(qid); });
+        if (p) {
+          editingId = p.id;
+          document.getElementById('formHeading').textContent = 'Continue Project';
+          document.getElementById('pTitle').value = p.title || '';
+          document.getElementById('pHours').value = p.hours || '';
+          procPhotos = (p.processPhotos || []).slice(); hoursProof = p.hoursProof || null;
+          if (p.processIndigo === true || p.processIndigo === false) { var ri = document.querySelector('input[name="procIndigo"][value="' + (p.processIndigo ? 'yes' : 'no') + '"]'); if (ri) ri.checked = true; }
+          document.getElementById('pSize').value = p.size || '';
+          fillSizeSlots(p.size || '');
+          document.getElementById('pMedium').value = p.medium || 'Oil';
+          sigInput.value = p.signature || '';
+          document.getElementById('sigPreview').textContent = p.signature || '';
+          var pals = document.querySelectorAll('.pal');
+          (p.palette || []).forEach(function (c, i) { if (pals[i]) pals[i].value = c; });
+          if (p.image) {
+            imageData = p.image;
+            var prev = document.getElementById('uploadPreview');
+            prev.style.display = 'block';
+            recropBtn.style.display = 'inline-block';
+            CC.imgResolve(p.image).then(function (src) { if (src) { imageData = src; prev.src = src; } });
+            imageRes = p.imageRes || null;
+            if (imageRes) showResNotice(imageRes);
+          }
+          if (p.status === 'generated') {
+            if (p.opened === false) showPack(p); else showCard(p, false);
+          }
+          else if (p.status === 'in-progress') genBtn.style.display = 'inline-block';
+        }
+      }
+
+      // ---------- Painting sessions + timer (verified hours) ----------
+      function findProject(id) {
+        return (user.projects || []).find(function (x) { return String(x.id) === String(id); });
+      }
+      var timerBtn = document.getElementById('timerBtn');
+      var timerLive = document.getElementById('timerLive');
+      var timerClock = document.getElementById('timerClock');
+      var sessPhoto = document.getElementById('sessPhoto');
+      var timerInterval = null;
+
+      function fmtClock(ms) {
+        var s = Math.max(0, Math.floor(ms / 1000));
+        var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), ss = s % 60;
+        return h + ':' + ('0' + m).slice(-2) + ':' + ('0' + ss).slice(-2);
+      }
+      function fmtDur(mins) {
+        var m = Math.round(mins);
+        if (m < 60) return m + ' min';
+        return Math.floor(m / 60) + 'h ' + ('0' + (m % 60)).slice(-2) + 'm';
+      }
+      function renderSessions() {
+        var p = editingId ? findProject(editingId) : null;
+        var sessions = (p && p.sessions) || [];
+        var claimed = p ? (parseFloat(p.hours) || 0) : (parseFloat(document.getElementById('pHours').value) || 0);
+        var base = p ? CC.startingHoursCount(p) : 0;
+        var timed = (p ? CC.sessionMinutes(p) : 0) / 60;
+        var total = Math.round((base + timed) * 10) / 10;
+        document.getElementById('sessTotal').innerHTML =
+          'Verified hours: <em>' + total + 'h</em>' +
+          (sessions.length || base ? ' — ' + base + 'h starting + ' + (Math.round(timed * 10) / 10) + 'h from sessions' : '') +
+          (claimed > 0 && base <= 0 ? '<br><span style="color:#e9c46a;font-size:0.85rem">' + claimed + 'h starting hours waiting for process photos</span>' : '');
+        var list = document.getElementById('sessList');
+        list.innerHTML = '';
+        sessions.forEach(function (s) {
+          var row = document.createElement('div');
+          row.className = 'sess-row';
+          if (s.manual) {
+            var tag = s.verdict === 'verified'
+              ? '<span class="sess-tag verified" title="' + CC.esc(s.verdictReason || '') + '">AI Verified ✓</span>'
+              : (s.verdict === 'unchecked'
+                ? '<span class="sess-tag unchecked" title="We\u2019ll check this before printing">Not checked yet</span>'
+                : '<span class="sess-tag review" title="' + CC.esc(s.verdictReason || '') + '">Needs review</span>');
+            row.innerHTML =
+              '<span class="thumb-pair">' +
+                (s.before ? '<img src="' + s.before + '" alt="before"/>' : '') +
+                (s.after ? '<img src="' + s.after + '" alt="after"/>' : '') +
+              '</span>' +
+              '<span class="sd">' + new Date(s.start).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }) + '</span>' +
+              tag +
+              (s.usedIndigo ? '<span class="sess-tag indigo">Indigo</span>' : '') +
+              '<span class="sm">' + fmtDur(s.minutes) + '</span>';
+          } else {
+            row.innerHTML = (s.photo ? '<img src="' + s.photo + '" alt="progress"/>' : '') +
+              '<span class="sd">' + new Date(s.start).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }) + '</span>' +
+              (s.usedIndigo ? '<span class="sess-tag indigo">Indigo</span>' : '') +
+              '<span class="sm">' + fmtDur(s.minutes) + '</span>';
+          }
+          list.appendChild(row);
+        });
+      }
+      function tick() {
+        var p = editingId ? findProject(editingId) : null;
+        if (!p || !p.timerStart) return;
+        timerClock.textContent = fmtClock(Date.now() - p.timerStart);
+      }
+      function setTimerUI(running) {
+        timerBtn.style.display = running ? 'none' : 'inline-block';
+        timerLive.classList.toggle('on', running);
+        clearInterval(timerInterval);
+        if (running) { tick(); timerInterval = setInterval(tick, 1000); }
+      }
+      timerBtn.addEventListener('click', function () {
+        if (!editingId) {
+          // auto-create the project so the timer works right away
+          var d = readForm();
+          if (!d.title) d.title = 'Untitled';
+          var np = currentProject('in-progress');
+          np.title = np.title || 'Untitled';
+          editingId = np.id;
+          if (!persist(np)) return;
+          genBtn.style.display = 'inline-block';
+          renderIndigo();
+          msg.textContent = 'Project started — timer running. You can fill in the details anytime.';
+        }
+        var p = findProject(editingId);
+        p.timerStart = Date.now();
+        CC.saveUser(sess.email, user);
+        setTimerUI(true);
+      });
+      document.getElementById('timerStop').addEventListener('click', function () {
+        var p = editingId && findProject(editingId);
+        if (!p || !p.timerStart) { setTimerUI(false); return; }
+        var end = Date.now();
+        var minutes = Math.max(1, Math.round((end - p.timerStart) / 60000 * 10) / 10);
+        if (!p.sessions) p.sessions = [];
+        p.sessions.push({ start: p.timerStart, end: end, minutes: minutes, photo: null });
+        delete p.timerStart;
+        CC.saveUser(sess.email, user);
+        setTimerUI(false);
+        renderSessions();
+        msg.textContent = 'Session saved (' + fmtDur(minutes) + '). One quick question, then add your progress photo.';
+        var ask = document.getElementById('indigoAsk'); ask.hidden = false;
+        ask.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+      // ~500px downscale for progress photos
+      function downscale500(file) {
+        return new Promise(function (resolve, reject) {
+          var reader = new FileReader();
+          reader.onerror = reject;
+          reader.onload = function () {
+            var img = new Image();
+            img.onerror = reject;
+            img.onload = function () {
+              var max = 500, w = img.width, h = img.height;
+              if (w > max || h > max) {
+                if (w >= h) { h = Math.round(h * max / w); w = max; } else { w = Math.round(w * max / h); h = max; }
+              }
+              var c = document.createElement('canvas');
+              c.width = w; c.height = h;
+              c.getContext('2d').drawImage(img, 0, 0, w, h);
+              resolve(c.toDataURL('image/jpeg', 0.75));
+            };
+            img.src = reader.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+      sessPhoto.addEventListener('change', function (e) {
+        var f = e.target.files && e.target.files[0];
+        sessPhoto.value = '';
+        if (!f || !editingId) return;
+        downscale500(f).then(function (dataUrl) {
+          var p = findProject(editingId);
+          if (p && p.sessions && p.sessions.length) {
+            msg.textContent = 'Checking your progress photo\u2026';
+            CC.verifyImages('progress', [dataUrl], { title: p.title }).then(function (j) {
+              if (j.verdict === 'blocked') { msg.textContent = CC.blockedMessage(j) + ' The photo wasn\u2019t attached.'; return; }
+              var last = p.sessions[p.sessions.length - 1];
+              last.photo = dataUrl; last.photoCheck = j.verdict;
+              try { CC.saveUser(sess.email, user); msg.textContent = 'Progress photo attached to your session' + (j.verdict === 'verified' ? ' \u2713' : '.'); }
+              catch (err) { msg.textContent = 'Storage full — photo not saved.'; }
+              renderSessions();
+            });
+          }
+        }).catch(function () { msg.textContent = 'Could not read that photo.'; });
+      });
+      // ---------- Manual (untimed) session with before/after photos ----------
+      var manualForm = document.getElementById('manualForm');
+      var mfMsg = document.getElementById('mfMsg');
+      var mfData = { before: null, after: null };
+      function wireMfPhoto(inputId, prevId, key) {
+        document.getElementById(inputId).addEventListener('change', function (e) {
+          var f = e.target.files && e.target.files[0];
+          if (!f) return;
+          downscale500(f).then(function (dataUrl) {
+            mfData[key] = dataUrl;
+            var img = document.getElementById(prevId);
+            img.src = dataUrl; img.style.display = 'block';
+            mfMsg.textContent = '';
+          }).catch(function () { mfMsg.textContent = 'Could not read that photo.'; });
+        });
+      }
+      wireMfPhoto('mfBefore', 'mfBeforePrev', 'before');
+      wireMfPhoto('mfAfter', 'mfAfterPrev', 'after');
+      function resetManualForm() {
+        Array.prototype.forEach.call(document.querySelectorAll('input[name="mfIndigo"]'), function (r) { r.checked = false; });
+        document.getElementById('mfIndigoWrap').classList.remove('need');
+        mfData = { before: null, after: null };
+        ['mfBefore', 'mfAfter', 'mfDuration', 'mfDate'].forEach(function (id) { document.getElementById(id).value = ''; });
+        ['mfBeforePrev', 'mfAfterPrev'].forEach(function (id) { document.getElementById(id).style.display = 'none'; });
+        mfMsg.textContent = '';
+      }
+      // "1:30" → 90 min, "1.5" → 90 min. Returns minutes or NaN.
+      function parseDuration(v) {
+        v = String(v || '').trim();
+        if (!v) return NaN;
+        var m = v.match(/^(\d{1,2}):([0-5]?\d)$/);
+        if (m) return parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
+        var h = parseFloat(v);
+        return isFinite(h) && h > 0 ? Math.round(h * 60) : NaN;
+      }
+      document.getElementById('manualOpenBtn').addEventListener('click', function () {
+        manualForm.classList.toggle('open');
+      });
+      document.getElementById('mfCancel').addEventListener('click', function () {
+        resetManualForm();
+        manualForm.classList.remove('open');
+      });
+      document.getElementById('mfSave').addEventListener('click', function () {
+        var minutes = parseDuration(document.getElementById('mfDuration').value);
+        if (!mfData.before || !mfData.after) { mfMsg.textContent = 'Upload both a before and an after photo.'; return; }
+        if (!isFinite(minutes) || minutes <= 0) { mfMsg.textContent = 'Enter a duration like 1:30 or 1.5.'; return; }
+        var mfAns = radioVal('mfIndigo');
+        document.getElementById('mfIndigoWrap').classList.toggle('need', !mfAns);
+        if (!mfAns) { mfMsg.textContent = 'Please answer: did you use Indigo during this session?'; return; }
+        if (!editingId) {
+          // auto-create the project so the session has somewhere to live
+          var np = currentProject('in-progress');
+          np.title = np.title || 'Untitled';
+          editingId = np.id;
+          if (!persist(np)) return;
+          genBtn.style.display = 'inline-block';
+          renderIndigo();
+        }
+        var p = findProject(editingId);
+        var dateVal = document.getElementById('mfDate').value;
+        var start = dateVal ? new Date(dateVal + 'T12:00:00').getTime() : Date.now();
+        var s = { manual: true, start: start, end: start + minutes * 60000,
+                  minutes: minutes, before: mfData.before, after: mfData.after, usedIndigo: mfAns === 'yes' };
+        if (minutes > 12 * 60) { mfMsg.textContent = 'That\u2019s more than 12 hours in one sitting \u2014 split it into separate sessions.'; return; }
+        var saveBtnEl = document.getElementById('mfSave');
+        saveBtnEl.disabled = true; mfMsg.textContent = 'Checking your before & after photos\u2026';
+        CC.verifyImages('session', [s.before, s.after], { minutes: minutes, title: p.title, labels: ['BEFORE photo', 'AFTER photo'] }).then(function (j) {
+        saveBtnEl.disabled = false;
+        if (j.verdict === 'blocked') { mfMsg.textContent = CC.blockedMessage(j); return; }
+        s.verdict = j.verdict; s.verdictReason = j.reason || '';
+        if (!p.sessions) p.sessions = [];
+        p.sessions.push(s);
+        try { CC.saveUser(sess.email, user); }
+        catch (err) { p.sessions.pop(); mfMsg.textContent = 'Storage full — session not saved.'; return; }
+        resetManualForm();
+        manualForm.classList.remove('open');
+        renderSessions();
+        msg.textContent = s.verdict === 'verified'
+          ? 'Session logged (' + fmtDur(minutes) + ') — AI verified ✓'
+          : 'Session logged (' + fmtDur(minutes) + ') — it counts, and we\u2019ll double-check it before printing.';
+        });
+      });
+
+      // resume a running timer after page reload
+      (function () {
+        var p = editingId && findProject(editingId);
+        if (!p) {
+          // no ?project= param — if a project has a running timer (page reloaded mid-session), reopen it
+          var running = (user.projects || []).find(function (x) { return x.timerStart; });
+          if (running) { location.replace('canvascard-new-project.html?v=12&project=' + encodeURIComponent(running.id)); return; }
+        }
+        if (p && p.timerStart) setTimerUI(true);
+      })();
+      renderSessions();
+
+      // ---------- Indigo status row ----------
+      function renderIndigo() {
+        var field = document.getElementById('indigoField');
+        if (!editingId) { field.style.display = 'none'; return; }
+        var p = findProject(editingId);
+        if (!p) { field.style.display = 'none'; return; }
+        field.style.display = 'block';
+        var el = document.getElementById('indigoStatus');
+        if (p.indigo && p.indigo.used) {
+          el.innerHTML = '<span class="ok">Talked to Indigo ✓</span><span>' +
+            (p.indigo.lastTalked ? new Date(p.indigo.lastTalked).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }) : '') +
+            '</span>';
+        } else {
+          el.innerHTML = '<a href="canvascard-indigo.html?v=7&project=' + encodeURIComponent(p.id) + '">Get feedback from Indigo &rarr;</a>';
+        }
+      }
+      renderIndigo();
+
+      // ---------- Process photos: proof for starting hours ----------
+      var procPhotos, hoursProof; // may already be set by the project loader above (var hoisting)
+      procPhotos = procPhotos || []; hoursProof = hoursProof || null;
+      var proofInput = document.getElementById('proofInput');
+      function proofKey() { return procPhotos.length + '|' + (parseFloat(document.getElementById('pHours').value) || 0); }
+      function renderProof() {
+        var h = parseFloat(document.getElementById('pHours').value) || 0;
+        var need = CC.photosNeeded(h);
+        var box = document.getElementById('proofBox');
+        box.hidden = false;
+        need = Math.max(need, 3);
+        document.getElementById('proofHint').innerHTML = 'Add at least <b>3 photos</b> of this piece: <b>the start</b>, <b>the middle</b> (progress), and <b>the final piece</b>. Our AI checks that they show the same handmade piece' + (h > 0 ? ' and your <b>' + h + ' hours</b>' : '') + '.';
+        var th = document.getElementById('proofThumbs');
+        th.innerHTML = '';
+        procPhotos.forEach(function (src, i) {
+          var d = document.createElement('div'); d.className = 'pt';
+          var lbl = ['Start', 'Middle', 'Final'][i] || 'Extra';
+          d.innerHTML = '<img alt="' + lbl + ' photo"/><span class="pt-lbl">' + lbl + '</span><button type="button" class="px" aria-label="Remove photo">\u00d7</button>';
+          CC.imgResolve(src).then(function (u) { d.querySelector('img').src = u; });
+          d.querySelector('.px').onclick = function () { procPhotos.splice(i, 1); hoursProof = null; renderProof(); renderSessions(); };
+          th.appendChild(d);
+        });
+        var st = document.getElementById('proofStatus');
+        if (procPhotos.length < need) { st.className = 'proof-status warn'; st.textContent = procPhotos.length + ' of 3 photos' + (procPhotos.length ? ' \u2014 add ' + (need - procPhotos.length) + ' more (' + ['start', 'middle', 'final'].slice(procPhotos.length).join(', ') + ').' : ': start, middle, and final.'); }
+        else if (h <= 0) { st.className = 'proof-status warn'; st.textContent = 'Photos added \u2014 now enter your hours above.'; }
+        else if (!hoursProof || hoursProof.key !== proofKey()) { st.className = 'proof-status'; st.textContent = 'Photos ready \u2014 they\u2019ll be checked when you save.'; }
+        else if (hoursProof.status === 'blocked') { st.className = 'proof-status bad'; st.textContent = CC.blockedMessage(hoursProof); }
+        else if (hoursProof.status === 'verified') { st.className = 'proof-status ok'; st.textContent = 'AI verified \u2713 Your hours count.'; }
+        else { st.className = 'proof-status warn'; st.textContent = 'Saved \u2014 your hours count, and we\u2019ll double-check these photos before printing.'; }
+      }
+      document.getElementById('proofAdd').addEventListener('click', function () { proofInput.click(); });
+      proofInput.addEventListener('change', function (e) {
+        var files = Array.prototype.slice.call(e.target.files || []).slice(0, 8 - procPhotos.length);
+        proofInput.value = '';
+        Promise.all(files.map(function (f) { return downscale500(f).catch(function () { return null; }); })).then(function (urls) {
+          urls.filter(Boolean).forEach(function (u) { procPhotos.push(u); });
+          hoursProof = null; renderProof(); renderSessions();
+        });
+      });
+      document.getElementById('pHours').addEventListener('input', function () { renderProof(); });
+      // run the AI check on the process photos if needed; resolves when done
+      function ensureProof(title) {
+        var h = parseFloat(document.getElementById('pHours').value) || 0;
+        if (h <= 0 || procPhotos.length < CC.photosNeeded(h)) return Promise.resolve();
+        if (hoursProof && hoursProof.key === proofKey()) return Promise.resolve();
+        var st = document.getElementById('proofStatus');
+        st.className = 'proof-status'; st.textContent = 'Checking your process photos\u2026';
+        var imgs = procPhotos.slice(0, 5);
+        return CC.verifyImages('process', imgs, { minutes: h * 60, title: title, labels: imgs.map(function (_, i) { return ['Start photo', 'Middle progress photo', 'Final photo'][i] || 'Extra progress photo'; }) }).then(function (r) {
+          hoursProof = { status: r.verdict, reason: r.reason || '', aiGenerated: r.aiGenerated || '', safe: r.safe, key: proofKey(), at: new Date().toISOString() };
+          renderProof();
+        });
+      }
+      renderProof();
+
+      // ---------- "Did you use Indigo?" (self-reported, adds the Indigo stamp) ----------
+      function radioVal(name) { var r = document.querySelector('input[name="' + name + '"]:checked'); return r ? r.value : ''; }
+      Array.prototype.forEach.call(document.querySelectorAll('#indigoAsk [data-ans]'), function (b) {
+        b.addEventListener('click', function () {
+          var p = editingId && findProject(editingId);
+          if (p && p.sessions && p.sessions.length) {
+            p.sessions[p.sessions.length - 1].usedIndigo = b.getAttribute('data-ans') === 'yes';
+            try { CC.saveUser(sess.email, user); } catch (e) {}
+            renderSessions();
+          }
+          document.getElementById('indigoAsk').hidden = true;
+          sessPhoto.click(); // the click is a user gesture, so the photo picker can open
+        });
+      });
+      function usedIndigoAnywhere(p) {
+        if (p.indigo && p.indigo.used) return true;
+        if (p.processIndigo === true) return true;
+        return (p.sessions || []).some(function (x) { return x.usedIndigo === true; });
+      }
+
+      (function () {
+        var m = document.getElementById('pMedium'), t = document.getElementById('tip3d');
+        function upd() { t.hidden = !/Sculpture|Ceramics|Clay|Carving|3D/.test(m.value); }
+        m.addEventListener('change', upd); setTimeout(upd, 0);
+      })();
+      function readForm() {
+        return {
+          title: document.getElementById('pTitle').value.trim(),
+          hours: parseFloat(document.getElementById('pHours').value) || 0,
+          size: document.getElementById('pSize').value.trim(),
+          medium: document.getElementById('pMedium').value,
+          palette: Array.prototype.slice.call(document.querySelectorAll('.pal')).map(function (i) { return i.value; }).slice(0, 4),
+          signature: sigInput.value.trim() || defaultSig(user.name),
+          image: imageData,
+          imageRes: imageRes,
+          processPhotos: procPhotos.slice(),
+          hoursProof: hoursProof,
+          processIndigo: radioVal('procIndigo') ? radioVal('procIndigo') === 'yes' : undefined,
+          // rule 2 = 3 photos (start, middle, final). Cards already generated keep the rule they were made under.
+          proofRule: (function () { var ex = editingId && findProject(editingId); return (ex && ex.status === 'generated' && ex.proofRule) ? ex.proofRule : 2; })()
+        };
+      }
+
+      function persist(p) {
+        if (!user.projects) user.projects = [];
+        var idx = user.projects.findIndex(function (x) { return x.id === p.id; });
+        if (idx >= 0) user.projects[idx] = p; else user.projects.push(p);
+        try { CC.saveUser(sess.email, user); }
+        catch (e) { msg.textContent = 'Storage full — try a smaller image.'; return false; }
+        return true;
+      }
+
+      function currentProject(status) {
+        var d = readForm();
+        d.id = editingId || Date.now();
+        d.status = status;
+        d.cardNo = null;
+        var existing = (user.projects || []).find(function (x) { return x.id === d.id; });
+        if (existing) {
+          if (existing.cardNo) d.cardNo = existing.cardNo;
+          if (existing.sessions) d.sessions = existing.sessions;
+          if (existing.timerStart) d.timerStart = existing.timerStart;
+          if (existing.indigo) d.indigo = existing.indigo;
+          if (existing.opened !== undefined) d.opened = existing.opened;
+        }
+        return d;
+      }
+
+      // ---- all-ages text check: title + signature ----
+      function textOk() {
+        var checks = [['pTitle', 'titleMsg', 'That title has a word that isn\u2019t allowed on Canvas Card. Please change it.'],
+                      ['pSig', 'sigMsg', 'That signature has a word that isn\u2019t allowed on Canvas Card. Please change it.']];
+        var firstBad = null;
+        checks.forEach(function (c) {
+          var el = document.getElementById(c[0]), m = document.getElementById(c[1]);
+          var bad = window.CCMod && !CCMod.check(el.value).ok;
+          el.classList.toggle('mod-bad', !!bad);
+          m.textContent = bad ? c[2] : '';
+          if (bad && !firstBad) firstBad = el;
+        });
+        if (firstBad) {
+          msg.textContent = 'Error: please fix the highlighted field above.';
+          firstBad.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          setTimeout(function () { firstBad.focus(); }, 350);
+          return false;
+        }
+        return true;
+      }
+      ['pTitle', 'pSig'].forEach(function (id) {
+        document.getElementById(id).addEventListener('input', function () {
+          this.classList.remove('mod-bad');
+          document.getElementById(id === 'pTitle' ? 'titleMsg' : 'sigMsg').textContent = '';
+        });
+      });
+
+      // ---- all-ages artwork scan (AI) before a card is made ----
+      var MOD_URL = '/api/moderate'; // same origin — forwarded to the Indigo safety scan
+      function scanArtwork(dataUrl) {
+        return new Promise(function (resolve) {
+          var m = /^data:(image\/[a-z+]+);base64,(.*)$/.exec(dataUrl || '');
+          if (!m) return resolve({ status: 'no-image' });
+          var done = false;
+          var t = setTimeout(function () { if (!done) { done = true; resolve({ status: 'unchecked' }); } }, 25000);
+          fetch(MOD_URL, { method: 'POST', headers: CC.apiHeaders(), body: JSON.stringify({ imageBase64: m[2], imageMediaType: m[1] }) })
+            .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+            .then(function (x) {
+              if (done) return; done = true; clearTimeout(t);
+              if (x.ok && typeof x.j.allowed === 'boolean') resolve({ status: x.j.allowed ? 'passed' : 'blocked', category: x.j.category, reason: x.j.reason });
+              else resolve({ status: 'unchecked' });
+            }).catch(function () { if (!done) { done = true; clearTimeout(t); resolve({ status: 'unchecked' }); } });
+        });
+      }
+
+      saveBtn.addEventListener('click', function () {
+        var d = readForm();
+        if (!d.title) { msg.textContent = 'Give your project a title.'; return; }
+        if (!textOk()) return;
+        saveBtn.disabled = true;
+        ensureProof(d.title).then(function () {
+        saveBtn.disabled = false;
+        var p = currentProject('in-progress');
+        var rawH = (parseFloat(p.hours) || 0) + CC.sessionMinutes(p) / 60;
+        if (rawH <= 0) { msg.textContent = 'Enter how many hours you spent on this piece.'; return; }
+        editingId = p.id;
+        if (persist(p)) {
+          var need = CC.photosNeeded(p.hours), uncounted = (parseFloat(p.hours) || 0) > 0 && CC.startingHoursCount(p) <= 0;
+          msg.textContent = uncounted
+            ? 'Project saved. Your hours won\u2019t count yet \u2014 add at least 3 photos (start, middle, final).'
+            : 'Project saved. Add your artwork photo, then generate your card.';
+          genBtn.style.display = 'inline-block';
+          renderSessions(); renderIndigo(); renderProof();
+        }
+        });
+      });
+
+      // Sealed foil pack — click to rip open, then the card reveals
+      function showPack(p) {
+        document.getElementById('stageEmpty').style.display = 'none';
+        document.getElementById('revealMeta').style.display = 'none';
+        genBtn.style.display = 'none';
+        document.getElementById('buyBtn').style.display = 'none';
+        document.getElementById('collectionLink').style.display = 'none';
+        document.getElementById('anotherLink').style.display = 'none';
+        var duo = document.getElementById('cardDuo');
+        duo.classList.remove('revealing');
+        duo.innerHTML = '<div class="pack-stage">' + CC.videoPackHTML() +
+          '<div class="pack-hint">Click to open your pack</div></div>';
+        var packEl = duo.querySelector('.rv-pack-trigger');
+        function open() {
+          if (packEl.dataset.opening) return;
+          packEl.dataset.opening = '1';
+          CC.revealSequence(p, function () {
+            CC.markOpened(p.id);
+            p.opened = true;
+            showCard(p, true);
+          });
+        }
+        packEl.addEventListener('click', open);
+        packEl.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+        });
+      }
+
+      function showCard(p, animate) {
+        var hrs = CC.totalHours(p);
+        var lvl = CC.levelForHours(hrs);
+        document.getElementById('stageEmpty').style.display = 'none';
+        var lvlEl = document.getElementById('stageLevel');
+        lvlEl.textContent = lvl.name + ' · ' + hrs + ' hours · No. ' + ('00' + (p.cardNo || 1)).slice(-3);
+        document.getElementById('revealMeta').style.display = 'block';
+        var duo = document.getElementById('cardDuo');
+        duo.classList.remove('revealing');
+        duo.innerHTML =
+          '<div class="card-col">' + CC.cardHTML(p, 'front') + '<div class="card-side-label">Front</div></div>' +
+          '<div class="card-col">' + CC.cardHTML(p, 'back') + '<div class="card-side-label">Back</div></div>';
+        if (animate) { void duo.offsetWidth; duo.classList.add('revealing'); }
+        genBtn.style.display = 'none';
+        var buyBtn = document.getElementById('buyBtn');
+        buyBtn.style.display = 'inline-block';
+        buyBtn.onclick = function () {
+          CC.cart.add(p.id, 1);
+          location.href = 'cart.html?v=3';
+        };
+        document.getElementById('collectionLink').style.display = 'inline-block';
+        document.getElementById('anotherLink').style.display = 'inline-block';
+      }
+
+      var scanning = false;
+      genBtn.addEventListener('click', function () {
+        if (scanning) return;
+        var p = currentProject('generated');
+        if (!p.title) { msg.textContent = 'Save a title and hours first.'; return; }
+        if (!textOk()) return;
+        if (!p.image) { msg.textContent = 'Add a photo of your finished artwork first.'; return; }
+        scanning = true; genBtn.disabled = true;
+        ensureProof(p.title).then(function () {
+          p = currentProject('generated');
+          if ((parseFloat(p.hours) || 0) > 0 && CC.startingHoursCount(p) <= 0) {
+            scanning = false; genBtn.disabled = false;
+            var need = CC.photosNeeded(p.hours);
+            msg.textContent = (p.hoursProof && p.hoursProof.status === 'blocked')
+              ? 'Your session photos didn\u2019t pass the check, so your hours can\u2019t count. ' + CC.blockedMessage(p.hoursProof)
+              : 'Your hours need proof: add at least 3 photos (start, middle, final) before generating.';
+            document.getElementById('proofBox').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return;
+          }
+          if (CC.totalHours(p) <= 0) { scanning = false; genBtn.disabled = false; msg.textContent = 'Enter your hours and add at least 3 photos (start, middle, final) first.'; return; }
+          if ((parseFloat(p.hours) || 0) > 0 && !radioVal('procIndigo')) {
+            scanning = false; genBtn.disabled = false;
+            document.getElementById('procIndigoWrap').classList.add('need');
+            msg.textContent = 'One quick question: did you use Indigo on this piece? (under your session photos)';
+            document.getElementById('procIndigoWrap').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return;
+          }
+          msg.textContent = 'Checking your artwork\u2026';
+          var extra = (p.processPhotos || []).slice(-2).concat((p.sessions || []).map(function (x) { return x.after || x.photo; }).filter(Boolean).slice(-1));
+          return CC.verifyImages('artwork', [p.image].concat(extra), { title: p.title, labels: ['Finished artwork', 'Earlier progress photo', 'Earlier progress photo', 'Earlier progress photo'] }).then(function (res) {
+            scanning = false; genBtn.disabled = false;
+            if (res.verdict === 'blocked') {
+              msg.innerHTML = 'Error: this artwork can\u2019t become a Canvas Card. ' + CC.esc(CC.blockedMessage(res)) + ' Please upload a different piece.';
+              var up = document.getElementById('pImage');
+              if (up && up.scrollIntoView) up.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              return;
+            }
+            p.moderation = { status: res.verdict === 'verified' ? 'passed' : (res.verdict === 'review' ? 'review' : 'unchecked'), aiGenerated: res.aiGenerated || '', reason: res.reason || '', at: new Date().toISOString() };
+            generateCard(p);
+          });
+        });
+      });
+      function generateCard(p) {
+        if (usedIndigoAnywhere(p)) { if (!p.indigo) p.indigo = { used: false, lastTalked: null, sessions: 0 }; p.indigo.used = true; p.indigo.selfReported = true; }
+        if (CC.REQUIRE_TIMER && CC.sessionMinutes(p) <= 0) {
+          msg.textContent = 'Cards are graded from verified hours — start the timer for at least one painting session, then generate.';
+          return;
+        }
+        editingId = p.id;
+        if (!p.cardNo) {
+          p.cardNo = (user.projects || []).reduce(function (m, x) {
+            return Math.max(m, x.cardNo || 0);
+          }, 0) + 1;
+        }
+        if (p.opened === undefined) p.opened = false; // new cards arrive sealed
+        if (persist(p)) {
+          if (p.opened) showCard(p, true); else showPack(p);
+          var stage = document.getElementById('cardStage');
+          if (stage.scrollIntoView) stage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          msg.textContent = 'Card generated — open your pack to reveal it.';
+        }
+      }
+    })();
+  </script>
+<script src="cc-design/auth-nav.js?v=10"></script>
+</body>
+</html>

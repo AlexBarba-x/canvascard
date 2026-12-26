@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <title>My Collection — Canvas Card</title>
+  <meta name="description" content="Your Canvas Card collection." />
+  <link rel="canonical" href="https://canvascard.ai/my-collection.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Canvas Card" />
+  <meta property="og:title" content="My Collection — Canvas Card" />
+  <meta property="og:description" content="Your Canvas Card collection." />
+  <meta property="og:url" content="https://canvascard.ai/my-collection.html" />
+  <meta property="og:image" content="https://canvascard.ai/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Canvas Card — your art turned into collectible trading cards" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="My Collection — Canvas Card" />
+  <meta name="twitter:description" content="Your Canvas Card collection." />
+  <meta name="twitter:image" content="https://canvascard.ai/og-image.jpg" />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/png" href="canvascard-icon.png"/>
+  <link rel="stylesheet" href="cc-design/cc.css?v=13"/>
+  <link rel="stylesheet" href="cc-design/cc-card.css?v=23"/>
+  <style>
+    .collection { min-height: calc(100vh - 200px); }
+    .collection .cc-eyebrow { font-size: 14px; color: #c9b8f0; }
+    .collection .cc-h2 { font-size: clamp(2.6rem, 5.5vw, 3.6rem); color: #fdfcf9; }
+    .collection .cc-h2 em { color: #cdbcf5; }
+    .collection .cc-lede { color: #f2efe8; font-size: 1.25rem; line-height: 1.75; }
+
+    .login-prompt {
+      margin-top: 52px; padding: 48px 40px;
+      background: var(--cc-wall); border: 1px solid var(--cc-rule);
+      border-radius: var(--radius-art); text-align: center;
+    }
+    .login-prompt h3 { font-family: var(--font-serif); font-weight: 500; font-size: 1.7rem; color: var(--cc-bone-bright); margin-bottom: 12px; }
+    .login-prompt p { color: var(--cc-bone-bright); margin-bottom: 26px; line-height: 1.8; }
+
+    .coll-sub {
+      font-family: var(--font-sans); font-weight: 600;
+      letter-spacing: var(--tracking-wide); text-transform: uppercase;
+      color: #cdbcf5; margin: 64px 0 26px; font-size: 14px;
+      padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.16);
+    }
+    .coll-sub:first-of-type { margin-top: 52px; }
+
+    .card-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 34px;
+    }
+    .coll-card { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .coll-card .flip { cursor: pointer; transition: transform var(--dur-base) ease; }
+    .coll-card .flip:hover { transform: translateY(-4px); }
+    .coll-meta { text-align: center; }
+    .coll-meta .t { font-family: var(--font-serif); font-weight: 500; font-size: 1.3rem; color: #fdfcf9; }
+    .coll-meta .l {
+      font-family: var(--font-sans); font-size: 11px; font-weight: 600;
+      letter-spacing: var(--tracking-label); text-transform: uppercase;
+      color: var(--cc-bone); margin-top: 3px;
+    }
+    .flip-hint {
+      font-family: var(--font-sans); font-size: 10px; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--cc-text-faint); margin-top: 10px;
+    }
+    .empty-note {
+      font-family: var(--font-sans); font-size: 1.25rem; font-weight: 400;
+      letter-spacing: 0.01em; line-height: 1.7;
+      color: #f0ece2; padding: 16px 0 8px;
+    }
+    .empty-note a { color: #cdbcf5; font-weight: 500; text-underline-offset: 4px; }
+
+    .wip-list { display: flex; flex-direction: column; }
+    .wip-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+      padding: 22px 4px; border-bottom: 1px solid var(--cc-rule);
+    }
+    .wip-row:first-child { border-top: 1px solid var(--cc-rule); }
+    .wip-info .t { font-family: var(--font-serif); font-weight: 500; font-size: 1.55rem; color: #fdfcf9; }
+    .wip-info .d {
+      font-family: var(--font-sans); font-size: 12px; font-weight: 500;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--cc-bone); margin-top: 4px;
+    }
+    .wip-row .cc-btn { white-space: nowrap; }
+
+    @media (max-width: 640px) {
+      .wip-row { flex-direction: column; align-items: flex-start; }
+    }
+
+    /* ---------- Card modal ---------- */
+    .card-modal-overlay {
+      position: fixed; inset: 0; z-index: 300;
+      background: rgba(18, 16, 24, 0.82); backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center; padding: 24px;
+    }
+    .card-modal-overlay.open { display: flex; }
+    .card-modal {
+      background: var(--cc-wall); border: 1px solid var(--cc-rule-lt);
+      border-radius: var(--radius-art); padding: 40px 36px 34px;
+      max-width: 480px; width: 100%; max-height: 92vh; overflow-y: auto;
+      text-align: center; position: relative;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.55);
+    }
+    .card-modal .cm-close {
+      position: absolute; top: 14px; right: 16px; background: none; border: none;
+      color: #E8E5EF; font-size: 26px; line-height: 1; cursor: pointer; padding: 6px;
+    }
+    .card-modal .cm-close:hover { color: #fff; }
+    .cm-preview { display: flex; justify-content: center; margin: 6px 0 10px; cursor: pointer; }
+    .cm-preview .tc-frame { transform: scale(1.08); transform-origin: top center; }
+    .cm-flip-hint {
+      font-family: var(--font-sans); font-size: 11px; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--cc-text-faint); margin: 44px 0 6px;
+    }
+    .cm-title { font-family: var(--font-serif); font-weight: 500; font-size: 1.6rem; color: #fdfcf9; margin-top: 8px; }
+    .cm-level {
+      font-family: var(--font-sans); font-size: 12px; font-weight: 600;
+      letter-spacing: var(--tracking-label); text-transform: uppercase;
+      color: #cdbcf5; margin: 6px 0 4px;
+    }
+    .cm-price { font-family: var(--font-sans); font-size: 1.05rem; color: #f2efe8; margin-bottom: 22px; }
+    .cm-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .cm-note {
+      font-family: var(--font-sans); font-size: 0.95rem; color: #cdbcf5; margin-top: 18px;
+      min-height: 1.4em;
+    }
+    .cm-note a { color: #cdbcf5; font-weight: 500; text-underline-offset: 4px; }
+
+    /* sealed pack tiles */
+    .coll-card .pack-tile { cursor: pointer; transition: transform var(--dur-base) ease; }
+    .coll-card .pack-tile:hover { transform: translateY(-4px); }
+    .coll-card .pack-tile .rv-pack-trigger { width: 82%; margin: 0 auto; }
+    .cm-preview .rv-pack-trigger { width: 200px; }
+    .sealed-label {
+      font-family: var(--font-sans); font-size: 10px; font-weight: 600;
+      letter-spacing: 0.2em; text-transform: uppercase; color: #cdbcf5; margin-top: 4px;
+    }
+    .cm-preview .cc-pack { margin: 8px auto 4px; }
+
+    /* remove controls */
+    .cm-remove-wrap { margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--cc-rule); }
+    .quiet-remove {
+      background: none; border: none; cursor: pointer; padding: 4px 6px;
+      font-family: var(--font-sans); font-size: 11px; font-weight: 600;
+      letter-spacing: 0.14em; text-transform: uppercase; color: #8f8a9c;
+      text-decoration: underline; text-underline-offset: 3px;
+    }
+    .quiet-remove:hover { color: #d98c8c; }
+    .confirm-row {
+      display: none; align-items: center; justify-content: center; gap: 12px;
+      font-family: var(--font-sans); font-size: 0.9rem; color: #f2efe8;
+    }
+    .confirm-row.on { display: flex; }
+    .confirm-row .yes {
+      background: none; cursor: pointer; padding: 6px 14px; border-radius: 999px;
+      border: 1px solid rgba(217,140,140,0.6); color: #d98c8c;
+      font-family: var(--font-sans); font-size: 10px; font-weight: 600;
+      letter-spacing: 0.16em; text-transform: uppercase;
+    }
+    .confirm-row .yes:hover { background: rgba(217,140,140,0.12); }
+    .confirm-row .no {
+      background: none; border: none; cursor: pointer; padding: 6px 4px;
+      font-family: var(--font-sans); font-size: 10px; font-weight: 600;
+      letter-spacing: 0.16em; text-transform: uppercase; color: var(--cc-text-faint);
+      text-decoration: underline; text-underline-offset: 3px;
+    }
+    .wip-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    @media (max-width: 640px) { .wip-actions { width: 100%; justify-content: flex-start; } }
+      .share-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; margin: 14px auto 0; padding: 11px 22px; border-radius: 999px; border: 1px solid rgba(205,188,245,0.55); background: rgba(205,188,245,0.12); color: #e6dcff; font-family: var(--font-sans); font-weight: 600; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; }
+    .share-btn:hover { background: rgba(205,188,245,0.22); }
+    .share-btn:disabled { opacity: 0.6; cursor: wait; }
+</style>
+  <link rel="manifest" href="manifest.webmanifest"/>
+  <meta name="theme-color" content="#201E27"/>
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="apple-mobile-web-app-title" content="Canvas Card"/>
+</head>
+<body>
+
+  <nav class="cc-nav">
+    <a class="cc-brand" href="canvascard.html?v=6">
+      <img class="cc-glow-logo" src="canvascard-icon.png" alt="Canvas Card"/>
+    </a>
+    <div class="nav-right">
+      <a href="canvascard-new-project.html?v=12" class="cc-btn cc-btn-primary">New Project</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="menuPanel">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <section class="collection cc-section">
+    <div class="cc-inner">
+      <div class="cc-eyebrow">My Collection</div>
+      <h2 class="cc-h2">Every hour, <em>on the record.</em></h2>
+      <p class="cc-lede" id="collLede">Your generated cards and works in progress, all in one place.</p>
+
+      <div class="login-prompt" id="loginPrompt" style="display:none">
+        <h3>Log in to see your collection.</h3>
+        <p>Your cards and projects live in your account. Log in or create one to get started.</p>
+        <a class="cc-btn cc-btn-primary" href="auth.html">Log In / Sign Up</a>
+      </div>
+
+      <div id="collBody" style="display:none">
+        <div class="coll-sub">Your Collection</div>
+        <div class="card-grid" id="cardGrid"></div>
+        <div class="empty-note" id="cardsEmpty" style="display:none">No cards yet — finish a project and <a href="canvascard-new-project.html?v=12">generate your first card</a>.</div>
+
+        <div class="coll-sub">Started Projects</div>
+        <div class="wip-list" id="wipList"></div>
+        <div class="empty-note" id="wipEmpty" style="display:none">Nothing in progress. <a href="canvascard-new-project.html?v=12">Start a new project</a>.</div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="cc-footer">
+    <div class="f-mark"><img src="cc-design/assets/canvas-card-mark.svg" alt=""/></div>
+    <div class="f-word">Canvas Card</div>
+    <p>Every hour counts · © 2026 Canvas Card</p>
+  </footer>
+
+  <div class="card-modal-overlay" id="cardModalOverlay">
+    <div class="card-modal" role="dialog" aria-modal="true" aria-label="Card options">
+      <button class="cm-close" id="cmClose" aria-label="Close">&times;</button>
+      <div class="cm-preview" id="cmPreview" title="Click to flip"></div>
+      <div class="cm-flip-hint">Click card to flip</div>
+      <div class="cm-title" id="cmTitle"></div>
+      <div class="cm-level" id="cmLevel"></div>
+      <div class="cm-price" id="cmPrice"></div>
+      <div class="cm-actions" id="cmActions">
+        <button class="cc-btn cc-btn-primary" type="button" id="cmBuy">Buy &amp; Print</button>
+        <button class="cc-btn cc-btn-ghost" type="button" id="cmDigital">Keep Digital</button>
+      </div>
+      <button class="share-btn" type="button" id="cmShare">📸 Share My Card</button>
+      <div class="cm-note" id="cmNote"></div>
+      <div class="cm-remove-wrap">
+        <button class="quiet-remove" type="button" id="cmRemove">Remove from collection</button>
+        <div class="confirm-row" id="cmConfirm">
+          <span>Remove this card and its project?</span>
+          <button class="yes" type="button" id="cmConfirmYes">Remove</button>
+          <button class="no" type="button" id="cmConfirmNo">Keep</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-overlay" id="menuOverlay"></div>
+  <aside class="menu-panel" id="menuPanel" aria-hidden="true">
+    <div class="menu-label">Menu</div>
+    <ul>
+      <li><a href="canvascard.html?v=6">Home</a></li>
+      <li><a href="how-it-works.html?v=6">How It Works</a></li>
+      <li><a href="packages.html?v=6">Packages</a></li>
+      <li><a href="levels.html?v=6">Levels</a></li>
+      <li><a href="merch.html?v=6">Merch</a></li>
+      <li><a href="canvascard-new-project.html?v=12">New Project</a></li>
+      <li><a href="canvascard-indigo.html?v=7">Talk to Indigo</a></li>
+    </ul>
+    <a href="canvascard.html?v=6#waitlist" class="menu-waitlist">Join the Waitlist</a>
+  </aside>
+  <script>
+    (function () {
+      var toggle = document.getElementById('menuToggle');
+      var panel = document.getElementById('menuPanel');
+      var overlay = document.getElementById('menuOverlay');
+      function setMenu(open) {
+        toggle.classList.toggle('open', open);
+        panel.classList.toggle('open', open);
+        overlay.classList.toggle('open', open);
+        toggle.setAttribute('aria-expanded', open);
+        toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        panel.setAttribute('aria-hidden', !open);
+      }
+      toggle.addEventListener('click', function () { setMenu(!panel.classList.contains('open')); });
+      overlay.addEventListener('click', function () { setMenu(false); });
+      panel.addEventListener('click', function (e) { if (e.target.tagName === 'A') setMenu(false); });
+      if (location.hash === '#menu') setMenu(true);
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+    })();
+  </script>
+  <script src="cc-design/cc-cards.js?v=37"></script>
+  <script src="cc-design/cc-share.js?v=2"></script>
+  <script>
+    (function () {
+      var sess = CC.currentUser();
+      if (!sess) {
+        document.getElementById('loginPrompt').style.display = 'block';
+        return;
+      }
+      var user = sess.user;
+      document.getElementById('collBody').style.display = 'block';
+      document.getElementById('collLede').textContent =
+        'Welcome back, ' + user.name + '. Your cards and works in progress, all in one place.';
+
+      function saveAll() { CC.saveUser(sess.email, user); }
+      function removeProject(id) {
+        user.projects = (user.projects || []).filter(function (x) { return String(x.id) !== String(id); });
+        saveAll();
+        CC.cart.remove(id); // drop any cart lines for this card (updates badge)
+        renderGrid(); renderWip();
+      }
+
+      // Sealed pack -> Sydney's reveal video (same pack as the animation), then the card.
+      function openSealed(p, el) {
+        if (el && el.dataset.opening) return;
+        if (el) el.dataset.opening = '1';
+        CC.revealSequence(p, function () {
+          p.opened = true;
+          saveAll();
+          renderGrid();
+          openCardModal(p, false);
+        });
+      }
+
+      // --- Generated cards grid ---
+      var grid = document.getElementById('cardGrid');
+      function renderGrid() {
+        var generated = (user.projects || []).filter(function (p) { return p.status === 'generated'; });
+        grid.innerHTML = '';
+        document.getElementById('cardsEmpty').style.display = generated.length ? 'none' : 'block';
+        generated.forEach(function (p) {
+          var wrap = document.createElement('div');
+          wrap.className = 'coll-card';
+          if (p.opened === false) {
+            // still sealed — show the foil pack instead of the card
+            var pack = document.createElement('div');
+            pack.className = 'pack-tile';
+            pack.innerHTML = CC.videoPackHTML();
+            pack.addEventListener('click', function () { openSealed(p, pack); });
+            pack.addEventListener('keydown', function (e) {
+              if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openSealed(p, pack); }
+            });
+            wrap.appendChild(pack);
+            var meta = document.createElement('div');
+            meta.className = 'coll-meta';
+            meta.innerHTML = '<div class="t">' + CC.esc(p.title || 'Untitled') + '</div>' +
+              '<div class="l sealed-label">Sealed — click to open</div>';
+            wrap.appendChild(meta);
+          } else {
+            var lvl = CC.levelForHours(CC.totalHours(p));
+            var flip = document.createElement('div');
+            flip.className = 'flip';
+            flip.innerHTML = CC.cardHTML(p, 'front');
+            flip.addEventListener('click', function () { openCardModal(p, false); });
+            wrap.appendChild(flip);
+            var meta2 = document.createElement('div');
+            meta2.className = 'coll-meta';
+            meta2.innerHTML = '<div class="t">' + CC.esc(p.title) + '</div>' +
+              '<div class="l">' + CC.esc(lvl.name) + ' · ' + CC.esc(CC.totalHours(p)) + 'h</div>';
+            wrap.appendChild(meta2);
+            var hint = document.createElement('div');
+            hint.className = 'flip-hint';
+            hint.textContent = 'Click for options';
+            wrap.appendChild(hint);
+          }
+          grid.appendChild(wrap);
+        });
+      }
+
+      // --- Card modal ---
+      var mOverlay = document.getElementById('cardModalOverlay');
+      var mPreview = document.getElementById('cmPreview');
+      var mNote = document.getElementById('cmNote');
+      var mFlipHint = document.querySelector('.cm-flip-hint');
+      var mActions = document.getElementById('cmActions');
+      var mRemoveWrap = document.querySelector('.cm-remove-wrap');
+      var cmRemoveBtn = document.getElementById('cmRemove');
+      var cmConfirm = document.getElementById('cmConfirm');
+      var modalProject = null, modalSide = 'front', modalSealed = false;
+
+      function fillModalMeta(p) {
+        var hrs = CC.totalHours(p);
+        var lvl = CC.levelForHours(hrs);
+        document.getElementById('cmTitle').textContent = p.title || 'Untitled';
+        document.getElementById('cmLevel').textContent = lvl.name + ' · ' + hrs + 'h';
+        document.getElementById('cmPrice').textContent = 'Printed card — $' + CC.priceForHours(hrs).toFixed(2) + ' each';
+      }
+      function resetConfirm() {
+        cmConfirm.classList.remove('on');
+        cmRemoveBtn.style.display = 'inline-block';
+      }
+      function openCardModal(p, sealed) {
+        modalProject = p; modalSide = 'front'; modalSealed = !!sealed;
+        mNote.innerHTML = '';
+        resetConfirm();
+        if (modalSealed) {
+          mPreview.innerHTML = CC.videoPackHTML();
+          mFlipHint.textContent = 'Click the pack to open';
+          document.getElementById('cmTitle').textContent = p.title || 'Untitled';
+          document.getElementById('cmLevel').textContent = 'Sealed Collector Pack';
+          document.getElementById('cmPrice').textContent = '';
+          mActions.style.display = 'none';
+          mRemoveWrap.style.display = 'none';
+          document.getElementById('cmShare').style.display = 'none';
+        } else {
+          mPreview.innerHTML = CC.cardHTML(p, 'front');
+          mFlipHint.textContent = 'Click card to flip';
+          fillModalMeta(p);
+          mActions.style.display = 'flex';
+          mRemoveWrap.style.display = 'block';
+          document.getElementById('cmShare').style.display = 'inline-flex';
+        }
+        mOverlay.classList.add('open');
+      }
+      var cmShare = document.getElementById('cmShare');
+      cmShare.addEventListener('click', function () {
+        if (!modalProject || modalSealed || !window.CCShare) return;
+        var label = cmShare.textContent;
+        cmShare.disabled = true; cmShare.textContent = 'Making your picture\u2026';
+        CCShare.share(modalProject).then(function (how) {
+          mNote.innerHTML = how === 'downloaded'
+            ? 'Your card picture was saved! Post it to your Instagram story and show off your art!'
+            : how === 'shared' ? 'Shared! \u2728' : '';
+        }).catch(function () {
+          mNote.textContent = 'Couldn\u2019t make the picture right now. Try again in a moment.';
+        }).then(function () { cmShare.disabled = false; cmShare.textContent = label; });
+      });
+      function closeCardModal() { mOverlay.classList.remove('open'); resetConfirm(); }
+
+      mPreview.addEventListener('click', function () {
+        if (!modalProject) return;
+        if (modalSealed) {
+          var sealedP = modalProject;
+          closeCardModal();
+          openSealed(sealedP, null);
+          return;
+          CC.ripPack(null, function () {
+            modalProject.opened = true;
+            saveAll();
+            modalSealed = false; modalSide = 'front';
+            mPreview.innerHTML = CC.cardHTML(modalProject, 'front');
+            mFlipHint.textContent = 'Click card to flip';
+            fillModalMeta(modalProject);
+            mActions.style.display = 'flex';
+            mRemoveWrap.style.display = 'block';
+            document.getElementById('cmShare').style.display = 'inline-flex';
+            renderGrid();
+          });
+          return;
+        }
+        modalSide = modalSide === 'front' ? 'back' : 'front';
+        mPreview.innerHTML = CC.cardHTML(modalProject, modalSide);
+      });
+      document.getElementById('cmClose').addEventListener('click', closeCardModal);
+      mOverlay.addEventListener('click', function (e) { if (e.target === mOverlay) closeCardModal(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeCardModal(); });
+
+      document.getElementById('cmBuy').addEventListener('click', function () {
+        if (!modalProject) return;
+        CC.cart.add(modalProject.id, 1);
+        mNote.textContent = 'Added to your cart…';
+        location.href = 'cart.html?v=3';
+      });
+      document.getElementById('cmDigital').addEventListener('click', function () {
+        mNote.textContent = 'Saved to your digital collection.';
+        setTimeout(closeCardModal, 900);
+      });
+
+      // remove from modal (inline confirm)
+      cmRemoveBtn.addEventListener('click', function () {
+        cmRemoveBtn.style.display = 'none';
+        cmConfirm.classList.add('on');
+      });
+      document.getElementById('cmConfirmNo').addEventListener('click', resetConfirm);
+      document.getElementById('cmConfirmYes').addEventListener('click', function () {
+        if (!modalProject) return;
+        removeProject(modalProject.id);
+        modalProject = null;
+        closeCardModal();
+      });
+
+      // --- Works in progress ---
+      var list = document.getElementById('wipList');
+      function renderWip() {
+        var wip = (user.projects || []).filter(function (p) { return p.status !== 'generated'; });
+        list.innerHTML = '';
+        document.getElementById('wipEmpty').style.display = wip.length ? 'none' : 'block';
+        wip.forEach(function (p) {
+          var row = document.createElement('div');
+          row.className = 'wip-row';
+          row.innerHTML =
+            '<div class="wip-info"><div class="t">' + CC.esc(p.title || 'Untitled') + '</div>' +
+            '<div class="d">' + CC.esc(p.medium || '') +
+            (CC.totalHours(p) ? ' · ' + CC.esc(CC.totalHours(p)) + 'h logged' : '') +
+            ((p.sessions && p.sessions.length) ? ' · ' + p.sessions.length + ' timed session' + (p.sessions.length === 1 ? '' : 's') : '') +
+            '</div></div>' +
+            '<div class="wip-actions">' +
+              '<a class="cc-btn cc-btn-ghost" href="canvascard-new-project.html?v=12&project=' + encodeURIComponent(p.id) + '">Continue</a>' +
+              '<button class="quiet-remove wip-remove" type="button">Remove</button>' +
+              '<div class="confirm-row"><span>Remove?</span>' +
+                '<button class="yes" type="button">Remove</button>' +
+                '<button class="no" type="button">Keep</button></div>' +
+            '</div>';
+          var rmBtn = row.querySelector('.wip-remove');
+          var confirm = row.querySelector('.confirm-row');
+          rmBtn.addEventListener('click', function () {
+            rmBtn.style.display = 'none';
+            confirm.classList.add('on');
+          });
+          confirm.querySelector('.no').addEventListener('click', function () {
+            confirm.classList.remove('on');
+            rmBtn.style.display = 'inline-block';
+          });
+          confirm.querySelector('.yes').addEventListener('click', function () {
+            removeProject(p.id);
+          });
+          list.appendChild(row);
+        });
+      }
+
+      renderGrid();
+      renderWip();
+    })();
+  </script>
+<script src="cc-design/auth-nav.js?v=10"></script>
+</body>
+</html>

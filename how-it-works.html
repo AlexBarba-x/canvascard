@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <title>How It Works — Canvas Card</title>
+  <meta name="description" content="Make art, log your hours with start, middle and final photos, and Canvas Card turns your piece into a collectible trading card. Here’s how it works." />
+  <link rel="canonical" href="https://canvascard.ai/how-it-works.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Canvas Card" />
+  <meta property="og:title" content="How It Works — Canvas Card" />
+  <meta property="og:description" content="Make art, log your hours with start, middle and final photos, and Canvas Card turns your piece into a collectible trading card. Here’s how it works." />
+  <meta property="og:url" content="https://canvascard.ai/how-it-works.html" />
+  <meta property="og:image" content="https://canvascard.ai/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Canvas Card — your art turned into collectible trading cards" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="How It Works — Canvas Card" />
+  <meta name="twitter:description" content="Make art, log your hours with start, middle and final photos, and Canvas Card turns your piece into a collectible trading card. Here’s how it works." />
+  <meta name="twitter:image" content="https://canvascard.ai/og-image.jpg" />
+  <link rel="icon" type="image/png" href="canvascard-icon.png"/>
+  <link rel="stylesheet" href="cc-design/cc.css?v=13"/>
+  <style>
+    /* ---------- PAGE HERO ---------- */
+    .page-hero {
+      text-align: center; padding: 110px 40px 90px;
+      background: var(--cc-night);
+      border-bottom: 1px solid var(--cc-rule);
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .page-hero h1 {
+      font-family: var(--font-serif); font-weight: 400; font-style: italic;
+      font-size: clamp(2.6rem, 6vw, 4.2rem); line-height: 1.12;
+      color: var(--cc-bone-bright); margin-bottom: 22px;
+    }
+    .page-hero p {
+      font-family: var(--font-sans); font-size: 1.05rem; color: #FFFFFF;
+      max-width: 540px; margin: 0 auto; line-height: 1.9;
+    }
+
+    /* ---------- STEPS ---------- */
+    .steps { max-width: 1020px; margin: 0 auto; padding: 40px 56px 20px; }
+    .step {
+      display: flex; align-items: center; gap: 70px;
+      padding: 70px 0; border-bottom: 1px solid var(--cc-rule);
+    }
+    .step:last-child { border-bottom: none; }
+    .step:nth-child(even) { flex-direction: row-reverse; }
+    .step-text { flex: 1; min-width: 0; }
+    .step-visual { flex: 0 0 360px; display: flex; justify-content: center; }
+    .step-num {
+      font-family: var(--font-serif); font-style: italic; font-size: 1.4rem;
+      color: var(--cc-lavender); margin-bottom: 14px;
+    }
+    .step h2 {
+      font-family: var(--font-serif); font-weight: 500;
+      font-size: clamp(1.7rem, 3.2vw, 2.3rem); line-height: 1.15;
+      color: var(--cc-bone-bright); margin-bottom: 16px;
+    }
+    .step p { color: #FFFFFF; line-height: 1.9; font-size: 1.05rem; max-width: 440px; }
+    .step-note {
+      display: inline-block; margin-top: 18px;
+      font-family: var(--font-serif); font-style: italic;
+      font-size: 1.05rem; color: var(--cc-sand);
+    }
+
+    /* soft moonstone art placeholder */
+    .art-wash {
+      background:
+        radial-gradient(ellipse 60% 55% at 28% 28%, rgba(201,184,232,0.55), transparent 65%),
+        radial-gradient(ellipse 55% 50% at 75% 35%, rgba(143,182,217,0.5), transparent 65%),
+        radial-gradient(ellipse 55% 50% at 68% 80%, rgba(217,196,154,0.45), transparent 65%),
+        var(--cc-art);
+    }
+
+    /* framed artwork (step 1) */
+    .easel-frame {
+      width: 290px; background: var(--cc-card-face);
+      padding: 14px 14px 18px; border-radius: 3px;
+      box-shadow: var(--shadow-card);
+    }
+    .easel-art { height: 280px; }
+    .easel-caption { display: flex; justify-content: space-between; align-items: baseline; padding-top: 13px; }
+    .easel-caption .t { font-family: var(--font-serif); font-size: 1.15rem; font-weight: 600; color: var(--cc-card-ink); }
+    .easel-caption .s { font-family: var(--font-script); font-size: 1.05rem; color: var(--cc-card-label); }
+
+    /* phone mock */
+    .phone {
+      width: 240px; background: #060509; border-radius: 34px; padding: 10px;
+      border: 1px solid var(--cc-rule);
+      box-shadow: var(--shadow-card);
+    }
+    .phone-screen {
+      background: var(--cc-wall); border-radius: 26px; overflow: hidden;
+      min-height: 430px; display: flex; flex-direction: column;
+      border: 1px solid var(--cc-rule);
+    }
+    .phone-notch { width: 78px; height: 8px; background: #060509; border-radius: 6px; margin: 12px auto 6px; }
+    .app-bar { display: flex; justify-content: space-between; align-items: center; padding: 10px 18px 8px; }
+    .app-title { font-family: var(--font-serif); font-weight: 500; font-size: 0.95rem; color: var(--cc-bone-bright); }
+    .app-dot { width: 20px; height: 20px; border-radius: 50%; background: var(--cc-moonstone); }
+    .screen-body { flex: 1; padding: 14px 18px 20px; display: flex; flex-direction: column; }
+
+    .upload-zone {
+      flex: 1; border: 1px dashed var(--cc-rule-lt); border-radius: var(--radius-art);
+      background: var(--cc-night);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 12px; padding: 24px 14px; text-align: center;
+    }
+    .upload-icon {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: var(--cc-card);
+      border: 1px solid var(--cc-lavender);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--cc-lavender); font-size: 1.3rem; line-height: 1;
+    }
+    .upload-zone h4 {
+      font-family: var(--font-sans); font-size: 10px; font-weight: 500;
+      letter-spacing: var(--tracking-label); text-transform: uppercase;
+      color: var(--cc-bone);
+    }
+    .upload-zone p { font-size: 0.68rem; color: var(--cc-text-mid); line-height: 1.6; max-width: 170px; }
+    .upload-btn {
+      margin-top: 4px; background: var(--cc-bone); color: #22212B;
+      font-family: var(--font-sans); font-size: 9px; font-weight: 500;
+      letter-spacing: var(--tracking-label); text-transform: uppercase;
+      padding: 9px 20px; border-radius: var(--radius-chip);
+    }
+
+    /* details form screen */
+    .form-row { margin-bottom: 13px; }
+    .form-label {
+      font-family: var(--font-sans); font-size: 8.5px; font-weight: 500;
+      letter-spacing: var(--tracking-label); text-transform: uppercase;
+      color: var(--cc-text-dim); margin-bottom: 5px;
+    }
+    .form-field {
+      border: 1px solid var(--cc-rule-lt); border-radius: var(--radius-chip);
+      padding: 8px 12px; font-family: var(--font-serif); font-size: 0.98rem;
+      color: var(--cc-bone); background: var(--cc-night);
+    }
+    .palette-dots { display: flex; gap: 8px; padding: 6px 0 0 2px; }
+    .palette-dots i { width: 16px; height: 16px; border-radius: 50%; display: block; border: 1px solid var(--cc-rule-lt); }
+    .screen-cta {
+      margin-top: auto; background: var(--cc-bone); color: #22212B;
+      text-align: center; font-family: var(--font-sans); font-size: 9px;
+      letter-spacing: var(--tracking-label); text-transform: uppercase;
+      padding: 12px; border-radius: var(--radius-chip); font-weight: 500;
+    }
+
+    /* card mock (step 4) — white card, the lit object */
+    .card-mock {
+      width: 260px; background: var(--cc-card-face); border-radius: var(--radius-card);
+      padding: 16px; box-shadow: var(--shadow-card);
+    }
+    .card-art { height: 220px; margin-bottom: 13px; border-radius: 3px; }
+    .level-chip {
+      display: inline-flex; align-items: center; gap: 7px; margin-bottom: 9px;
+      font-family: var(--font-sans); font-size: 8.5px;
+      letter-spacing: var(--tracking-label); text-transform: uppercase;
+      color: var(--cc-card-ink); font-weight: 600;
+    }
+    .level-chip i { width: 11px; height: 11px; border-radius: 50%; background: var(--cc-silver-grad); display: block; }
+    .card-title { font-family: var(--font-serif); font-size: 1.3rem; font-weight: 600; color: var(--cc-card-ink); margin-bottom: 9px; }
+    .card-stat { display: flex; justify-content: space-between; align-items: baseline; padding: 4px 0; }
+    .card-stat .k {
+      font-family: var(--font-sans); font-size: 8.5px;
+      letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--cc-card-label);
+    }
+    .card-stat .v { font-family: var(--font-serif); font-size: 0.95rem; font-weight: 600; color: var(--cc-card-ink); }
+    .card-palette { display: flex; gap: 5px; }
+    .card-palette i { width: 11px; height: 11px; border-radius: 50%; display: block; }
+    .card-sig {
+      display: flex; justify-content: space-between; align-items: baseline;
+      border-top: 1px solid var(--cc-card-rule); margin-top: 11px; padding-top: 9px;
+    }
+    .card-sig .sig { font-family: var(--font-script); font-size: 1.1rem; color: var(--cc-card-ink); }
+    .card-sig .num {
+      font-family: var(--font-sans); font-size: 8.5px;
+      letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--cc-card-label);
+    }
+
+    /* collect stack (step 5) */
+    .collect-stack { position: relative; width: 320px; height: 390px; }
+    .mini-card {
+      position: absolute; width: 175px; background: var(--cc-card-face);
+      border-radius: 10px; padding: 11px; box-shadow: var(--shadow-card);
+    }
+    .mini-card .m-art { height: 125px; margin-bottom: 9px; border-radius: 3px; }
+    .mini-card .m-title { font-family: var(--font-serif); font-size: 0.95rem; font-weight: 600; color: var(--cc-card-ink); margin-bottom: 5px; }
+    .mini-card .m-level {
+      font-family: var(--font-sans); font-size: 7.5px;
+      letter-spacing: 0.18em; text-transform: uppercase; color: var(--cc-card-label);
+    }
+    .mini-card.mc1 { top: 20px; left: 0; transform: rotate(-6deg); z-index: 1; }
+    .mini-card.mc1 .m-art { background: radial-gradient(ellipse 65% 60% at 30% 30%, rgba(143,182,217,0.7), transparent 65%), radial-gradient(ellipse 55% 50% at 70% 75%, rgba(217,196,154,0.65), transparent 65%), var(--cc-art); }
+    .mini-card.mc2 { top: 58px; left: 125px; transform: rotate(4deg); z-index: 2; }
+    .mini-card.mc2 .m-art { background: radial-gradient(ellipse 60% 55% at 70% 25%, rgba(201,184,232,0.7), transparent 65%), radial-gradient(ellipse 55% 50% at 25% 75%, rgba(143,182,217,0.6), transparent 65%), var(--cc-art); }
+    .mini-card.mc3 { top: 162px; left: 58px; transform: rotate(-2deg); z-index: 3; border: 2.5px solid transparent; background: linear-gradient(var(--cc-card-face), var(--cc-card-face)) padding-box, var(--cc-gold-grad) border-box; }
+    .mini-card.mc3 .m-art { background: radial-gradient(ellipse 60% 55% at 30% 65%, rgba(201,184,232,0.65), transparent 65%), radial-gradient(ellipse 55% 50% at 75% 30%, rgba(227,192,92,0.5), transparent 65%), var(--cc-art); }
+
+    /* ---------- LADDER ---------- */
+    .ladder { background: var(--cc-wall); border-top: 1px solid var(--cc-rule); border-bottom: 1px solid var(--cc-rule); }
+    .ladder-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 52px; }
+    .ladder-item {
+      background: var(--cc-card); border: 1px solid var(--cc-rule);
+      border-top: 2px solid var(--cc-rule-lt);
+      padding: 26px; border-radius: var(--radius-art);
+      transition: border-color var(--dur-base) ease;
+    }
+    .ladder-item:hover { border-color: var(--cc-lavender); }
+    .ladder-item.l1 { border-top-color: var(--cc-bone); }
+    .ladder-item.l2 { border-top-color: var(--cc-blue); }
+    .ladder-item.l3 { border-top-color: var(--cc-silver); }
+    .ladder-item.l4 { border-top-color: #9CA0AE; }
+    .ladder-item.l5 { border-top-color: var(--cc-gold); }
+    .ladder-item.l6 { border-top-color: #E8EAF0; }
+    .ladder-item h3 {
+      font-family: var(--font-serif); font-weight: 500; font-size: 1.3rem;
+      color: var(--cc-bone-bright); margin-bottom: 4px;
+    }
+    .ladder-item.l5 h3 { color: var(--cc-gold); }
+    .ladder-hours {
+      font-family: var(--font-sans); font-size: 9px; font-weight: 500;
+      letter-spacing: var(--tracking-label); text-transform: uppercase;
+      color: var(--cc-text-dim); margin-bottom: 12px;
+    }
+    .ladder-item p { font-size: 0.98rem; color: #FFFFFF; line-height: 1.7; }
+    .ladder-link {
+      display: inline-block; margin-top: 48px;
+      color: var(--cc-bone); text-decoration: none;
+      font-family: var(--font-sans); font-size: 11px; font-weight: 500;
+      letter-spacing: var(--tracking-label); text-transform: uppercase;
+      border-bottom: 1px solid var(--cc-lavender); padding-bottom: 6px;
+      transition: color var(--dur-fast) ease;
+    }
+    .ladder-link:hover { color: var(--cc-lavender); }
+
+    /* ---------- CTA ---------- */
+    .cta { text-align: center; padding: 110px 56px; background: var(--cc-night); }
+    .cta .cc-h2 { margin-bottom: 20px; }
+    .cta > p {
+      color: #FFFFFF; max-width: 400px; margin: 0 auto 44px;
+      line-height: 1.85; font-size: 1.02rem;
+    }
+
+    /* ---------- DELIVERY ---------- */
+    .delivery { background: var(--cc-wall); border-top: 1px solid var(--cc-rule); }
+    .delivery-inner { max-width: 760px; margin: 0 auto; text-align: center; }
+    .delivery-copy {
+      color: #FFFFFF; line-height: 1.9; font-size: 1.05rem;
+      max-width: 560px; margin: 0 auto 60px;
+    }
+    .delivery-timeline {
+      display: flex; align-items: flex-start; justify-content: center;
+      max-width: 720px; margin: 0 auto; text-align: left;
+    }
+    .dt-step { flex: 1; position: relative; padding: 0 18px; text-align: center; }
+    .dt-dot {
+      width: 44px; height: 44px; border-radius: 50%;
+      margin: 0 auto 18px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-serif); font-style: italic; font-weight: 500; font-size: 1.05rem;
+      color: var(--cc-bone-bright);
+      background: var(--cc-card); border: 1px solid var(--cc-lavender);
+      position: relative; z-index: 2;
+    }
+    .dt-step::before {
+      content: ''; position: absolute; top: 22px;
+      left: calc(-50% + 42px); width: calc(100% - 84px); height: 1px;
+      background: var(--cc-rule-lt);
+    }
+    .dt-step:first-child::before { display: none; }
+    .dt-step h4 {
+      font-family: var(--font-sans); font-size: 10px; font-weight: 500;
+      letter-spacing: var(--tracking-label); text-transform: uppercase;
+      color: var(--cc-bone); margin-bottom: 8px;
+    }
+    .dt-step p { font-size: 0.95rem; color: #FFFFFF; line-height: 1.7; max-width: 190px; margin: 0 auto; }
+    .delivery-note {
+      display: inline-block; margin-top: 46px;
+      font-family: var(--font-serif); font-style: italic;
+      font-size: 1.1rem; color: var(--cc-sand);
+    }
+
+    @media (max-width: 900px) {
+      .page-hero { padding: 70px 24px 60px; }
+      .steps { padding: 20px 24px; }
+      .step, .step:nth-child(even) { flex-direction: column; gap: 40px; }
+      .step-visual { flex: none; }
+      .ladder-grid { grid-template-columns: 1fr; }
+      .cta { padding: 90px 24px; }
+      .delivery-timeline { flex-direction: column; gap: 36px; align-items: center; }
+      .dt-step::before { display: none; }
+    }
+  </style>
+  <link rel="manifest" href="manifest.webmanifest"/>
+  <meta name="theme-color" content="#201E27"/>
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="apple-mobile-web-app-title" content="Canvas Card"/>
+</head>
+<body>
+
+  <nav class="cc-nav">
+    <a class="cc-brand" href="canvascard.html?v=6">
+      <img class="cc-glow-logo" src="canvascard-icon.png" alt="Canvas Card"/>
+    </a>
+    <div class="nav-right">
+      <a href="canvascard.html?v=6#waitlist" class="cc-btn cc-btn-primary">Join the Waitlist</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="menuPanel">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <header class="page-hero">
+    <div class="cc-eyebrow">The Process</div>
+    <h1>From easel<br>to collectible.</h1>
+    <p>Every Canvas Card starts with real work — your hours, your medium, your palette. Here's how a finished piece becomes a card worth collecting.</p>
+  </header>
+
+  <main class="steps">
+
+    <!-- STEP 1 -->
+    <section class="step">
+      <div class="step-text">
+        <div class="step-num">Step I</div>
+        <h2>Finish your artwork.</h2>
+        <p>Paint it, draw it, take your time. The hours you put in are what make your card rare — so there's no rush. Snap a photo at the start, in the middle, and when it's finished; those photos prove your hours.</p>
+        <span class="step-note">The work comes first, always.</span>
+      </div>
+      <div class="step-visual">
+        <div class="easel-frame">
+          <div class="easel-art art-wash"></div>
+          <div class="easel-caption">
+            <span class="t">Sunset Study</span>
+            <span class="s">Sydney B.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="step">
+      <div class="step-text">
+        <div class="step-num">Step II</div>
+        <h2>Snap a photo &amp; upload.</h2>
+        <p>Photograph your piece in clear, even light and upload it straight through the app. That photo becomes the art panel of your card — sharp corners, gallery style.</p>
+        <span class="step-note">Natural light works best.</span>
+      </div>
+      <div class="step-visual">
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="phone-notch"></div>
+            <div class="app-bar">
+              <div class="app-title">Canvas Card</div>
+              <div class="app-dot"></div>
+            </div>
+            <div class="screen-body">
+              <div class="upload-zone">
+                <div class="upload-icon">↑</div>
+                <h4>Upload Artwork</h4>
+                <p>Tap to add a photo of your finished piece</p>
+                <div class="upload-btn">Choose Photo</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="step">
+      <div class="step-text">
+        <div class="step-num">Step III</div>
+        <h2>Enter your details.</h2>
+        <p>Log your hours, canvas size, medium, and color palette. Hours are what set your level — size and medium tell the story of the piece. Every detail lands on the card.</p>
+        <span class="step-note">Hours only — tiny pieces can be masterworks too.</span>
+      </div>
+      <div class="step-visual">
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="phone-notch"></div>
+            <div class="app-bar">
+              <div class="app-title">Canvas Card</div>
+              <div class="app-dot"></div>
+            </div>
+            <div class="screen-body">
+              <div class="form-row">
+                <div class="form-label">Title</div>
+                <div class="form-field">Sunset Study</div>
+              </div>
+              <div class="form-row">
+                <div class="form-label">Hours</div>
+                <div class="form-field">8</div>
+              </div>
+              <div class="form-row">
+                <div class="form-label">Size</div>
+                <div class="form-field">9" × 12"</div>
+              </div>
+              <div class="form-row">
+                <div class="form-label">Medium</div>
+                <div class="form-field">Acrylic on canvas</div>
+              </div>
+              <div class="form-row">
+                <div class="form-label">Color Palette</div>
+                <div class="palette-dots">
+                  <i style="background:#8FB6D9"></i>
+                  <i style="background:#C9B8E8"></i>
+                  <i style="background:#D9C49A"></i>
+                  <i style="background:#5E93A0"></i>
+                  <i style="background:#E3C05C"></i>
+                </div>
+              </div>
+              <div class="screen-cta">Generate My Card</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 4 -->
+    <section class="step">
+      <div class="step-text">
+        <div class="step-num">Step IV</div>
+        <h2>Your card is generated.</h2>
+        <p>Canvas Card lays your art over a clean white card with your stats beneath — title, hours, size, medium, palette — plus your signature and card number. Your hours determine the level, from Print all the way up to One of One.</p>
+        <span class="step-note">8 hours = Exhibit level. Nice.</span>
+      </div>
+      <div class="step-visual">
+        <div class="card-mock">
+          <div class="card-art art-wash"></div>
+          <div class="level-chip"><i></i>Exhibit · 7–9 hrs</div>
+          <div class="card-title">Sunset Study</div>
+          <div class="card-stat"><span class="k">Hours</span><span class="v">8</span></div>
+          <div class="card-stat"><span class="k">Size</span><span class="v">9" × 12"</span></div>
+          <div class="card-stat"><span class="k">Medium</span><span class="v">Acrylic</span></div>
+          <div class="card-stat"><span class="k">Color Palette</span>
+            <span class="card-palette">
+              <i style="background:#8FB6D9"></i>
+              <i style="background:#C9B8E8"></i>
+              <i style="background:#D9C49A"></i>
+              <i style="background:#E3C05C"></i>
+            </span>
+          </div>
+          <div class="card-sig">
+            <span class="sig">Sydney B.</span>
+            <span class="num">No. 001</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 5 -->
+    <section class="step">
+      <div class="step-text">
+        <div class="step-num">Step V</div>
+        <h2>Collect, level up &amp; print.</h2>
+        <p>Every piece you finish adds a card to your collection. Digital cards are always free. When you're ready, order professional prints — each level gets its own real finish: matte, gloss, holographic foil, silver or gold gilded edges, and a full silver One of One.</p>
+        <span class="step-note">Foil-wrapped, like a real card pack.</span>
+      </div>
+      <div class="step-visual">
+        <div class="collect-stack">
+          <div class="mini-card mc1">
+            <div class="m-art"></div>
+            <div class="m-title">Blue Harbor</div>
+            <div class="m-level">Print · 2 hrs</div>
+          </div>
+          <div class="mini-card mc2">
+            <div class="m-art"></div>
+            <div class="m-title">Ember Field</div>
+            <div class="m-level">Original · 5 hrs</div>
+          </div>
+          <div class="mini-card mc3">
+            <div class="m-art"></div>
+            <div class="m-title">Night Garden</div>
+            <div class="m-level">Museum Piece · 18 hrs</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- LEVEL LADDER -->
+  <section class="ladder cc-section">
+    <div class="cc-inner">
+      <div class="cc-eyebrow">The Ladder</div>
+      <h2 class="cc-h2">Six levels. <em>Earned in hours.</em></h2>
+      <p class="cc-lede">Each level unlocks its own physical print treatment. No shortcuts — the only way up is time at the easel.</p>
+      <div class="ladder-grid">
+        <div class="ladder-item l1">
+          <h3>Print</h3>
+          <div class="ladder-hours">1–3 hrs</div>
+          <p>Smooth matte finish — soft and clean. Where every collection begins.</p>
+        </div>
+        <div class="ladder-item l2">
+          <h3>Original</h3>
+          <div class="ladder-hours">4–6 hrs</div>
+          <p>Shiny gloss finish across the card — bright and polished.</p>
+        </div>
+        <div class="ladder-item l3">
+          <h3>Exhibit</h3>
+          <div class="ladder-hours">7–9 hrs</div>
+          <p>Holographic foil across the whole card — it flashes rainbow light when you tilt it.</p>
+        </div>
+        <div class="ladder-item l4">
+          <h3>Collection</h3>
+          <div class="ladder-hours">10–15 hrs</div>
+          <p>Silver gilded edges — real metallic silver on all four edges of the card.</p>
+        </div>
+        <div class="ladder-item l5">
+          <h3>Museum Piece</h3>
+          <div class="ladder-hours">16+ hrs</div>
+          <p>Gold gilded edges — real metallic gold on all four edges of the card.</p>
+        </div>
+        <div class="ladder-item l6">
+          <h3>One of One</h3>
+          <div class="ladder-hours">30+ hrs</div>
+          <p>The chase card. A full silver card, front and back. Your art prints right on the silver, so the colors stay bright with a metallic shine. Thickest stock, 1/1 seal.</p>
+        </div>
+      </div>
+      <a class="ladder-link" href="levels.html?v=6">See the full grading system →</a>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="cc-eyebrow">Join Early</div>
+    <h2 class="cc-h2">Ready to make<br><em>your first card?</em></h2>
+    <p>Join the waitlist and be first in line when the gallery opens.</p>
+    <a class="cc-btn cc-btn-primary" href="canvascard.html?v=6#waitlist">Join the Waitlist</a>
+  </section>
+
+  <!-- DELIVERY -->
+  <section class="delivery cc-section">
+    <div class="delivery-inner">
+      <div class="cc-eyebrow">Delivery</div>
+      <h2 class="cc-h2">The wait is <em>part of the craft.</em></h2>
+      <p class="delivery-copy">Every Canvas Card is printed to order. Orders are sent to our professional card printer weekly, then hand-packed in your collector's foil wrapper. Expect your cards in 3–4 weeks — real collectibles take time to make right.</p>
+      <div class="delivery-timeline">
+        <div class="dt-step">
+          <div class="dt-dot">I</div>
+          <h4>Order Received</h4>
+          <p>Your cards are in this week's print batch.</p>
+        </div>
+        <div class="dt-step">
+          <div class="dt-dot">II</div>
+          <h4>Printing</h4>
+          <p>Your cards are being printed by our professional card printer.</p>
+        </div>
+        <div class="dt-step">
+          <div class="dt-dot">III</div>
+          <h4>On The Way</h4>
+          <p>Hand-packed and on the way — tracking number included.</p>
+        </div>
+      </div>
+      <span class="delivery-note">Good things take 3–4 weeks.</span>
+    </div>
+  </section>
+
+  <footer class="cc-footer">
+    <div class="f-mark"><img src="cc-design/assets/canvas-card-mark.svg" alt=""/></div>
+    <div class="f-word">Canvas Card</div>
+    <p>Every hour counts · © 2026 Canvas Card</p>
+  </footer>
+
+  <div class="menu-overlay" id="menuOverlay"></div>
+  <aside class="menu-panel" id="menuPanel" aria-hidden="true">
+    <div class="menu-label">Menu</div>
+    <ul>
+      <li><a href="canvascard.html?v=6">Home</a></li>
+      <li><a href="how-it-works.html?v=6">How It Works</a></li>
+      <li><a href="packages.html?v=6">Packages</a></li>
+      <li><a href="levels.html?v=6">Levels</a></li>
+      <li><a href="merch.html?v=6">Merch</a></li>
+      <li><a href="canvascard-new-project.html?v=12">New Project</a></li>
+      <li><a href="canvascard-indigo.html?v=7">Talk to Indigo</a></li>
+    </ul>
+    <a href="canvascard.html?v=6#waitlist" class="menu-waitlist">Join the Waitlist</a>
+  </aside>
+  <script>
+    (function () {
+      var toggle = document.getElementById('menuToggle');
+      var panel = document.getElementById('menuPanel');
+      var overlay = document.getElementById('menuOverlay');
+      function setMenu(open) {
+        toggle.classList.toggle('open', open);
+        panel.classList.toggle('open', open);
+        overlay.classList.toggle('open', open);
+        toggle.setAttribute('aria-expanded', open);
+        toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        panel.setAttribute('aria-hidden', !open);
+      }
+      toggle.addEventListener('click', function () { setMenu(!panel.classList.contains('open')); });
+      overlay.addEventListener('click', function () { setMenu(false); });
+      panel.addEventListener('click', function (e) { if (e.target.tagName === 'A') setMenu(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+    })();
+  </script>
+<script src="cc-design/auth-nav.js?v=10"></script>
+</body>
+</html>

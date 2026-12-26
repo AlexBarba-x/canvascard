@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <title>Packages — Canvas Card</title>
+  <meta name="description" content="Save on printed cards with Canvas Card packages: Starter, Studio and Gallery, each with more daily messages from Indigo, our AI art coach." />
+  <link rel="canonical" href="https://canvascard.ai/packages.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Canvas Card" />
+  <meta property="og:title" content="Packages — Canvas Card" />
+  <meta property="og:description" content="Save on printed cards with Canvas Card packages: Starter, Studio and Gallery, each with more daily messages from Indigo, our AI art coach." />
+  <meta property="og:url" content="https://canvascard.ai/packages.html" />
+  <meta property="og:image" content="https://canvascard.ai/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Canvas Card — your art turned into collectible trading cards" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Packages — Canvas Card" />
+  <meta name="twitter:description" content="Save on printed cards with Canvas Card packages: Starter, Studio and Gallery, each with more daily messages from Indigo, our AI art coach." />
+  <meta name="twitter:image" content="https://canvascard.ai/og-image.jpg" />
+  <link rel="icon" type="image/png" href="canvascard-icon.png"/>
+  <link rel="stylesheet" href="cc-design/cc.css?v=13"/>
+  <style>
+    /* ---------- PAGE HERO ---------- */
+    .page-hero {
+      text-align: center; padding: 110px 40px 90px;
+      background: var(--cc-night);
+      border-bottom: 1px solid var(--cc-rule);
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .page-hero h1 {
+      font-family: var(--font-serif); font-weight: 400; font-style: italic;
+      font-size: clamp(2.6rem, 6vw, 4.2rem); line-height: 1.12;
+      color: var(--cc-bone-bright); margin-bottom: 22px;
+    }
+    .page-hero p {
+      font-family: var(--font-sans); font-size: 0.95rem; color: var(--cc-text-mid);
+      max-width: 520px; margin: 0 auto; line-height: 1.9;
+    }
+
+    /* ---------- PACKAGES ---------- */
+    .packages { background: var(--cc-wall); }
+    .packages-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 24px; margin-top: 52px; align-items: stretch;
+    }
+    .pack {
+      background: var(--cc-card); border: 1px solid var(--cc-rule);
+      border-top: 2px solid var(--cc-rule-lt);
+      border-radius: var(--radius-art);
+      padding: 40px 32px 34px;
+      display: flex; flex-direction: column; position: relative;
+      transition: border-color var(--dur-base) ease;
+    }
+    .pack:hover { border-color: var(--cc-lavender); }
+    .pack.p1 { border-top-color: var(--cc-blue); }
+    .pack.p2 { border-top-color: var(--cc-lavender); }
+    .pack.p3 { border-top-color: var(--cc-sand); }
+
+    .pack-badge {
+      position: absolute; top: 16px; right: 16px;
+      font-family: var(--font-sans); font-size: 9px; font-weight: 500;
+      letter-spacing: var(--tracking-label); text-transform: uppercase;
+      color: var(--cc-lavender);
+      border: 1px solid var(--cc-rule-lt); padding: 5px 10px;
+    }
+    .pack-name {
+      font-family: var(--font-serif); font-weight: 500; font-size: 1.5rem;
+      color: var(--cc-bone-bright); margin-bottom: 6px;
+    }
+    .pack-price {
+      font-family: var(--font-serif); font-style: italic;
+      font-size: 2.7rem; font-weight: 500; line-height: 1;
+      margin-bottom: 10px;
+    }
+    .pack.p1 .pack-price { color: var(--cc-blue); }
+    .pack.p2 .pack-price { color: var(--cc-lavender); }
+    .pack.p3 .pack-price { color: var(--cc-sand); }
+    .pack-cards {
+      font-family: var(--font-sans); font-size: 10px; font-weight: 500;
+      letter-spacing: var(--tracking-label); text-transform: uppercase;
+      color: var(--cc-text-dim); margin-bottom: 26px;
+    }
+    .pack ul {
+      list-style: none; margin: 0; padding: 22px 0 0;
+      border-top: 1px solid var(--cc-rule); flex: 1;
+    }
+    .pack ul li {
+      font-size: 1.02rem; color: #FFFFFF; line-height: 1.65;
+      padding: 7px 0 7px 22px; position: relative;
+    }
+    .pack ul li::before {
+      content: '·'; position: absolute; left: 6px;
+      font-family: var(--font-serif); font-size: 1.3rem; line-height: 1.1;
+    }
+    .pack.p1 ul li::before { color: var(--cc-blue); }
+    .pack.p2 ul li::before { color: var(--cc-lavender); }
+    .pack.p3 ul li::before { color: var(--cc-sand); }
+    .pack-note {
+      margin-top: 24px;
+      font-family: var(--font-serif); font-style: italic;
+      font-size: 1.1rem; color: #EDEAF2;
+    }
+    .pack .cc-btn { margin-top: 18px; text-align: center; }
+    .pack-owned {
+      margin-top: 18px; text-align: center;
+      font-family: var(--font-sans); font-size: 12px; font-weight: 600;
+      letter-spacing: var(--tracking-label); text-transform: uppercase;
+      color: #cdbcf5; border: 1px solid var(--cc-rule-lt);
+      border-radius: 8px; padding: 12px 10px;
+    }
+    .pack-confirm {
+      display: none; margin: 44px auto 0; max-width: 560px; text-align: center;
+      background: var(--cc-card); border: 1px solid var(--cc-rule-lt);
+      border-radius: var(--radius-art); padding: 30px 28px;
+    }
+    .pack-confirm h3 { font-family: var(--font-serif); font-weight: 500; font-size: 1.6rem; color: #fdfcf9; margin-bottom: 8px; }
+    .pack-confirm p { font-family: var(--font-sans); font-size: 1.05rem; color: #f0ece2; line-height: 1.7; }
+    .pack-confirm a { color: #cdbcf5; }
+
+    /* ---------- FINE PRINT ---------- */
+    .pack-fineprint {
+      max-width: 680px; margin: 0 auto; text-align: center;
+      padding: 60px 40px 90px; background: var(--cc-wall);
+    }
+    .fineprint-band { background: var(--cc-wall); border-bottom: 1px solid var(--cc-rule); }
+    .pack-fineprint p {
+      font-size: 0.88rem; color: var(--cc-text-mid); line-height: 1.9; margin-bottom: 10px;
+    }
+    .pack-fineprint p strong { color: var(--cc-bone-bright); font-weight: 500; }
+
+    /* ---------- CTA ---------- */
+    .cta { text-align: center; padding: 110px 56px; background: var(--cc-night); }
+    .cta .cc-h2 { margin-bottom: 20px; }
+    .cta > p {
+      color: var(--cc-text-mid); max-width: 400px; margin: 0 auto 44px;
+      line-height: 1.85; font-size: 0.9rem;
+    }
+
+    @media (max-width: 900px) {
+      .page-hero { padding: 70px 24px 60px; }
+      .packages-grid { grid-template-columns: 1fr; }
+      .cta { padding: 90px 24px; }
+    }
+  </style>
+  <link rel="manifest" href="manifest.webmanifest"/>
+  <meta name="theme-color" content="#201E27"/>
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="apple-mobile-web-app-title" content="Canvas Card"/>
+</head>
+<body>
+
+  <nav class="cc-nav">
+    <a class="cc-brand" href="canvascard.html?v=6">
+      <img class="cc-glow-logo" src="canvascard-icon.png" alt="Canvas Card"/>
+    </a>
+    <div class="nav-right">
+      <a href="canvascard.html?v=6#waitlist" class="cc-btn cc-btn-primary">Join the Waitlist</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="menuPanel">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <header class="page-hero">
+    <div class="cc-eyebrow">Packages</div>
+    <h1>Pick your pack.</h1>
+    <p>Every pack ships in a collector's foil wrapper with a Certificate of Authenticity. Choose the size that fits your collection.</p>
+  </header>
+
+  <!-- PACKAGES -->
+  <main class="packages cc-section">
+    <div class="cc-inner">
+      <div class="cc-eyebrow">Print Editions</div>
+      <h2 class="cc-h2">Three ways to <em>hold your hours.</em></h2>
+      <div class="packages-grid">
+
+        <div class="pack p1">
+          <div class="pack-name">Starter</div>
+          <div class="pack-price">$28.99</div>
+          <div class="pack-cards">3 Cards</div>
+          <ul>
+            <li>3 professionally printed cards</li>
+            <li>Foil wrapper</li>
+            <li>Certificate of Authenticity</li>
+            <li>40 Indigo messages a day (free: 25)</li>
+          </ul>
+          <div class="pack-note">The perfect first pack.</div>
+          <button class="cc-btn cc-btn-primary" type="button" data-pack="starter">Add Starter to Cart</button>
+        </div>
+
+        <div class="pack p2">
+          <div class="pack-badge">Most Popular</div>
+          <div class="pack-name">Studio</div>
+          <div class="pack-price">$58.99</div>
+          <div class="pack-cards">8 Cards</div>
+          <ul>
+            <li>8 professionally printed cards</li>
+            <li>Foil wrapper</li>
+            <li>Certificate of Authenticity</li>
+            <li>60 Indigo messages a day (free: 25)</li>
+          </ul>
+          <div class="pack-note">The collector's choice.</div>
+          <button class="cc-btn cc-btn-primary" type="button" data-pack="studio">Add Studio to Cart</button>
+        </div>
+
+        <div class="pack p3">
+          <div class="pack-name">Gallery</div>
+          <div class="pack-price">$98.99</div>
+          <div class="pack-cards">15 Cards</div>
+          <ul>
+            <li>15 professionally printed cards</li>
+            <li>Foil wrapper</li>
+            <li>Certificate of Authenticity</li>
+            <li>100 Indigo messages a day (free: 25)</li>
+            <li>Free shipping</li>
+            <li>1 bonus duplicate card</li>
+          </ul>
+          <div class="pack-note">The full exhibition.</div>
+          <button class="cc-btn cc-btn-primary" type="button" data-pack="gallery">Add Gallery to Cart</button>
+        </div>
+
+      </div>
+
+      <div class="pack-confirm" id="packConfirm">
+        <h3 id="pcTitle">Package added.</h3>
+        <p id="pcBody"></p>
+      </div>
+    </div>
+  </main>
+
+  <div class="fineprint-band">
+    <div class="pack-fineprint">
+      <p><strong>Digital cards in the app are always free</strong> — you only pay for physical prints.</p>
+      <p>Estimated delivery: 3–4 weeks. Printed professionally, hand-packed weekly, worth the wait.</p>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="cc-eyebrow">Join Early</div>
+    <h2 class="cc-h2">Ready to make<br><em>your first card?</em></h2>
+    <p>Join the waitlist and be first in line when the gallery opens.</p>
+    <a class="cc-btn cc-btn-primary" href="canvascard.html?v=6#waitlist">Join the Waitlist</a>
+  </section>
+
+  <footer class="cc-footer">
+    <div class="f-mark"><img src="cc-design/assets/canvas-card-mark.svg" alt=""/></div>
+    <div class="f-word">Canvas Card</div>
+    <p>Every hour counts · © 2026 Canvas Card</p>
+  </footer>
+
+  <div class="menu-overlay" id="menuOverlay"></div>
+  <aside class="menu-panel" id="menuPanel" aria-hidden="true">
+    <div class="menu-label">Menu</div>
+    <ul>
+      <li><a href="canvascard.html?v=6">Home</a></li>
+      <li><a href="how-it-works.html?v=6">How It Works</a></li>
+      <li><a href="packages.html?v=6">Packages</a></li>
+      <li><a href="levels.html?v=6">Levels</a></li>
+      <li><a href="merch.html?v=6">Merch</a></li>
+      <li><a href="canvascard-new-project.html?v=12">New Project</a></li>
+      <li><a href="canvascard-indigo.html?v=7">Talk to Indigo</a></li>
+    </ul>
+    <a href="canvascard.html?v=6#waitlist" class="menu-waitlist">Join the Waitlist</a>
+  </aside>
+  <script>
+    (function () {
+      var toggle = document.getElementById('menuToggle');
+      var panel = document.getElementById('menuPanel');
+      var overlay = document.getElementById('menuOverlay');
+      function setMenu(open) {
+        toggle.classList.toggle('open', open);
+        panel.classList.toggle('open', open);
+        overlay.classList.toggle('open', open);
+        toggle.setAttribute('aria-expanded', open);
+        toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        panel.setAttribute('aria-hidden', !open);
+      }
+      toggle.addEventListener('click', function () { setMenu(!panel.classList.contains('open')); });
+      overlay.addEventListener('click', function () { setMenu(false); });
+      panel.addEventListener('click', function (e) { if (e.target.tagName === 'A') setMenu(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+    })();
+  </script>
+<script src="cc-design/auth-nav.js?v=10"></script>
+<script src="cc-design/cc-cards.js?v=37"></script>
+<script>
+  (function () {
+    var confirmBox = document.getElementById('packConfirm');
+    function refreshOwned() {
+      var c = CC.credits();
+      document.querySelectorAll('.pack .cc-btn[data-pack]').forEach(function (btn) {
+        var owned = c && c.tier === btn.getAttribute('data-pack');
+        var slot = btn.parentNode.querySelector('.pack-owned');
+        if (owned) {
+          if (!slot) {
+            slot = document.createElement('div');
+            slot.className = 'pack-owned';
+            btn.parentNode.insertBefore(slot, btn);
+          }
+          slot.textContent = 'Your package \u2014 ' + c.left + ' of ' + c.total + ' cards left';
+          btn.style.display = 'none';
+        } else {
+          if (slot) slot.remove();
+          btn.style.display = '';
+        }
+      });
+    }
+    document.querySelectorAll('.pack .cc-btn[data-pack]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (!CC.currentUser()) { window.location.href = 'auth.html'; return; }
+        var tier = btn.getAttribute('data-pack');
+        var existing = CC.credits();
+        if (existing && existing.left > 0 &&
+            !window.confirm('You still have ' + existing.left + ' card' + (existing.left === 1 ? '' : 's') + ' left on your ' + existing.name + ' package. Buying ' + CC.packageInfo(tier).name + ' will replace it at checkout. Add to cart anyway?')) {
+          return;
+        }
+        var info = CC.packageInfo(tier);
+        CC.cart.addPackage(tier);
+        document.getElementById('pcTitle').textContent = info.name + ' package \u2014 in your cart.';
+        document.getElementById('pcBody').innerHTML =
+          'Your <strong>' + info.credits + ' card credits</strong>' +
+          (info.freeShipping ? ' and free shipping' : '') +
+          ' activate when you check out \u2014 and they apply to cards in the same order. ' +
+          '<a href="cart.html?v=3">Go to cart &rarr;</a>';
+        confirmBox.style.display = 'block';
+        confirmBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    });
+    refreshOwned();
+  })();
+</script>
+</body>
+</html>

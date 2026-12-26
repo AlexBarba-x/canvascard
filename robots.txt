@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /creator.html
+Disallow: /api/
+Sitemap: https://canvascard.ai/sitemap.xml

@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <title>Talk to Indigo — Canvas Card</title>
+  <meta name="description" content="Meet Indigo, Canvas Card’s friendly AI art coach. Show Indigo your work and get tips on color, composition and technique." />
+  <link rel="canonical" href="https://canvascard.ai/canvascard-indigo.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Canvas Card" />
+  <meta property="og:title" content="Talk to Indigo — Canvas Card" />
+  <meta property="og:description" content="Meet Indigo, Canvas Card’s friendly AI art coach. Show Indigo your work and get tips on color, composition and technique." />
+  <meta property="og:url" content="https://canvascard.ai/canvascard-indigo.html" />
+  <meta property="og:image" content="https://canvascard.ai/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Canvas Card — your art turned into collectible trading cards" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Talk to Indigo — Canvas Card" />
+  <meta name="twitter:description" content="Meet Indigo, Canvas Card’s friendly AI art coach. Show Indigo your work and get tips on color, composition and technique." />
+  <meta name="twitter:image" content="https://canvascard.ai/og-image.jpg" />
+  <link rel="icon" type="image/png" href="canvascard-icon.png"/>
+  <link rel="stylesheet" href="cc-design/cc.css?v=13"/>
+  <style>
+    /* HERO */
+    .indigo { padding: 90px 56px 90px; text-align: center; }
+    .indigo-inner { max-width: 640px; margin: 0 auto; }
+    .indigo-lede {
+      color: var(--cc-bone-bright); line-height: 1.9; font-size: 1.1rem;
+      margin: 0 auto 34px; max-width: 540px;
+    }
+
+    .indigo-banner {
+      display: inline-flex; align-items: center; gap: 12px;
+      border: 1px solid var(--cc-rule-lt); color: var(--cc-lavender);
+      padding: 12px 24px; border-radius: var(--radius-chip);
+      font-family: var(--font-sans); font-size: 12px;
+      letter-spacing: var(--tracking-label); text-transform: uppercase; font-weight: 500;
+      margin-bottom: 72px;
+    }
+    .indigo-banner .dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--cc-lavender);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.25; } }
+    .indigo-banner.offline { border-color: var(--cc-rule); color: var(--cc-text-mid); }
+    .indigo-banner.offline .dot { background: var(--cc-text-mid); animation: none; }
+
+    /* CHAT */
+    .chat-mock {
+      background: var(--cc-card);
+      border: 1px solid var(--cc-rule);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      text-align: left; max-width: 620px; margin: 0 auto 80px;
+    }
+    .chat-head {
+      background: var(--cc-wall);
+      border-bottom: 1px solid var(--cc-rule);
+      padding: 16px 22px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .chat-avatar {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: var(--cc-art);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-serif); font-weight: 500; font-style: italic;
+      color: var(--cc-lavender); font-size: 1.1rem;
+      border: 1px solid var(--cc-rule-lt);
+    }
+    .chat-head-name { font-family: var(--font-serif); font-weight: 500; color: var(--cc-bone-bright); font-size: 1.3rem; }
+    .chat-head-sub { font-family: var(--font-sans); font-size: 0.8rem; color: var(--cc-bone); }
+
+    /* Project connect row */
+    .proj-connect {
+      display: none; align-items: center; gap: 10px; flex-wrap: wrap;
+      padding: 12px 22px; border-bottom: 1px solid var(--cc-rule); background: var(--cc-wall);
+      font-family: var(--font-sans); font-size: 0.85rem; color: var(--cc-bone);
+    }
+    .proj-connect.on { display: flex; }
+    .proj-connect select {
+      flex: 1; min-width: 180px;
+      background: var(--cc-night); color: var(--cc-bone-bright);
+      border: 1px solid var(--cc-rule-lt); border-radius: var(--radius-chip);
+      padding: 9px 12px; font-family: var(--font-sans); font-size: 0.9rem; outline: none;
+    }
+    .proj-connect select:focus { border-color: var(--cc-lavender); }
+    .proj-connect .linked { color: var(--cc-lavender); font-weight: 600; }
+
+    .chat-body {
+      padding: 26px 24px; display: flex; flex-direction: column; gap: 14px;
+      max-height: 460px; overflow-y: auto; scroll-behavior: smooth;
+      background: var(--cc-card);
+    }
+    .msg {
+      max-width: 85%; padding: 13px 16px;
+      border-radius: var(--radius-art);
+      font-family: var(--font-sans); font-size: 1.05rem; line-height: 1.7;
+      color: #FFFFFF;
+    }
+    .msg.artist {
+      align-self: flex-end;
+      background: var(--cc-night);
+      border: 1px solid var(--cc-rule-lt);
+    }
+    .msg.bot {
+      align-self: flex-start;
+      background: var(--cc-wall);
+      border: 1px solid var(--cc-rule);
+    }
+    .msg.bot strong { color: var(--cc-lavender); font-weight: 500; }
+    .msg.bot em { color: var(--cc-sand); }
+    .msg img.sent-thumb {
+      display: block; max-width: 220px; max-height: 220px;
+      border-radius: var(--radius-art); margin-bottom: 8px;
+      border: 1px solid var(--cc-rule-lt);
+    }
+    .msg.typing { display: inline-flex; gap: 5px; align-items: center; padding: 15px 18px; }
+    .msg.typing i {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--cc-lavender); opacity: 0.4;
+      animation: blink 1.2s infinite;
+    }
+    .msg.typing i:nth-child(2) { animation-delay: 0.2s; }
+    .msg.typing i:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes blink { 0%,100% { opacity: 0.25; } 50% { opacity: 0.9; } }
+
+    .attach-preview {
+      display: none; align-items: center; gap: 10px;
+      padding: 10px 24px 0;
+      font-family: var(--font-sans); font-size: 0.85rem; color: var(--cc-bone);
+    }
+    .attach-preview.active { display: flex; }
+    .attach-preview img { width: 42px; height: 42px; object-fit: cover; border-radius: var(--radius-art); border: 1px solid var(--cc-rule-lt); }
+    .attach-preview button {
+      background: none; border: none; color: var(--cc-sand);
+      cursor: pointer; font-size: 0.72rem; font-weight: 500;
+      font-family: var(--font-sans);
+      transition: color var(--dur-fast) ease;
+    }
+    .attach-preview button:hover { color: var(--cc-lavender); }
+    .attach-btn {
+      background: none; border: 1px solid var(--cc-rule-lt);
+      color: var(--cc-lavender); border-radius: var(--radius-chip);
+      width: 38px; height: 38px; font-size: 1.05rem;
+      cursor: pointer; flex: 0 0 38px;
+      display: flex; align-items: center; justify-content: center;
+      transition: border-color var(--dur-base) ease, color var(--dur-base) ease;
+    }
+    .attach-btn:hover { border-color: var(--cc-lavender); }
+    .chat-mock.dragover { outline: 1px dashed var(--cc-lavender); outline-offset: -6px; }
+
+    .chat-input {
+      display: flex; gap: 10px;
+      padding: 16px 24px;
+      border-top: 1px solid var(--cc-rule);
+      align-items: center;
+      background: var(--cc-card);
+    }
+    .chat-input input {
+      flex: 1; border: 1px solid var(--cc-rule-lt); border-radius: var(--radius-chip);
+      background: var(--cc-night);
+      padding: 12px 14px;
+      font-size: 1rem; color: var(--cc-bone-bright);
+      outline: none; font-family: var(--font-sans);
+      transition: border-color var(--dur-base) ease;
+    }
+    .chat-input input:focus { border-color: var(--cc-lavender); }
+    .chat-input input::placeholder { color: var(--cc-text-faint); }
+    .chat-input button.send-btn {
+      background: var(--cc-bone);
+      border: none; color: #22212B;
+      font-family: var(--font-sans);
+      font-size: 12px; font-weight: 600;
+      letter-spacing: var(--tracking-label); text-transform: uppercase;
+      padding: 13px 20px; border-radius: var(--radius-chip);
+      cursor: pointer; transition: background var(--dur-base) ease;
+    }
+    .chat-input button.send-btn:hover { background: var(--cc-lavender); }
+    .chat-input button.send-btn:disabled { opacity: 0.45; cursor: default; }
+
+    /* SEAL NOTE — Indigo's angled-feather hexagon signet, moonstone-silver foil */
+    .seal-note {
+      display: flex; align-items: center; justify-content: center;
+      gap: 22px; max-width: 520px; margin: 0 auto; text-align: left;
+    }
+    .signet {
+      flex: 0 0 64px;
+      width: 64px; height: 64px;
+      position: relative;
+      background: linear-gradient(135deg, #C9B8E8 0%, #4A4468 35%, #232030 62%, #8FB6D9 100%);
+      clip-path: polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .signet .in {
+      width: 86%; height: 86%;
+      clip-path: polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
+      background: linear-gradient(160deg, #26223A, #16141F);
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .signet svg {
+      position: relative; z-index: 2;
+      width: 52%; height: 52%;
+      transform: rotate(14deg);
+    }
+    .seal-note p {
+      font-family: var(--font-sans); font-size: 1rem;
+      color: var(--cc-bone-bright); line-height: 1.8;
+    }
+    .seal-note p strong { color: var(--cc-lavender); font-weight: 600; }
+
+    @media (max-width: 900px) {
+      .indigo { padding-left: 24px; padding-right: 24px; }
+    }
+      .usage-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 8px 4px 0; font-size: 0.82rem; color: var(--cc-text-faint, #a49fb0); }
+    .usage-bar b { color: var(--cc-bone-bright, #f2efe8); }
+    .usage-bar .low b { color: #e9c46a; }
+    .usage-bar span.low { color: #e9c46a; }
+    .pass-tag { color: #cdbcf5; font-weight: 600; }
+    .pass-link { background: none; border: 0; color: #cdbcf5; font: inherit; font-size: 0.82rem; text-decoration: underline; cursor: pointer; padding: 0; }
+    .pass-form { margin-top: 10px; padding: 12px 14px; border: 1px solid rgba(205,188,245,0.3); border-radius: 12px; background: rgba(205,188,245,0.06); }
+    .pass-help { font-size: 0.82rem; color: var(--cc-text-faint, #a49fb0); margin-bottom: 8px; }
+    .pass-row { display: flex; gap: 8px; }
+    .pass-row input { flex: 1; min-width: 0; font-family: monospace; letter-spacing: 1px; text-transform: uppercase; background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.15); border-radius: 10px; color: inherit; padding: 9px 12px; font-size: 0.95rem; }
+    .pass-msg { font-size: 0.82rem; margin-top: 8px; min-height: 1em; }
+    .pass-msg.ok { color: #8fd19e; } .pass-msg.bad { color: #f0a6a6; }
+</style>
+  <link rel="manifest" href="manifest.webmanifest"/>
+  <meta name="theme-color" content="#201E27"/>
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="apple-mobile-web-app-title" content="Canvas Card"/>
+</head>
+<body>
+
+  <nav class="cc-nav">
+    <a class="cc-brand" href="canvascard.html?v=6">
+      <img class="cc-glow-logo" src="canvascard-icon.png" alt="Canvas Card"/>
+    </a>
+    <div class="nav-right">
+      <a href="canvascard.html?v=6#waitlist" class="cc-btn cc-btn-primary">Join the Waitlist</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="menuPanel">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <section class="indigo">
+    <div class="indigo-inner">
+      <div class="cc-eyebrow">Feedback</div>
+      <h2 class="cc-h2">Talk to <em>Indigo.</em></h2>
+      <p class="indigo-lede">Indigo is a fellow artist — an art-teacher AI a little further along the path. Share a work-in-progress and Indigo tells you what is working first, then one or two concrete things to try.</p>
+      <div class="indigo-banner" id="statusBanner"><span class="dot"></span><span id="statusText">Indigo · online</span></div>
+
+      <div class="chat-mock" id="chatBox">
+        <div class="chat-head">
+          <div class="chat-avatar">I</div>
+          <div>
+            <div class="chat-head-name">Indigo</div>
+            <div class="chat-head-sub" id="headSub">Fellow artist · here to help</div>
+          </div>
+        </div>
+        <div class="proj-connect" id="projConnect">
+          <span>Which project are we talking about?</span>
+          <select id="projSelect"><option value="">— choose a project —</option></select>
+          <span class="linked" id="projLinked"></span>
+        </div>
+        <div class="chat-body" id="chatBody">
+          <div class="msg bot">I'm Indigo. Show me a work-in-progress, or ask me anything about painting, drawing, color — whatever you're wrestling with.</div>
+        </div>
+        <div class="attach-preview" id="attachPreview">
+          <img id="attachThumb" alt="attached artwork" />
+          <span id="attachName"></span>
+          <button type="button" id="attachRemove">remove</button>
+        </div>
+        <div class="chat-input">
+          <button type="button" class="attach-btn" id="attachBtn" title="Attach artwork">✚</button>
+          <input type="file" id="fileInput" accept="image/*" hidden />
+          <input type="text" id="msgInput" placeholder="Ask Indigo about your piece…" autocomplete="off" />
+          <button type="button" class="send-btn" id="sendBtn">Send</button>
+        </div>
+        <div class="usage-bar">
+          <span id="usageLine">&nbsp;</span>
+          <button type="button" class="pass-link" id="passToggle">Have an Indigo pass?</button>
+        </div>
+        <div class="pass-form" id="passForm" hidden>
+          <div class="pass-help">Packages come with more Indigo messages a day. Your pass code is in your order email.</div>
+          <div class="pass-row"><input type="text" id="passInput" placeholder="INDIGO-XXXX-XXXX" autocomplete="off" spellcheck="false" maxlength="20" /><button type="button" class="send-btn" id="passSave">Use pass</button></div>
+          <div class="pass-msg" id="passMsg"></div>
+        </div>
+      </div>
+
+      <div class="seal-note">
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+          <defs>
+            <linearGradient id="foil" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#C9B8E8"/>
+              <stop offset="45%" stop-color="#8FB6D9"/>
+              <stop offset="70%" stop-color="#E8EAF0"/>
+              <stop offset="100%" stop-color="#9CA0D6"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="signet"><div class="in">
+          <svg viewBox="0 0 24 24" fill="none" stroke="url(#foil)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 3.8c-3.2-.6-7.4.6-10.2 3.4C7.2 10 6 14.2 6.6 17.4c3.2.6 7.4-.6 10.2-3.4 2.8-2.8 4-7 3.4-10.2z"/><path d="M4 20L16.5 7.5"/><path d="M9.5 14.5H14"/><path d="M11.5 11.5H16"/></svg>
+        </div></div>
+        <p><strong>Indigo's Seal.</strong> Apply Indigo's feedback during a project and your finished card earns a silver-indigo foil seal — stamped on printed cards. It never changes your hours or level.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="cc-footer">
+    <div class="f-mark"><img src="cc-design/assets/canvas-card-mark.svg" alt=""/></div>
+    <div class="f-word">Canvas Card</div>
+    <p>Every hour counts · © 2026 Canvas Card</p>
+  </footer>
+
+  <script src="cc-design/cc-cards.js?v=37"></script>
+  <script>
+  (function () {
+    const body = document.getElementById('chatBody');
+    const input = document.getElementById('msgInput');
+    const sendBtn = document.getElementById('sendBtn');
+    const fileInput = document.getElementById('fileInput');
+    const attachBtn = document.getElementById('attachBtn');
+    const preview = document.getElementById('attachPreview');
+    const thumb = document.getElementById('attachThumb');
+    const attachName = document.getElementById('attachName');
+    const banner = document.getElementById('statusBanner');
+    const statusText = document.getElementById('statusText');
+    const chatBox = document.getElementById('chatBox');
+
+    const history = [];
+    let attached = null; // {base64, mediaType, dataUrl, name}
+    let busy = false;
+
+    // ---- Connect chat to one of the user's projects ----
+    const ccSess = CC.currentUser();
+    const projSelect = document.getElementById('projSelect');
+    const projLinked = document.getElementById('projLinked');
+    let sessionCounted = false; // count one Indigo session per page visit
+    if (ccSess && (ccSess.user.projects || []).length) {
+      const projs = ccSess.user.projects.slice().sort(function (a, b) {
+        return (a.status === 'generated') - (b.status === 'generated');
+      });
+      projs.forEach(function (p) {
+        const o = document.createElement('option');
+        o.value = p.id;
+        o.textContent = (p.title || 'Untitled') + (p.status === 'generated' ? ' (card made)' : ' (in progress)');
+        projSelect.appendChild(o);
+      });
+      document.getElementById('projConnect').classList.add('on');
+      const qid = new URLSearchParams(location.search).get('project');
+      if (qid && projs.some(function (p) { return String(p.id) === String(qid); })) {
+        projSelect.value = qid;
+        markIndigo(false);
+      }
+    }
+    function markIndigo(isMessage) {
+      if (!ccSess || !projSelect || !projSelect.value) return;
+      const p = (ccSess.user.projects || []).find(function (x) { return String(x.id) === String(projSelect.value); });
+      if (!p) return;
+      if (!p.indigo) p.indigo = { used: false, lastTalked: null, sessions: 0 };
+      p.indigo.used = true;
+      p.indigo.lastTalked = Date.now();
+      if (isMessage && !sessionCounted) { p.indigo.sessions = (p.indigo.sessions || 0) + 1; sessionCounted = true; }
+      CC.saveUser(ccSess.email, ccSess.user);
+      projLinked.textContent = 'Connected ✓';
+    }
+    if (projSelect) projSelect.addEventListener('change', function () {
+      sessionCounted = false;
+      projLinked.textContent = '';
+      markIndigo(false);
+    });
+
+    function setOnline(on) {
+      banner.classList.toggle('offline', !on);
+      statusText.textContent = on ? 'Indigo · online' : 'Indigo · offline';
+    }
+    const API_BASE = ''; // same origin — the site server forwards /api/indigo to Indigo
+    const API_URL = API_BASE + '/api/indigo';
+    fetch(API_URL).then(r => setOnline(r.ok)).catch(() => setOnline(false));
+
+    // ---- daily message allowance (per device, or per Indigo pass from a package) ----
+    const usageLine = document.getElementById('usageLine');
+    const passForm = document.getElementById('passForm'), passInput = document.getElementById('passInput'), passMsg = document.getElementById('passMsg');
+    function showUsage(u) {
+      if (!u || typeof u.left !== 'number') return;
+      usageLine.innerHTML = '<b>' + u.left + '</b> of ' + u.limit + ' messages left today' +
+        (u.tier && u.tier !== 'free' ? ' \u00b7 <span class="pass-tag">' + esc(u.tierName || u.tier) + ' pass</span>' : '');
+      usageLine.classList.toggle('low', u.left <= 3);
+    }
+    function handlePassProblem(u) {
+      if (u && (u.pass === 'invalid' || u.pass === 'revoked')) {
+        CC.setIndigoPass('');
+        passForm.hidden = false;
+        passMsg.className = 'pass-msg bad';
+        passMsg.textContent = u.pass === 'revoked' ? 'That Indigo pass is no longer active (the order was cancelled).' : 'That pass code isn\u2019t right. Check your order email and try again.';
+        return true;
+      }
+      return false;
+    }
+    function refreshUsage() {
+      return fetch('/api/indigo/usage', { headers: CC.apiHeaders() }).then(r => r.json()).then(u => {
+        if (handlePassProblem(u)) return refreshUsage();
+        showUsage(u); return u;
+      }).catch(() => null);
+    }
+    refreshUsage();
+    document.getElementById('passToggle').addEventListener('click', () => {
+      passForm.hidden = !passForm.hidden;
+      if (!passForm.hidden) { passInput.value = CC.indigoPass(); passInput.focus(); }
+    });
+    document.getElementById('passSave').addEventListener('click', () => {
+      const code = passInput.value.trim().toUpperCase();
+      passMsg.className = 'pass-msg';
+      if (!/^INDIGO-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(code)) { passMsg.className = 'pass-msg bad'; passMsg.textContent = 'Pass codes look like INDIGO-ABCD-1234.'; return; }
+      CC.setIndigoPass(code);
+      passMsg.textContent = 'Checking\u2026';
+      fetch('/api/indigo/usage', { headers: CC.apiHeaders() }).then(r => r.json()).then(u => {
+        if (handlePassProblem(u)) { refreshUsage(); return; }
+        showUsage(u);
+        passMsg.className = 'pass-msg ok';
+        passMsg.textContent = 'Pass added! You get ' + u.limit + ' Indigo messages a day.';
+      }).catch(() => { passMsg.className = 'pass-msg bad'; passMsg.textContent = 'Couldn\u2019t check the pass right now. Try again in a moment.'; });
+    });
+
+    function esc(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+    function fmt(s) {
+      return esc(s)
+        .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+        .replace(/\*([^*\n]+)\*/g, '<em>$1</em>')
+        .replace(/^- (.+)$/gm, '•&nbsp;$1')
+        .replace(/\n\n/g, '<br><br>').replace(/\n/g, '<br>');
+    }
+    function addMsg(cls, html) {
+      const d = document.createElement('div');
+      d.className = 'msg ' + cls;
+      d.innerHTML = html;
+      body.appendChild(d);
+      body.scrollTop = body.scrollHeight;
+      return d;
+    }
+
+    function setAttached(file) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const dataUrl = reader.result;
+        attached = {
+          base64: dataUrl.split(',')[1],
+          mediaType: file.type || 'image/jpeg',
+          dataUrl, name: file.name || 'artwork'
+        };
+        thumb.src = dataUrl;
+        attachName.textContent = attached.name;
+        preview.classList.add('active');
+      };
+      reader.readAsDataURL(file);
+    }
+    function clearAttached() { attached = null; preview.classList.remove('active'); fileInput.value = ''; }
+
+    attachBtn.addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', () => { if (fileInput.files[0]) setAttached(fileInput.files[0]); });
+    document.getElementById('attachRemove').addEventListener('click', clearAttached);
+
+    ['dragover','dragenter'].forEach(ev => chatBox.addEventListener(ev, e => { e.preventDefault(); chatBox.classList.add('dragover'); }));
+    ['dragleave','drop'].forEach(ev => chatBox.addEventListener(ev, e => { e.preventDefault(); chatBox.classList.remove('dragover'); }));
+    chatBox.addEventListener('drop', e => {
+      const f = e.dataTransfer.files && e.dataTransfer.files[0];
+      if (f && f.type.startsWith('image/')) setAttached(f);
+    });
+
+    async function send() {
+      if (busy) return;
+      const text = input.value.trim();
+      if (!text && !attached) return;
+      busy = true; sendBtn.disabled = true;
+
+      markIndigo(true);
+      let userHtml = '';
+      if (attached) userHtml += '<img class="sent-thumb" src="' + attached.dataUrl + '" alt="artwork">';
+      userHtml += esc(text || '(shared artwork)');
+      addMsg('artist', userHtml);
+
+      const payload = { message: text, history: history.slice(-20) };
+      if (attached) { payload.imageBase64 = attached.base64; payload.imageMediaType = attached.mediaType; }
+      history.push({ role: 'user', content: text + (attached ? ' [shared an image of artwork]' : '') });
+
+      input.value = ''; clearAttached();
+      const typing = addMsg('typing bot', '<i></i><i></i><i></i>');
+
+      try {
+        const r = await fetch(API_URL, {
+          method: 'POST',
+          headers: CC.apiHeaders(),
+          body: JSON.stringify(payload)
+        });
+        const data = await r.json();
+        typing.remove();
+        if (data.usage) showUsage(data.usage);
+        if (r.status === 403 && handlePassProblem({ pass: data.pass })) { refreshUsage(); }
+        if (data.reply) {
+          addMsg('bot', fmt(data.reply));
+          history.push({ role: 'assistant', content: data.reply });
+          setOnline(true);
+        } else {
+          addMsg('bot', '<em>' + esc(data.error || 'Something went sideways — try again in a moment.') + '</em>');
+        }
+      } catch (e) {
+        typing.remove();
+        setOnline(false);
+        addMsg('bot', '<em>I can\'t reach my studio right now — check that the Indigo server is running, then try again. Your art isn\'t going anywhere.</em>');
+      }
+      busy = false; sendBtn.disabled = false; input.focus();
+    }
+
+    sendBtn.addEventListener('click', send);
+    input.addEventListener('keydown', e => { if (e.key === 'Enter') send(); });
+  })();
+  </script>
+
+  <div class="menu-overlay" id="menuOverlay"></div>
+  <aside class="menu-panel" id="menuPanel" aria-hidden="true">
+    <div class="menu-label">Menu</div>
+    <ul>
+      <li><a href="canvascard.html?v=6">Home</a></li>
+      <li><a href="how-it-works.html?v=6">How It Works</a></li>
+      <li><a href="packages.html?v=6">Packages</a></li>
+      <li><a href="levels.html?v=6">Levels</a></li>
+      <li><a href="merch.html?v=6">Merch</a></li>
+      <li><a href="canvascard-new-project.html?v=12">New Project</a></li>
+      <li><a href="canvascard-indigo.html?v=7">Talk to Indigo</a></li>
+    </ul>
+    <a href="canvascard.html?v=6#waitlist" class="menu-waitlist">Join the Waitlist</a>
+  </aside>
+  <script>
+    (function () {
+      var toggle = document.getElementById('menuToggle');
+      var panel = document.getElementById('menuPanel');
+      var overlay = document.getElementById('menuOverlay');
+      function setMenu(open) {
+        toggle.classList.toggle('open', open);
+        panel.classList.toggle('open', open);
+        overlay.classList.toggle('open', open);
+        toggle.setAttribute('aria-expanded', open);
+        toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        panel.setAttribute('aria-hidden', !open);
+      }
+      toggle.addEventListener('click', function () { setMenu(!panel.classList.contains('open')); });
+      overlay.addEventListener('click', function () { setMenu(false); });
+      panel.addEventListener('click', function (e) { if (e.target.tagName === 'A') setMenu(false); });
+      if (location.hash === '#menu') setMenu(true);
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+    })();
+  </script>
+<script src="cc-design/auth-nav.js?v=10"></script>
+</body>
+</html>

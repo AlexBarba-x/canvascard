@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>QA — print fidelity</title>
+<link rel="stylesheet" href="cc-design/cc.css?v=13"/>
+<link rel="stylesheet" href="cc-design/cc-card.css?v=23"/>
+<style>
+  html, body { margin:0; padding:0; overflow:hidden; width:750px; height:1050px; }
+  * { animation:none !important; transition:none !important; }
+  .tc-frame { box-shadow:none !important; }
+  #stage { transform-origin:0 0; }
+  body.bg-print, body.bg-original { background:#fff; }
+  body.bg-original { background:linear-gradient(to bottom right, rgba(240,236,246,0.75), rgba(216,224,236,0.55) 45%, rgba(240,230,224,0.7)) #fff; }
+  body.bg-exhibit { background:linear-gradient(to bottom right, #C4C8D4, #EEF0F6 45%, #C4C8D4 75%, #E4E7EF); }
+  body.bg-collection, body.bg-oneofone { background:linear-gradient(to bottom right, #E8EAF0, #9CA0AE 45%, #DDE0E8 70%, #8E92A0); }
+  body.bg-museum { background:linear-gradient(to bottom right, #E8C766, #B98A2B 60%, #E3C05C); }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script src="cc-design/cc-cards.js?v=37"></script>
+<script src="cc-design/cc-print.js?v=3"></script>
+<script>
+// deterministic test artwork
+function testArt() {
+  var c = document.createElement('canvas'); c.width = 640; c.height = 480;
+  var x = c.getContext('2d');
+  var g = x.createLinearGradient(0, 0, 640, 480);
+  g.addColorStop(0, '#2b3a67'); g.addColorStop(0.5, '#e2705b'); g.addColorStop(1, '#f0c97a');
+  x.fillStyle = g; x.fillRect(0, 0, 640, 480);
+  x.fillStyle = '#fdfcf9'; x.beginPath(); x.arc(430, 150, 90, 0, 7); x.fill();
+  x.fillStyle = '#1c4532'; x.fillRect(60, 300, 520, 60);
+  return c.toDataURL('image/jpeg', 0.85);
+}
+var ART = testArt();
+var PROJECTS = [
+  { key:'print',      hours: 2,  title:'Harbor Study',   size:'8x10 in', medium:'Oil on canvas',     palette:['#2b3a67','#e2705b','#f0c97a'], signature:'Sydney', cardNo:1, image:ART },
+  { key:'original',   hours: 5,  title:'Quiet Field',    size:'9x12 in', medium:'Acrylic on panel',  palette:['#1c4532','#e2705b'],          signature:'Sydney', cardNo:2, image:ART },
+  { key:'exhibit',    hours: 8,  title:'Night Market',   size:'11x14 in',medium:'Gouache',           palette:['#2b3a67','#f0c97a','#ffffff'], signature:'Sydney', cardNo:3, image:ART },
+  { key:'collection', hours: 12, title:'Winter Pines',   size:'12x16 in',medium:'Oil on linen',      palette:['#1c4532','#2b3a67'],          signature:'Sydney', cardNo:4, image:ART },
+  { key:'museum',     hours: 20, title:'The Old Bridge', size:'16x20 in',medium:'Oil on canvas',     palette:['#e2705b','#f0c97a','#2b3a67'], signature:'Sydney', cardNo:5, image:ART, indigo:{used:true} },
+  { key:'oneofone',   hours: 35, title:'Aurora',         size:'18x24 in',medium:'Mixed media',       palette:['#c9b8e8','#8fb6d9','#d9c49a'], signature:'Sydney', cardNo:6, image:ART, indigo:{used:true} }
+];
+
+var q = new URLSearchParams(location.search);
+var mode = q.get('mode') || 'ref';
+
+if (mode === 'ref') {
+  // Show one digital card scaled to exactly fill 750x1050 at (0,0).
+  var i = parseInt(q.get('i') || '0', 10);
+  var side = q.get('side') || 'back';
+  var p = PROJECTS[i];
+  document.body.className = 'bg-' + p.key;
+  var lvl = CC.levelForHours(CC.totalHours(p));
+  var PAD = { 'tf-print':1,'tf-original':1,'tf-exhibit':1,'tf-collection':6,'tf-museum':7,'tf-oneofone':7 };
+  var fh = 280 + 2 * (PAD[lvl.cls] || 1);
+  var stage = document.getElementById('stage');
+  stage.style.transform = 'scale(' + (750/200) + ',' + (1050/fh) + ')';
+  stage.innerHTML = CC.cardHTML(p, side);
+} else {
+  // Render all 12 print files and upload them for pixel-diff QA.
+  document.title = 'QA export running';
+  var files = [], errors = [];
+  window.addEventListener('error', function (e) { errors.push(String(e.message)); });
+  var chain = Promise.resolve();
+  PROJECTS.forEach(function (p, i) {
+    ['front', 'back'].forEach(function (side) {
+      chain = chain.then(function () {
+        return CCPrint.renderCard(p, side).then(function (c) {
+          if (c.width !== 816 || c.height !== 1116) errors.push('bad dims ' + p.key);
+          files.push({ name: 'qa-' + p.key + '-' + side + '.png', dataUrl: c.toDataURL('image/png') });
+        });
+      });
+    });
+  });
+  chain.then(function () {
+    return fetch('api/print-upload', { method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ title:'qa-print-fidelity', level:'QA', files: files }) });
+  }).then(function (r) { return r.json(); }).then(function (j) {
+    window.QA_RESULT = { ok: j.ok, errors: errors, count: files.length };
+    document.title = j.ok && !errors.length ? 'QA DONE OK' : 'QA DONE FAIL';
+    document.body.textContent = JSON.stringify(window.QA_RESULT);
+  }).catch(function (e) {
+    window.QA_RESULT = { ok:false, errors: errors.concat(String(e)) };
+    document.title = 'QA DONE FAIL';
+    document.body.textContent = JSON.stringify(window.QA_RESULT);
+  });
+}
+</script>
+</body>
+</html>

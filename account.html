@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <title>My Account — Canvas Card</title>
+  <meta name="description" content="Your Canvas Card account." />
+  <link rel="canonical" href="https://canvascard.ai/account.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Canvas Card" />
+  <meta property="og:title" content="My Account — Canvas Card" />
+  <meta property="og:description" content="Your Canvas Card account." />
+  <meta property="og:url" content="https://canvascard.ai/account.html" />
+  <meta property="og:image" content="https://canvascard.ai/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Canvas Card — your art turned into collectible trading cards" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="My Account — Canvas Card" />
+  <meta name="twitter:description" content="Your Canvas Card account." />
+  <meta name="twitter:image" content="https://canvascard.ai/og-image.jpg" />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/png" href="canvascard-icon.png"/>
+  <link rel="stylesheet" href="cc-design/cc.css?v=13"/>
+  <link rel="stylesheet" href="cc-design/cc-card.css?v=23"/>
+  <style>
+    .acct { min-height: calc(100vh - 200px); }
+    .acct .cc-eyebrow { font-size: 14px; color: #c9b8f0; }
+    .acct .cc-h2 { font-size: clamp(2.6rem, 5.5vw, 3.6rem); color: #fdfcf9; }
+    .acct .cc-h2 em { color: #cdbcf5; }
+    .acct .cc-lede { color: #f2efe8; font-size: 1.2rem; line-height: 1.75; }
+    .box { margin-top: 40px; padding: 34px 34px; background: var(--cc-wall); border: 1px solid var(--cc-rule); border-radius: var(--radius-art); max-width: 640px; }
+    .box h3 { font-family: var(--font-serif); font-weight: 500; font-size: 1.7rem; color: #fdfcf9; margin-bottom: 10px; }
+    .box p { color: #f0ece2; font-size: 1.05rem; line-height: 1.7; margin-bottom: 18px; }
+    .fld { margin-bottom: 16px; }
+    .fld label { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #cdbcf5; margin-bottom: 8px; }
+    .pw-wrap { position: relative; }
+    .fld input, .fld select { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--cc-rule-lt, rgba(255,255,255,0.18)); background: rgba(255,255,255,0.04); color: #fdfcf9; font: inherit; font-size: 1rem; }
+    .pw-wrap input { padding-right: 70px; }
+    .eye { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: none; border: none; color: #cdbcf5; font: inherit; font-size: 0.85rem; cursor: pointer; padding: 6px; }
+    .row { display: grid; grid-template-columns: 190px 1fr; gap: 6px 18px; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .row .k { font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #cdbcf5; padding-top: 4px; }
+    .row .v { color: #fdfcf9; font-size: 1.05rem; word-break: break-word; }
+    .row .v small { display: block; color: var(--cc-text-faint, #a49fb0); font-size: 0.85rem; margin-top: 4px; line-height: 1.5; }
+    .msg { margin-top: 10px; min-height: 1.3em; font-size: 0.95rem; color: #7fc8a0; }
+    .msg.err { color: #f0a5a5; }
+    .btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+    .lock { font-size: 0.9rem; color: var(--cc-text-faint, #a49fb0); margin-top: 22px; }
+    .danger { border-color: rgba(240,165,165,0.45); }
+    .del-btn { background: transparent; border: 1px solid rgba(240,165,165,0.7); color: #f0a5a5; }
+    @media (max-width: 600px) { .row { grid-template-columns: 1fr; } .box { padding: 26px 20px; } }
+</style>
+  <link rel="manifest" href="manifest.webmanifest"/>
+  <meta name="theme-color" content="#201E27"/>
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="apple-mobile-web-app-title" content="Canvas Card"/>
+</head>
+<body>
+
+  <nav class="cc-nav">
+    <a class="cc-brand" href="canvascard.html?v=6">
+      <img class="cc-glow-logo" src="canvascard-icon.png" alt="Canvas Card"/>
+    </a>
+    <div class="nav-right">
+      <a href="canvascard-new-project.html?v=12" class="cc-btn cc-btn-primary">New Project</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="menuPanel">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <section class="acct cc-section">
+    <div class="cc-inner">
+      <div class="cc-eyebrow">My Account</div>
+      <h2 class="cc-h2">Your <em>account.</em></h2>
+      <p class="cc-lede">See the information you signed up with, update your name, or change your password.</p>
+
+      <div class="box" id="loginPrompt" hidden>
+        <h3>Log in to see your account.</h3>
+        <p>Your account is saved on this device.</p>
+        <a class="cc-btn cc-btn-primary" href="auth.html">Log In / Sign Up</a>
+      </div>
+
+      <form class="box" id="verifyBox" hidden autocomplete="off">
+        <h3>First, make sure it's you.</h3>
+        <p>Enter your password to open your account details.</p>
+        <div class="fld"><label>Email</label><input type="email" id="vEmail" disabled /></div>
+        <div class="fld"><label>Password</label><div class="pw-wrap"><input type="password" id="vPass" autocomplete="current-password" required /><button type="button" class="eye" data-for="vPass">Show</button></div></div>
+        <button class="cc-btn cc-btn-primary" type="submit" id="vBtn">Unlock my account</button>
+        <div class="msg" id="vMsg"></div>
+        <p class="lock" style="margin:16px 0 0">Forgot your password? Your account lives only on this device, so it can't be reset by email. Email <a href="mailto:sydney@canvascard.ai" style="color:#cdbcf5">sydney@canvascard.ai</a> and we'll help.</p>
+      </form>
+
+      <div id="details" hidden>
+        <div class="box">
+          <h3>Your information</h3>
+          <div id="infoRows"></div>
+          <div class="fld" style="margin-top:22px"><label>Artist name</label><input type="text" id="eName" maxlength="40" /></div>
+          <button class="cc-btn cc-btn-ghost" type="button" id="saveName">Save name</button>
+          <div class="msg" id="nameMsg"></div>
+        </div>
+
+        <form class="box" id="pwBox" autocomplete="off">
+          <h3>Password</h3>
+          <p>Your password is locked with strong encryption, so <b>no one can see it</b>, not even Canvas Card. That keeps your account safe. If you want a new one, change it here.</p>
+          <div class="fld"><label>New password</label><div class="pw-wrap"><input type="password" id="nPass" minlength="6" autocomplete="new-password" placeholder="At least 6 characters" /><button type="button" class="eye" data-for="nPass">Show</button></div></div>
+          <div class="fld"><label>Type it again</label><div class="pw-wrap"><input type="password" id="nPass2" minlength="6" autocomplete="new-password" /><button type="button" class="eye" data-for="nPass2">Show</button></div></div>
+          <button class="cc-btn cc-btn-primary" type="submit">Change password</button>
+          <div class="msg" id="pwMsg"></div>
+        </form>
+        <div class="box danger">
+          <h3>Delete my account</h3>
+          <p>This permanently deletes your account, projects, cards and artwork from this device. It can't be undone. (Orders you already placed stay with us so they can be shipped. Email <a href="mailto:sydney@canvascard.ai" style="color:#cdbcf5">sydney@canvascard.ai</a> to delete those too.)</p>
+          <div class="fld"><label>Type DELETE to confirm</label><input type="text" id="delConfirm" autocomplete="off" /></div>
+          <button class="cc-btn del-btn" type="button" id="delBtn">Delete my account</button>
+          <div class="msg" id="delMsg"></div>
+        </div>
+        <p class="lock">🔒 For your safety this page locks again after 10 minutes or when you close the tab.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="cc-footer">
+    <div class="f-mark"><img src="cc-design/assets/canvas-card-mark.svg" alt=""/></div>
+    <div class="f-word">Canvas Card</div>
+    <p>Every hour counts · © 2026 Canvas Card</p>
+  </footer>
+
+  <div class="menu-overlay" id="menuOverlay"></div>
+  <aside class="menu-panel" id="menuPanel" aria-hidden="true">
+    <div class="menu-label">Menu</div>
+    <ul>
+      <li><a href="canvascard.html?v=6">Home</a></li>
+      <li><a href="how-it-works.html?v=6">How It Works</a></li>
+      <li><a href="packages.html?v=6">Packages</a></li>
+      <li><a href="levels.html?v=6">Levels</a></li>
+      <li><a href="merch.html?v=6">Merch</a></li>
+      <li><a href="canvascard-new-project.html?v=12">New Project</a></li>
+      <li><a href="canvascard-indigo.html?v=7">Talk to Indigo</a></li>
+    </ul>
+    <a href="canvascard.html?v=6#waitlist" class="menu-waitlist">Join the Waitlist</a>
+  </aside>
+  <script>
+    (function () {
+      var toggle = document.getElementById('menuToggle');
+      var panel = document.getElementById('menuPanel');
+      var overlay = document.getElementById('menuOverlay');
+      function setMenu(open) {
+        toggle.classList.toggle('open', open);
+        panel.classList.toggle('open', open);
+        overlay.classList.toggle('open', open);
+        toggle.setAttribute('aria-expanded', open);
+        toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        panel.setAttribute('aria-hidden', !open);
+      }
+      toggle.addEventListener('click', function () { setMenu(!panel.classList.contains('open')); });
+      overlay.addEventListener('click', function () { setMenu(false); });
+      panel.addEventListener('click', function (e) { if (e.target.tagName === 'A') setMenu(false); });
+      if (location.hash === '#menu') setMenu(true);
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+    })();
+  </script>
+  <script>
+  (function () {
+    // same PBKDF2 scheme as auth.html
+    var ITER = 210000;
+    function b64(buf) { return btoa(String.fromCharCode.apply(null, new Uint8Array(buf))); }
+    function unb64(s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); }
+    function legacyHash(s) { var h = 0; for (var i = 0; i < s.length; i++) { h = ((h << 5) - h + s.charCodeAt(i)) | 0; } return String(h); }
+    function derive(pass, salt, iter) {
+      return crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveBits'])
+        .then(function (k) { return crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: salt, iterations: iter }, k, 256); });
+    }
+    function makeHash(pass) { var salt = crypto.getRandomValues(new Uint8Array(16)); return derive(pass, salt, ITER).then(function (bits) { return 'pbkdf2$' + ITER + '$' + b64(salt) + '$' + b64(bits); }); }
+    function checkHash(pass, stored) {
+      stored = String(stored || '');
+      if (stored.indexOf('pbkdf2$') !== 0) return Promise.resolve(stored === legacyHash(pass));
+      var p = stored.split('$');
+      return derive(pass, unb64(p[2]), parseInt(p[1], 10)).then(function (bits) { return b64(bits) === p[3]; });
+    }
+    function getUsers() { try { return JSON.parse(localStorage.getItem('cc_users') || '{}'); } catch (e) { return {}; } }
+    function saveUsers(u) { localStorage.setItem('cc_users', JSON.stringify(u)); }
+    function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+    function fmtDate(iso) { if (!iso) return '\u2014'; var d = new Date(iso); return isNaN(d) ? '\u2014' : d.toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' }); }
+
+    Array.prototype.forEach.call(document.querySelectorAll('.eye'), function (b) {
+      b.addEventListener('click', function () { var i = document.getElementById(b.getAttribute('data-for')); var show = i.type === 'password'; i.type = show ? 'text' : 'password'; b.textContent = show ? 'Hide' : 'Show'; });
+    });
+
+    var email = localStorage.getItem('cc_session');
+    var users = getUsers();
+    if (!email || !users[email]) { document.getElementById('loginPrompt').hidden = false; return; }
+
+    var KEY = 'cc_acct_unlocked';
+    function unlocked() { var t = parseInt(sessionStorage.getItem(KEY) || '0', 10); return t && Date.now() - t < 10 * 60 * 1000; }
+    function lockAgain() { sessionStorage.removeItem(KEY); document.getElementById('details').hidden = true; document.getElementById('verifyBox').hidden = false; }
+    setInterval(function () { if (!document.getElementById('details').hidden && !unlocked()) lockAgain(); }, 15000);
+
+    function showDetails() {
+      var u = getUsers()[email]; if (!u) return;
+      var projects = u.projects || [];
+      var cards = projects.filter(function (p) { return p.status === 'generated'; }).length;
+      var rows = [
+        ['Artist name', esc(u.name)],
+        ['Email', esc(u.email || email) + '<small>Your login. It can\u2019t be changed here.</small>'],
+        ['Password', '\u25CF\u25CF\u25CF\u25CF\u25CF\u25CF\u25CF\u25CF<small>Hidden for your safety. Change it below.</small>'],
+        ['Age', esc(u.age || '\u2014')],
+        ['Making art for', esc(u.experience || '\u2014') + '<small>Your age and experience tune how fast you climb the levels.</small>'],
+      ];
+      if (u.parentEmail) rows.push(['Parent / guardian', esc(u.parentEmail) + '<small>Agreed on ' + fmtDate(u.parentConsent) + '</small>']);
+      rows.push(['Member since', fmtDate(u.created)]);
+      rows.push(['Agreed to Terms', fmtDate(u.agreedTerms)]);
+      rows.push(['Projects', projects.length + ' project' + (projects.length === 1 ? '' : 's') + ' \u00b7 ' + cards + ' card' + (cards === 1 ? '' : 's')]);
+      rows.push(['Saved on', 'This device<small>Your account and collection are stored on this device, not on our servers.</small>']);
+      document.getElementById('infoRows').innerHTML = rows.map(function (r) { return '<div class="row"><div class="k">' + r[0] + '</div><div class="v">' + r[1] + '</div></div>'; }).join('');
+      document.getElementById('eName').value = u.name || '';
+      document.getElementById('verifyBox').hidden = true;
+      document.getElementById('details').hidden = false;
+    }
+
+    document.getElementById('vEmail').value = email;
+    if (unlocked()) showDetails(); else document.getElementById('verifyBox').hidden = false;
+
+    var tries = 0;
+    document.getElementById('verifyBox').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var m = document.getElementById('vMsg'), btn = document.getElementById('vBtn');
+      if (tries >= 5) { m.className = 'msg err'; m.textContent = 'Too many tries. Please wait a few minutes.'; return; }
+      btn.disabled = true; m.className = 'msg'; m.textContent = 'Checking\u2026';
+      checkHash(document.getElementById('vPass').value, getUsers()[email].pass).then(function (ok) {
+        btn.disabled = false;
+        if (!ok) { tries++; m.className = 'msg err'; m.textContent = 'That password doesn\u2019t match. Try again.'; if (tries >= 5) setTimeout(function () { tries = 0; }, 5 * 60 * 1000); return; }
+        document.getElementById('vPass').value = ''; m.textContent = '';
+        sessionStorage.setItem(KEY, String(Date.now()));
+        showDetails();
+      });
+    });
+
+    document.getElementById('saveName').addEventListener('click', function () {
+      var m = document.getElementById('nameMsg'); var v = document.getElementById('eName').value.trim();
+      if (!unlocked()) return lockAgain();
+      if (!v) { m.className = 'msg err'; m.textContent = 'Please enter a name.'; return; }
+      if (window.CCMod && CCMod.check && !CCMod.check(v).ok) { m.className = 'msg err'; m.textContent = 'Please choose a different name.'; return; }
+      var all = getUsers(); all[email].name = v; saveUsers(all); m.className = 'msg'; m.textContent = 'Name saved \u2713'; showDetails();
+    });
+
+    document.getElementById('delBtn').addEventListener('click', function () {
+      var m = document.getElementById('delMsg');
+      if (!unlocked()) return lockAgain();
+      if (document.getElementById('delConfirm').value.trim() !== 'DELETE') { m.className = 'msg err'; m.textContent = 'Type DELETE in the box to confirm.'; return; }
+      var all = getUsers(); delete all[email]; saveUsers(all);
+      ['cc_cart_' + email, 'cc_ship_' + email, 'cc_orders_' + email, 'cc_credits_' + email].forEach(function (k) { localStorage.removeItem(k); });
+      try {
+        var rq = indexedDB.open('canvascard');
+        rq.onsuccess = function () {
+          var db = rq.result;
+          if (db.objectStoreNames.contains('images')) {
+            var tx = db.transaction('images', 'readwrite');
+            tx.objectStore('images').delete(IDBKeyRange.bound(email + '|', email + '|\uffff'));
+          }
+        };
+      } catch (e) {}
+      localStorage.removeItem('cc_session'); sessionStorage.removeItem(KEY);
+      m.className = 'msg'; m.textContent = 'Your account was deleted. Taking you home\u2026';
+      setTimeout(function () { location.href = 'canvascard.html'; }, 1500);
+    });
+
+    document.getElementById('pwBox').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var m = document.getElementById('pwMsg');
+      if (!unlocked()) return lockAgain();
+      var a = document.getElementById('nPass').value, b = document.getElementById('nPass2').value;
+      if (a.length < 6) { m.className = 'msg err'; m.textContent = 'Use at least 6 characters.'; return; }
+      if (a !== b) { m.className = 'msg err'; m.textContent = 'The two passwords don\u2019t match.'; return; }
+      m.className = 'msg'; m.textContent = 'Saving\u2026';
+      makeHash(a).then(function (ph) {
+        var all = getUsers(); all[email].pass = ph; all[email].passChanged = new Date().toISOString(); saveUsers(all);
+        document.getElementById('nPass').value = ''; document.getElementById('nPass2').value = '';
+        m.className = 'msg'; m.textContent = 'Password changed \u2713 Use your new password next time you log in.';
+      });
+    });
+  })();
+  </script>
+<script src="cc-design/cc-moderation.js"></script>
+<script src="cc-design/auth-nav.js?v=10"></script>
+</body>
+</html>

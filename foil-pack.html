@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<title>Official Foil Pack Design — Canvas Card</title>
+<link rel="icon" type="image/png" href="canvascard-icon.png"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --night:#0f0e14; --bone:#e8e5df; --bone-bright:#fdfcf9;
+  --lav:#cdbcf5; --neon:#b266ff; --rule:rgba(255,255,255,0.12);
+  --serif:'Cormorant Garamond',serif; --sans:'Jost',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--night);color:var(--bone);font-family:var(--sans);padding:64px 28px 110px}
+.head{text-align:center;max-width:720px;margin:0 auto 64px}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--lav);margin-bottom:14px}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(2rem,4.5vw,3rem);color:var(--bone-bright);margin-bottom:14px}
+.head p{line-height:1.8;font-size:1.02rem}
+.badge{display:inline-block;margin-top:16px;border:1px solid var(--lav);color:var(--lav);font-size:10px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;padding:8px 18px;border-radius:999px}
+
+.stage{display:flex;flex-wrap:wrap;gap:72px 64px;justify-content:center;max-width:1200px;margin:0 auto}
+.unit{display:flex;flex-direction:column;align-items:center}
+.caption{margin-top:24px;text-align:center;max-width:320px}
+.caption .num{font-size:10px;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:var(--lav)}
+.caption h2{font-family:var(--serif);font-weight:500;font-size:1.5rem;color:var(--bone-bright);margin:6px 0 8px}
+.caption p{font-size:.85rem;line-height:1.7;color:rgba(232,229,223,.78)}
+
+/* ---- pouch: ~70 × 120 mm shown large: 320 × 548 ---- */
+.pouch{width:320px;height:548px;position:relative;border-radius:6px;overflow:hidden;
+  box-shadow:0 24px 60px rgba(0,0,0,.65), inset 0 0 0 1px rgba(255,255,255,.10)}
+.crimp{position:absolute;left:0;right:0;height:30px;z-index:6;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.30) 0 3px,rgba(0,0,0,.22) 3px 6px),
+             linear-gradient(180deg,#c9ccd6,#a5a9b6)}
+.crimp.top{top:0;border-bottom:1px solid rgba(0,0,0,.25)}
+.crimp.bottom{bottom:0;border-top:1px solid rgba(0,0,0,.25)}
+.face{position:absolute;inset:30px 0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:30px 24px;z-index:3}
+img{user-select:none}
+
+/* brushed silver base (from Gallery Silver) */
+.silver{background:
+  radial-gradient(120% 80% at 30% 12%,rgba(255,255,255,.30),transparent 45%),
+  linear-gradient(115deg,#b9bcc6 0%,#e6e8ee 16%,#9ca0ae 34%,#dfe2ea 52%,#a7abb8 68%,#e2e4ec 84%,#9298a6 100%)}
+.silver::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.09) 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
+
+/* animated sheen sweep */
+.sheen::after{content:'';position:absolute;inset:-40%;z-index:5;pointer-events:none;
+  background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.16) 50%,transparent 58%);
+  animation:sweep 6s ease-in-out infinite;mix-blend-mode:screen}
+@keyframes sweep{0%,100%{transform:translateX(-30%)}50%{transform:translateX(30%)}}
+
+/* ---- FRONT: Silver — Simple ---- */
+/* very soft subtle halo directly behind the mark */
+.front .halo{position:absolute;left:50%;top:37%;width:260px;height:260px;transform:translate(-50%,-50%);z-index:2;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,255,255,.40) 0%,rgba(232,220,255,.20) 40%,transparent 68%);
+  mix-blend-mode:screen;filter:blur(3px)}
+.front .icon{width:170px;margin-top:88px;
+  filter:drop-shadow(0 0 12px rgba(178,102,255,.35)) drop-shadow(0 1px 3px rgba(30,26,44,.25))}
+.front .word{margin-top:22px;font-family:var(--serif);font-size:1.45rem;letter-spacing:.22em;text-transform:uppercase;color:#26232f;text-shadow:0 1px 0 rgba(255,255,255,.5)}
+.front .tagline{margin-top:8px;font-size:9px;font-weight:600;letter-spacing:.38em;text-transform:uppercase;color:#4a4754}
+.front .foot{margin-top:auto;font-size:8px;letter-spacing:.4em;text-transform:uppercase;color:#55515f}
+
+/* ---- BACK: blank silver ---- */
+.back .watermark{position:absolute;left:50%;top:50%;width:130px;transform:translate(-50%,-50%);z-index:2;opacity:.9;
+  filter:grayscale(1) brightness(1.35) contrast(.9) opacity(.22) drop-shadow(0 1px 0 rgba(255,255,255,.55)) drop-shadow(0 -1px 1px rgba(0,0,0,.35))}
+.varlabel{margin-top:14px;font-size:10px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:rgba(205,188,245,.85);border:1px dashed rgba(205,188,245,.4);padding:6px 14px;border-radius:999px}
+
+/* ---- spec block ---- */
+.spec{max-width:760px;margin:96px auto 0;border:1px solid var(--rule);border-radius:10px;padding:36px 40px;background:rgba(255,255,255,.02)}
+.spec h2{font-family:var(--serif);font-weight:500;font-size:1.6rem;color:var(--bone-bright);margin-bottom:6px}
+.spec .sub{font-size:.85rem;color:rgba(232,229,223,.6);margin-bottom:22px}
+.spec table{width:100%;border-collapse:collapse;font-size:.9rem}
+.spec td{padding:11px 6px;border-top:1px solid var(--rule);vertical-align:top;line-height:1.6}
+.spec td:first-child{width:34%;color:var(--lav);font-size:10px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;padding-top:14px}
+.spec td:last-child{color:rgba(232,229,223,.9)}
+
+.footer-note{max-width:720px;margin:80px auto 0;text-align:center;font-size:.82rem;color:rgba(232,229,223,.55);line-height:1.8}
+@media (max-width:760px){.stage{gap:56px}}
+</style>
+  <link rel="manifest" href="manifest.webmanifest"/>
+  <meta name="theme-color" content="#201E27"/>
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="apple-mobile-web-app-title" content="Canvas Card"/>
+</head>
+<body>
+
+<div class="head">
+  <div class="eyebrow">Canvas Card · Packaging</div>
+  <h1>Canvas Card — Official Foil Pack Design</h1>
+  <p>Direction chosen by Sydney: brushed silver foil, kept simple — the purple easel mark centered with at most a very soft glow behind it. Back left as pure blank foil — the certificate card inside carries all product information.</p>
+  <div class="badge">v2 — Approved Direction</div>
+</div>
+
+<div class="stage">
+
+  <div class="unit">
+    <div class="pouch silver sheen front">
+      <div class="crimp top"></div>
+      <div class="halo"></div>
+      <div class="face">
+        <img class="icon" src="canvascard-icon.png" alt="Canvas Card mark"/>
+        <div class="word">Canvas Card</div>
+        <div class="tagline">Every hour counts</div>
+        <div class="foot">Collector Pack</div>
+      </div>
+      <div class="crimp bottom"></div>
+    </div>
+    <div class="caption">
+      <div class="num">Front</div>
+      <h2>Silver — Simple</h2>
+      <p>Brushed silver metallic foil, purple easel mark centered, with only a very soft radial glow directly behind it — no beam, no vignette. Wordmark and tagline in charcoal. Minimal elegance.</p>
+    </div>
+  </div>
+
+  <div class="unit">
+    <div class="pouch silver sheen back">
+      <div class="crimp top"></div>
+      <div class="crimp bottom"></div>
+    </div>
+    <div class="caption">
+      <div class="num">Back — Production Standard</div>
+      <h2>Blank Silver</h2>
+      <p>Completely unprinted: plain brushed silver foil with heat-crimp seals only. No text, no barcode — the certificate card inside the pack carries all information.</p>
+    </div>
+  </div>
+
+  <div class="unit">
+    <div class="pouch silver sheen back">
+      <div class="crimp top"></div>
+      <img class="watermark" src="canvascard-icon.png" alt=""/>
+      <div class="crimp bottom"></div>
+    </div>
+    <div class="caption">
+      <div class="num">Back — Optional Variant</div>
+      <h2>Blind-Emboss Watermark</h2>
+      <p>Same blank back with a subtle centered blind-embossed easel mark, tone-on-tone in the foil. Optional — approve separately if desired.</p>
+      <div class="varlabel">Optional · Not default</div>
+    </div>
+  </div>
+
+</div>
+
+<div class="spec">
+  <h2>Manufacturer Specification</h2>
+  <div class="sub">Reference sheet for pouch quotation and production — Silver (Simple), v2.</div>
+  <table>
+    <tr><td>Contents</td><td>Trading cards, 2.5 × 3.5 in (63.5 × 88.9 mm) + certificate card</td></tr>
+    <tr><td>Pouch size</td><td>~70 × 120 mm (2.75 × 4.72 in) flat pouch, fits sleeved 2.5 × 3.5 in cards with crimp allowance</td></tr>
+    <tr><td>Material</td><td>Silver metallic foil (metallized mylar / BOPP–PET laminate), brushed-silver appearance</td></tr>
+    <tr><td>Finish</td><td>Matte-satin (soft-touch satin over metallic; no high gloss)</td></tr>
+    <tr><td>Seal</td><td>Heat-crimp seal, top and bottom; tear-open, non-resealable</td></tr>
+    <tr><td>Print — front</td><td>1–2 spot colors: purple logo mark (PMS 2592 C range) + optional white/charcoal text (wordmark, tagline). Optional soft glow behind mark via white ink tint — omit if cleaner.</td></tr>
+    <tr><td>Print — back</td><td>Unprinted. Plain silver foil. Optional: blind emboss of logo mark, centered (variant — quote separately).</td></tr>
+    <tr><td>Barcode / regulatory</td><td>None on pouch. All product info carried on certificate card inside pack.</td></tr>
+  </table>
+</div>
+
+<p class="footer-note">Official packaging design — v2 approved direction (Silver — Simple).<br/>Concept board retained for reference at <em>foil-designs.html</em>. © 2026 Canvas Card · Every hour counts.</p>
+
+</body>
+</html>

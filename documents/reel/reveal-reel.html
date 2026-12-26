@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"/><base href="/"/>
+<link rel="stylesheet" href="/cc-design/cc.css?v=13"/>
+<link rel="stylesheet" href="/cc-design/cc-card.css?v=23"/>
+<style>
+html,body{margin:0;background:#0b0912;width:1080px;height:1920px;overflow:hidden}
+.cc-reveal-ov .rv-stage{transform:scale(1.9);transform-origin:50% 50%}
+.cc-reveal-ov .rv-level-line{font-size:1.85rem!important;margin-top:24px!important}
+.cc-reveal-ov .rv-word .w1{font-size:2.5rem!important}
+.cc-reveal-ov .rv-word .w2{font-size:14px!important;margin-top:10px!important}
+.cc-reveal-ov .rv-word .w3{display:none!important}
+</style></head><body>
+<script src="/cc-design/cc-cards.js?v=35"></script>
+<script>
+  var key = (location.search.match(/p=(\w+)/) || [])[1] || 'print';
+  window.__ready = false;
+  fetch('/documents/reel/' + key + '.json').then(function (r) { return r.json(); }).then(function (p) {
+    window.__level = CC.levelForHours(CC.totalHours(p)).name;
+    window.__go = function () { CC.revealSequence(p, function () {}); };
+    window.__ready = true;
+  });
+</script>
+</body></html>

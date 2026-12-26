@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Cinzel:wght@500;600;700&display=swap" rel="stylesheet"/>
+<style>
+/* MPC Custom Foil Booster Pack (TCG size) — full template 6.773 x 5.287 in @300dpi = 2032 x 1586 px.
+   Layout (from MPC template): BACK | FRONT | BACK wrap. Front panel x 580–1454, safe y 184–1396. */
+html, body { margin: 0; width: 2032px; height: 1586px; overflow: hidden; }
+.sheet { position: relative; width: 2032px; height: 1586px; overflow: hidden;
+  background:
+    radial-gradient(60% 50% at 50% 40%, rgba(200,170,255,0.38), transparent 70%),
+    linear-gradient(112deg, #6f6b7c 0%, #c9c4d3 9%, #5f5b6c 20%, #bdb8c9 33%, #6b6779 45%, #d6d1de 56%, #66627a 68%, #c2bdcd 80%, #5e5a6e 92%, #b8b3c4 100%); }
+.sheet::before { content: ''; position: absolute; inset: 0; /* brushed lines */
+  background: repeating-linear-gradient(0deg, rgba(255,255,255,0.10) 0 2px, rgba(0,0,0,0.05) 2px 4px, transparent 4px 7px); }
+.sheet::after { content: ''; position: absolute; inset: 0; /* soft diagonal sheen waves */
+  background: repeating-linear-gradient(118deg, transparent 0 140px, rgba(255,255,255,0.10) 160px, transparent 200px); }
+.front { position: absolute; left: 580px; width: 874px; top: 184px; height: 1212px; z-index: 2;
+  display: flex; flex-direction: column; align-items: center; }
+.glow { position: absolute; left: 50%; top: 40%; width: 760px; height: 760px; transform: translate(-50%,-50%);
+  background: radial-gradient(circle, rgba(190,140,255,0.38) 0%, rgba(160,110,240,0.16) 38%, transparent 66%); }
+svg.easel { position: relative; margin-top: 70px; width: 520px; height: 640px; overflow: visible; }
+.word { position: relative; margin-top: 18px; font-family: 'Cinzel', 'Cormorant Garamond', serif; font-weight: 600; font-size: 104px; letter-spacing: 6px;
+  background: linear-gradient(180deg, #f6dc98 0%, #d3a54c 42%, #8f6420 60%, #e8c477 82%, #b8893a 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 3px 2px rgba(40,26,8,0.55)); white-space: nowrap; }
+.sub { position: relative; font-family: 'Cinzel', serif; font-weight: 600; letter-spacing: 6px; white-space: nowrap;
+  background: linear-gradient(180deg, #f3d891 0%, #c99a43 55%, #9c7128 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 2px 1px rgba(40,26,8,0.5)); }
+.s1 { margin-top: 26px; font-size: 52px; }
+.s2 { margin-top: 30px; font-size: 46px; }
+</style></head>
+<body><div class="sheet">
+  <div class="front">
+    <div class="glow"></div>
+    <svg class="easel" viewBox="0 0 260 320">
+      <defs>
+        <filter id="neon" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b1"/>
+          <feGaussianBlur in="SourceGraphic" stdDeviation="12" result="b2"/>
+          <feMerge><feMergeNode in="b2"/><feMergeNode in="b1"/><feMergeNode in="b1"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <radialGradient id="cv" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#2a2140"/><stop offset="1" stop-color="#120e1c"/></radialGradient>
+      </defs>
+      <!-- dark canvas with sparkles -->
+      <rect x="62" y="44" width="136" height="150" fill="url(#cv)"/>
+      <g fill="#cdb0ff" opacity="0.85">
+        <circle cx="80" cy="62" r="1.2"/><circle cx="120" cy="58" r="0.9"/><circle cx="170" cy="70" r="1.3"/><circle cx="95" cy="98" r="0.8"/>
+        <circle cx="150" cy="104" r="1.1"/><circle cx="182" cy="128" r="0.9"/><circle cx="76" cy="140" r="1.2"/><circle cx="130" cy="150" r="0.8"/>
+        <circle cx="160" cy="168" r="1.2"/><circle cx="104" cy="176" r="0.9"/><circle cx="188" cy="182" r="1"/><circle cx="140" cy="80" r="0.7"/>
+        <circle cx="112" cy="124" r="1"/><circle cx="168" cy="146" r="0.7"/><circle cx="86" cy="186" r="0.8"/><circle cx="126" cy="100" r="0.6"/>
+      </g>
+      <filter id="halo" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+      <use href="#easelLines" stroke="#a24dff" stroke-width="11" filter="url(#halo)" opacity="0.95"/>
+      <use href="#easelLines" stroke="#b266ff" stroke-width="7" filter="url(#halo)" opacity="0.8"/>
+      <g id="easelLines" fill="none" stroke="#efe2ff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="118" y="14" width="24" height="30"/>          <!-- top knob -->
+        <rect x="62" y="44" width="136" height="150"/>          <!-- canvas -->
+        <rect x="46" y="194" width="168" height="16"/>          <!-- ledge -->
+        <line x1="74" y1="210" x2="52" y2="306"/>               <!-- legs -->
+        <line x1="108" y1="210" x2="104" y2="306"/>
+        <line x1="152" y1="210" x2="156" y2="306"/>
+        <line x1="186" y1="210" x2="208" y2="306"/>
+        <line x1="62" y1="252" x2="198" y2="252"/>              <!-- cross bar -->
+        <path d="M14 170 L120 104"/>                            <!-- brush handle -->
+        <path d="M120 104 C134 92 150 84 162 80 C152 92 140 104 126 112 Z"/>  <!-- brush tip -->
+      </g>
+    </svg>
+    <div class="word">CANVAS CARD</div>
+    <div class="sub s1">EVERY HOUR COUNTS</div>
+    <div class="sub s2">COLLECTOR PACK</div>
+  </div>
+</div>
+<script>document.fonts.ready.then(function(){ document.title = 'RENDER DONE'; });</script>
+</body></html>

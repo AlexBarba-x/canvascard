@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <title>Canvas Card — Turn your art into collectible trading cards</title>
+  <meta name="description" content="Turn your art into collectible trading cards. Log your hours, and every hour you put in makes your card rarer — from Print all the way up to One of One." />
+  <link rel="canonical" href="https://canvascard.ai/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Canvas Card" />
+  <meta property="og:title" content="Canvas Card — Turn your art into collectible trading cards" />
+  <meta property="og:description" content="Turn your art into collectible trading cards. Log your hours, and every hour you put in makes your card rarer — from Print all the way up to One of One." />
+  <meta property="og:url" content="https://canvascard.ai/" />
+  <meta property="og:image" content="https://canvascard.ai/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Canvas Card — your art turned into collectible trading cards" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Canvas Card — Turn your art into collectible trading cards" />
+  <meta name="twitter:description" content="Turn your art into collectible trading cards. Log your hours, and every hour you put in makes your card rarer — from Print all the way up to One of One." />
+  <meta name="twitter:image" content="https://canvascard.ai/og-image.jpg" />
+  <link rel="icon" type="image/png" href="canvascard-icon.png"/>
+  <link rel="stylesheet" href="cc-design/cc.css?v=13"/>
+  <style>
+    /* ---------- HERO ---------- */
+    .hero {
+      min-height: 88vh;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 90px 40px;
+      background: var(--cc-night);
+      border-bottom: 1px solid var(--cc-rule);
+    }
+    .hero-content { max-width: 760px; display: flex; flex-direction: column; align-items: center; }
+    .hero .hero-glow-panel { margin-bottom: 34px; }
+    .hero h1 {
+      font-family: var(--font-serif); font-weight: 400; font-style: italic;
+      font-size: clamp(2.8rem, 6.5vw, 4.6rem); line-height: 1.12;
+      color: var(--cc-bone-bright); margin-bottom: 26px;
+    }
+    .hero-desc {
+      font-family: var(--font-sans); font-size: 1.15rem; color: var(--cc-text-mid);
+      max-width: 540px; line-height: 1.85; margin-bottom: 42px;
+    }
+    .hero-buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+    /* ---------- STATEMENT ---------- */
+    .statement { background: var(--cc-wall); border-bottom: 1px solid var(--cc-rule); }
+    .statement-inner {
+      display: flex; gap: 72px; max-width: 1020px; margin: 0 auto; align-items: flex-start;
+    }
+    .statement-left { flex: 0 0 320px; }
+    .statement-right { flex: 1; padding-top: 8px; }
+    .statement-right p { font-size: 1.15rem; color: var(--cc-text-mid); line-height: 1.95; }
+
+    /* ---------- HOW ---------- */
+    .how-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 52px; }
+    .how-step { border-top: 1px solid var(--cc-rule-lt); padding-top: 24px; }
+    .how-num {
+      font-family: var(--font-serif); font-style: italic; font-size: 1.7rem;
+      color: var(--cc-lavender); margin-bottom: 12px;
+    }
+    .how-step h3 {
+      font-family: var(--font-serif); font-weight: 500; font-size: 1.7rem;
+      color: var(--cc-bone-bright); margin-bottom: 10px;
+    }
+    .how-step p { font-size: 1.05rem; color: var(--cc-text-mid); line-height: 1.8; }
+
+    /* ---------- LEVELS ---------- */
+    .levels { background: var(--cc-wall); border-top: 1px solid var(--cc-rule); border-bottom: 1px solid var(--cc-rule); }
+    .level-list { margin-top: 52px; }
+    .level-row {
+      display: grid; grid-template-columns: 64px 170px 1fr 90px;
+      align-items: center; gap: 28px;
+      padding: 24px 0; border-bottom: 1px solid var(--cc-rule);
+    }
+    .level-row:first-child { border-top: 1px solid var(--cc-rule); }
+
+    /* level dots — colored swatches per level */
+    .level-dot {
+      width: 34px; height: 34px; border-radius: 50%;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.45);
+    }
+    /* level dots — site palette (sand · moonstone blue · pearl · silver · gold · neon lavender) */
+    .level-dot.print      { background: linear-gradient(135deg, #A9C8E4, #6F98C0); }
+    .level-dot.original   { background: radial-gradient(circle at 32% 28%, rgba(255,255,255,0.55), transparent 42%), linear-gradient(135deg, #E4D3AE, #C9B184); }
+    .level-dot.exhibit    { background: linear-gradient(125deg, #FFFFFF, #E2E6F6 30%, #F5E6EE 52%, #E1F1EC 74%, #FBFAFD); box-shadow: 0 2px 8px rgba(0,0,0,0.45), 0 0 10px rgba(226,230,246,0.35); }
+    .level-dot.collection { background: var(--cc-silver-grad); }
+    .level-dot.museum     { background: var(--cc-gold-grad); }
+    .level-dot.oneofone   { background: linear-gradient(135deg, #D9C9F2, #B266FF 60%, #8A4FD6); box-shadow: 0 2px 8px rgba(0,0,0,0.45), 0 0 16px rgba(178,102,255,0.55); }
+
+    /* mini white card faces — the card is the lit object */
+    .mini-card {
+      width: 46px; height: 62px; border-radius: 6px;
+      background: var(--cc-card-face);
+      box-shadow: var(--shadow-card);
+      position: relative; overflow: hidden;
+    }
+    .mini-card::after {
+      content: ''; position: absolute; inset: 7px 7px 20px;
+      background: var(--cc-card-rule); border-radius: 2px;
+    }
+    .mini-card.print::before {
+      content: ''; position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(115deg, transparent 40%, rgba(255,255,255,0.75) 50%, transparent 60%);
+    }
+    .mini-card.original { background: #FBFAF7; }
+    .mini-card.exhibit::before {
+      content: ''; position: absolute; inset: 0; z-index: 1;
+      background-image: radial-gradient(circle, #9CA0AE 0.8px, transparent 0.9px),
+                        radial-gradient(circle, #C9CCD6 0.7px, transparent 0.8px);
+      background-size: 9px 9px, 13px 13px;
+      background-position: 0 0, 5px 6px;
+      opacity: 0.7;
+    }
+    .mini-wrap { width: 46px; }
+    .mini-frame { padding: 2.5px; border-radius: 8px; width: 51px; margin-left: -2.5px; box-shadow: var(--shadow-card); }
+    .mini-frame .mini-card { box-shadow: none; }
+    .mini-frame.silver { background: var(--cc-silver-grad); }
+    .mini-frame.gold { background: var(--cc-gold-grad); }
+    .mini-card.oneofone { background: var(--cc-silver-grad); }
+    .mini-card.oneofone::after { background: rgba(255,255,255,0.45); }
+    .mini-card.oneofone .seal {
+      position: absolute; right: 4px; bottom: 3px; z-index: 2;
+      font-family: var(--font-sans); font-size: 7px; font-weight: 600;
+      color: #6E7280; letter-spacing: 0.05em;
+    }
+
+    .level-name { font-family: var(--font-serif); font-weight: 500; font-size: 1.55rem; color: var(--cc-bone-bright); }
+    .level-row.museum .level-name { color: var(--cc-gold); }
+    .level-row.oneofone .level-name { color: #E8EAF0; }
+    .level-desc { font-size: 1.1rem; color: #FFFFFF; line-height: 1.65; }
+    .level-range {
+      font-family: var(--font-serif); font-size: 1.25rem; color: var(--cc-bone);
+      text-align: right; white-space: nowrap;
+    }
+
+    /* ---------- MERCH ---------- */
+    .merch-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 52px; }
+    .merch-item {
+      background: var(--cc-card); border: 1px solid var(--cc-rule);
+      padding: 30px; border-radius: var(--radius-art);
+      transition: border-color var(--dur-base) ease;
+    }
+    .merch-item:hover { border-color: var(--cc-lavender); }
+    .merch-item h3 {
+      font-family: var(--font-serif); font-weight: 500; font-size: 1.35rem;
+      color: var(--cc-bone-bright); margin-bottom: 10px;
+    }
+    .merch-item p { font-size: 1.05rem; color: var(--cc-text-mid); line-height: 1.7; }
+    .merch-soon {
+      display: inline-block; margin-top: 18px;
+      font-family: var(--font-sans); font-size: 10px; font-weight: 500;
+      letter-spacing: var(--tracking-label); text-transform: uppercase;
+      color: var(--cc-sand);
+    }
+
+    /* ---------- CTA ---------- */
+    .cta { text-align: center; padding: 120px 56px; background: var(--cc-night); }
+    .cta .cc-h2 { margin-bottom: 20px; }
+    .cta > p {
+      color: var(--cc-text-mid); max-width: 460px; margin: 0 auto 44px;
+      line-height: 1.85; font-size: 1.1rem;
+    }
+    .email-form {
+      display: flex; max-width: 420px; margin: 0 auto;
+      border: 1px solid var(--cc-rule-lt); border-radius: var(--radius-chip);
+      background: var(--cc-card);
+      transition: border-color var(--dur-base) ease;
+    }
+    .email-form:focus-within { border-color: var(--cc-lavender); }
+    .email-form input {
+      flex: 1; padding: 14px 16px; border: none; background: transparent;
+      font-size: 0.9rem; outline: none; color: var(--cc-bone); font-family: var(--font-sans);
+    }
+    .email-form input::placeholder { color: var(--cc-text-faint); }
+    .email-form button {
+      background: transparent; border: none; border-left: 1px solid var(--cc-rule-lt);
+      color: var(--cc-lavender); padding: 14px 22px;
+      font-size: 10px; font-weight: 500; letter-spacing: var(--tracking-label);
+      text-transform: uppercase; cursor: pointer; font-family: var(--font-sans);
+      transition: color var(--dur-fast) ease;
+    }
+    .email-form button:hover { color: var(--cc-sand); }
+
+    @media (max-width: 900px) {
+      .statement-inner { flex-direction: column; gap: 28px; }
+      .statement-left { flex: none; }
+      .how-steps, .merch-grid { grid-template-columns: 1fr; }
+      .level-row { grid-template-columns: 64px 1fr 80px; }
+      .level-desc { display: none; }
+      .hero { padding: 60px 24px; }
+      .cta { padding: 90px 24px; }
+    }
+      .wl-msg { margin-top: 14px; min-height: 1.4em; font-size: 0.95rem; color: var(--cc-lavender); }
+    .wl-msg.err { color: #f0a5a5; }
+    .wl-age { display: flex; gap: 8px; align-items: flex-start; justify-content: center; margin: 12px auto 0; max-width: 460px; font-size: 0.9rem; color: var(--cc-bone-bright, #e9e4f0); text-align: left; cursor: pointer; }
+    .wl-age input { margin-top: 3px; }
+</style>
+  <link rel="manifest" href="manifest.webmanifest"/>
+  <meta name="theme-color" content="#201E27"/>
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="apple-mobile-web-app-title" content="Canvas Card"/>
+</head>
+<body>
+
+  <nav class="cc-nav">
+    <a class="cc-brand" href="canvascard.html?v=6">
+      <img class="cc-glow-logo" src="canvascard-icon.png" alt="Canvas Card"/>
+    </a>
+    <div class="nav-right">
+      <a href="#waitlist" class="cc-btn cc-btn-primary">Join the Waitlist</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="menuPanel">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-glow-panel"><img src="canvascard-icon.png" alt="Canvas Card — neon canvas"/></div>
+      <h1>Your hours. Your art.<br>Your card.</h1>
+      <p class="hero-desc">Canvas Card turns your art into collectible trading cards. Log your hours, add photos of your progress, and your card earns its level, from Print all the way up to One of One.</p>
+      <div class="hero-buttons">
+        <a href="#waitlist" class="cc-btn cc-btn-primary">Join the Waitlist</a>
+        <a href="#how" class="cc-btn cc-btn-ghost">How It Works</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATEMENT -->
+  <section class="statement cc-section">
+    <div class="statement-inner">
+      <div class="statement-left">
+        <div class="cc-eyebrow">The Concept</div>
+        <h2 class="cc-h2">Art you made.<br><em>Cards you keep.</em></h2>
+      </div>
+      <div class="statement-right">
+        <p>Upload a photo of your painting or drawing. Log your hours, size, medium, and color palette. Canvas Card renders it as a collectible card — your art on the front, your stats and signature on the back. The more hours the work took, the higher its level, and each level upgrades the card's frame. Build the collection. Print it. Keep it.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="cc-section" id="how">
+    <div class="cc-inner">
+      <div class="cc-eyebrow">Process</div>
+      <h2 class="cc-h2">From canvas to <em>collection.</em></h2>
+      <div class="how-steps">
+        <div class="how-step">
+          <div class="how-num">I</div>
+          <h3>Upload</h3>
+          <p>Photograph your artwork in clear light and upload it. The dark gallery makes any piece glow.</p>
+        </div>
+        <div class="how-step">
+          <div class="how-num">II</div>
+          <h3>Document</h3>
+          <p>Record your hours, size, medium, and color palette. Every detail becomes part of the card.</p>
+        </div>
+        <div class="how-step">
+          <div class="how-num">III</div>
+          <h3>Collect</h3>
+          <p>Your card is rendered, leveled, and added to your collection — signed by you, numbered by us.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEVELS -->
+  <section class="levels cc-section" id="rarity">
+    <div class="cc-inner">
+      <div class="cc-eyebrow">The Six Levels</div>
+      <h2 class="cc-h2">Hours become <em>the frame.</em></h2>
+      <p class="cc-lede">Levels are earned by hours alone. The grading scale is tuned to you when you sign up — a short survey of your age and experience means beginners climb faster and seasoned artists earn their frames.</p>
+      <div class="level-list">
+        <div class="level-row">
+          <div class="mini-wrap"><div class="level-dot print"></div></div>
+          <div class="level-name">Print</div>
+          <div class="level-desc">Smooth matte finish — soft and clean. Where every collection begins.</div>
+          <div class="level-range">1–3h</div>
+        </div>
+        <div class="level-row">
+          <div class="mini-wrap"><div class="level-dot original"></div></div>
+          <div class="level-name">Original</div>
+          <div class="level-desc">Shiny gloss finish across the card — bright and polished.</div>
+          <div class="level-range">4–6h</div>
+        </div>
+        <div class="level-row">
+          <div class="mini-wrap"><div class="level-dot exhibit"></div></div>
+          <div class="level-name">Exhibit</div>
+          <div class="level-desc">Holographic foil across the whole card — it flashes rainbow light when you tilt it.</div>
+          <div class="level-range">7–9h</div>
+        </div>
+        <div class="level-row">
+          <div class="mini-wrap"><div class="level-dot collection"></div></div>
+          <div class="level-name">Collection</div>
+          <div class="level-desc">Silver gilded edges — real metallic silver on all four edges of the card.</div>
+          <div class="level-range">10–15h</div>
+        </div>
+        <div class="level-row museum">
+          <div class="mini-wrap"><div class="level-dot museum"></div></div>
+          <div class="level-name">Museum Piece</div>
+          <div class="level-desc">Gold gilded edges — real metallic gold on all four edges of the card.</div>
+          <div class="level-range">16h+</div>
+        </div>
+        <div class="level-row oneofone">
+          <div class="mini-wrap"><div class="level-dot oneofone"></div></div>
+          <div class="level-name">One of One</div>
+          <div class="level-desc">The chase card. A full silver card, front and back. Your art prints right on the silver, so the colors stay bright with a metallic shine. Thickest stock, 1/1 seal.</div>
+          <div class="level-range">30h+</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MERCH -->
+  <section class="cc-section" id="merch">
+    <div class="cc-inner">
+      <div class="cc-eyebrow">Accessories</div>
+      <h2 class="cc-h2">The collection, <em>made physical.</em></h2>
+      <p class="cc-lede">Archival pieces designed to keep your cards the way the gallery keeps its art — in the dark, and in perfect condition.</p>
+      <div class="merch-grid">
+        <div class="merch-item">
+          <h3>Card Binder</h3>
+          <p>Linen-bound archival binder. Acid-free sleeves. Holds a full collection.</p>
+          <div class="merch-soon">Coming Soon</div>
+        </div>
+        <div class="merch-item">
+          <h3>Artist Case</h3>
+          <p>Canvas pencil case with waxed finish. For the working artist on the move.</p>
+          <div class="merch-soon">Coming Soon</div>
+        </div>
+        <div class="merch-item">
+          <h3>Card Sleeves</h3>
+          <p>Individual archival sleeves with UV protection. For your rarest works.</p>
+          <div class="merch-soon">Coming Soon</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA / WAITLIST -->
+  <section class="cta" id="waitlist">
+    <div class="cc-eyebrow">Join Early</div>
+    <h2 class="cc-h2">The rarest cards<br><em>take the most hours.</em></h2>
+    <p>Every level is earned by real time spent on real art. Join the waitlist to be first to know when printed cards open, and <strong style="color:#cdbcf5">your first printed card is free.</strong></p>
+    <form class="email-form" id="wlHomeForm" novalidate>
+      <input type="email" id="wlHomeEmail" placeholder="your@email.com" autocomplete="email" required aria-label="Your email" />
+      <button type="submit" id="wlHomeBtn">Notify Me</button>
+    </form>
+    <label class="wl-age"><input type="checkbox" id="wlHomeAge"/> <span>I&rsquo;m 13 or older, or I&rsquo;m a parent signing up for my child.</span></label>
+    <p class="wl-msg" id="wlHomeMsg" role="status" aria-live="polite"></p>
+  </section>
+
+  <footer class="cc-footer">
+    <div class="f-mark"><img src="cc-design/assets/canvas-card-mark.svg" alt=""/></div>
+    <div class="f-word">Canvas Card</div>
+    <p>Every hour counts · © 2026 Canvas Card</p>
+  </footer>
+
+  <div class="menu-overlay" id="menuOverlay"></div>
+  <aside class="menu-panel" id="menuPanel" aria-hidden="true">
+    <div class="menu-label">Menu</div>
+    <ul>
+      <li><a href="canvascard.html?v=6">Home</a></li>
+      <li><a href="how-it-works.html?v=6">How It Works</a></li>
+      <li><a href="packages.html?v=6">Packages</a></li>
+      <li><a href="levels.html?v=6">Levels</a></li>
+      <li><a href="merch.html?v=6">Merch</a></li>
+      <li><a href="canvascard-new-project.html?v=12">New Project</a></li>
+      <li><a href="canvascard-indigo.html?v=7">Talk to Indigo</a></li>
+    </ul>
+    <a href="#waitlist" class="menu-waitlist">Join the Waitlist</a>
+  </aside>
+  <script>
+    (function () {
+      var toggle = document.getElementById('menuToggle');
+      var panel = document.getElementById('menuPanel');
+      var overlay = document.getElementById('menuOverlay');
+      function setMenu(open) {
+        toggle.classList.toggle('open', open);
+        panel.classList.toggle('open', open);
+        overlay.classList.toggle('open', open);
+        toggle.setAttribute('aria-expanded', open);
+        toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        panel.setAttribute('aria-hidden', !open);
+      }
+      toggle.addEventListener('click', function () { setMenu(!panel.classList.contains('open')); });
+      overlay.addEventListener('click', function () { setMenu(false); });
+      panel.addEventListener('click', function (e) { if (e.target.tagName === 'A') setMenu(false); });
+      if (location.hash === '#menu') setMenu(true);
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+    })();
+  </script>
+<script src="cc-design/cc-waitlist.js?v=1"></script>
+<script>
+  (function () {
+    var f = document.getElementById('wlHomeForm'); if (!f) return;
+    var msg = document.getElementById('wlHomeMsg'), btn = document.getElementById('wlHomeBtn');
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var email = document.getElementById('wlHomeEmail').value.trim();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) { msg.className = 'wl-msg err'; msg.textContent = 'Please enter a valid email.'; return; }
+      if (!document.getElementById('wlHomeAge').checked) { msg.className = 'wl-msg err'; msg.textContent = 'Please check the box: kids under 13 need a parent to sign up.'; return; }
+      btn.disabled = true; msg.className = 'wl-msg'; msg.textContent = 'Adding you\u2026';
+      CCWaitlist.join({ email: email, source: 'home', ageOk: true }).then(function (r) {
+        btn.disabled = false;
+        if (r && r.ok) { msg.className = 'wl-msg'; msg.textContent = r.already ? 'You\u2019re already on the list, and your first card is free! We\u2019ll be in touch. \u2726' : 'You\u2019re on the list! Your first printed card will be free. We\u2019ll email you when ordering opens. \u2726'; f.reset(); }
+        else { msg.className = 'wl-msg err'; msg.textContent = (r && r.error) || 'Something went wrong \u2014 please try again.'; }
+      });
+    });
+  })();
+</script>
+<script src="cc-design/auth-nav.js?v=10"></script>
+</body>
+</html>

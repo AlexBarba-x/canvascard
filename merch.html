@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <title>Merch — Canvas Card</title>
+  <meta name="description" content="Card sleeves, magnetic display cases and more Canvas Card merch to protect and show off your art cards." />
+  <link rel="canonical" href="https://canvascard.ai/merch.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Canvas Card" />
+  <meta property="og:title" content="Merch — Canvas Card" />
+  <meta property="og:description" content="Card sleeves, magnetic display cases and more Canvas Card merch to protect and show off your art cards." />
+  <meta property="og:url" content="https://canvascard.ai/merch.html" />
+  <meta property="og:image" content="https://canvascard.ai/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Canvas Card — your art turned into collectible trading cards" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Merch — Canvas Card" />
+  <meta name="twitter:description" content="Card sleeves, magnetic display cases and more Canvas Card merch to protect and show off your art cards." />
+  <meta name="twitter:image" content="https://canvascard.ai/og-image.jpg" />
+  <link rel="icon" type="image/png" href="canvascard-icon.png"/>
+  <link rel="stylesheet" href="cc-design/cc.css?v=13"/>
+  <style>
+    /* ---------- PAGE HERO ---------- */
+    .page-hero {
+      text-align: center; padding: 110px 40px 90px;
+      background: var(--cc-night);
+      border-bottom: 1px solid var(--cc-rule);
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .page-hero h1 {
+      font-family: var(--font-serif); font-weight: 400; font-style: italic;
+      font-size: clamp(2.6rem, 6vw, 4.2rem); line-height: 1.12;
+      color: var(--cc-bone-bright); margin-bottom: 22px;
+    }
+    .page-hero p {
+      font-family: var(--font-sans); font-size: 1.05rem; color: #FFFFFF;
+      max-width: 520px; line-height: 1.8;
+    }
+
+    /* ---------- PRODUCT LIST ---------- */
+    .merch-list { display: flex; flex-direction: column; gap: 0; }
+    .product {
+      display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 56px; align-items: center;
+      padding: 72px 0; border-bottom: 1px solid var(--cc-rule);
+    }
+    .product:last-child { border-bottom: none; }
+    .product-photo {
+      border-radius: 12px; overflow: hidden;
+      box-shadow: 0 18px 50px rgba(0,0,0,0.55), 0 0 40px rgba(178,102,255,0.08);
+      border: 1px solid var(--cc-rule);
+    }
+    .product-photo img { display: block; width: 100%; height: auto; }
+    .product-info .cc-eyebrow { margin-bottom: 14px; }
+    .product-info h2 {
+      font-family: var(--font-serif); font-weight: 400; font-style: italic;
+      font-size: clamp(1.9rem, 3.4vw, 2.7rem); line-height: 1.15;
+      color: var(--cc-bone-bright); margin-bottom: 16px;
+    }
+    .product-price {
+      font-family: var(--font-serif); font-size: 1.5rem; font-weight: 500;
+      color: var(--cc-neon); margin-bottom: 18px;
+    }
+    .product-info p {
+      font-size: 1.05rem; color: #FFFFFF; line-height: 1.85; margin-bottom: 14px;
+    }
+    .product-info ul { list-style: none; margin: 6px 0 22px; padding: 0; }
+    .product-info ul li {
+      font-size: 1rem; color: #FFFFFF; line-height: 1.7;
+      padding: 4px 0 4px 20px; position: relative;
+    }
+    .product-info ul li::before {
+      content: '·'; position: absolute; left: 4px;
+      font-family: var(--font-serif); font-size: 1.3rem; color: var(--cc-neon);
+    }
+    .product-soon {
+      display: inline-block;
+      font-family: var(--font-sans); font-size: 10px; font-weight: 600;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--cc-lavender); border: 1px solid rgba(178,102,255,0.4);
+      border-radius: 3px; padding: 8px 14px;
+    }
+    .colorways { display: flex; gap: 10px; align-items: center; margin-bottom: 22px; }
+    .colorways .cw { width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--cc-rule); }
+    .cw.black { background: #17161A; }
+    .cw.cream { background: #EFEAE0; }
+    .colorways span { font-size: 0.85rem; color: var(--cc-text-mid); letter-spacing: 0.06em; }
+
+    /* ---------- BUNDLE ---------- */
+    .bundle {
+      margin-top: 20px; text-align: center;
+      border: 1px solid rgba(178,102,255,0.35); border-radius: 14px;
+      padding: 60px 40px;
+      box-shadow: 0 0 40px rgba(178,102,255,0.12);
+      background: var(--cc-night);
+    }
+    .bundle h2 {
+      font-family: var(--font-serif); font-style: italic; font-weight: 400;
+      font-size: clamp(1.8rem, 3vw, 2.4rem); color: var(--cc-bone-bright);
+      margin-bottom: 12px;
+    }
+    .bundle .b-price {
+      font-family: var(--font-serif); font-size: 2rem; color: var(--cc-neon); margin-bottom: 10px;
+    }
+    .bundle .b-save {
+      font-family: var(--font-sans); font-size: 10px; font-weight: 600;
+      letter-spacing: 0.22em; text-transform: uppercase; color: var(--cc-sand);
+      margin-bottom: 18px;
+    }
+    .bundle p { font-size: 1.02rem; color: #FFFFFF; line-height: 1.8; max-width: 480px; margin: 0 auto 26px; }
+
+    @media (max-width: 820px) {
+      .product { grid-template-columns: 1fr; gap: 28px; padding: 52px 0; }
+      .page-hero { padding: 90px 24px 70px; }
+    }
+      .patch-photo { display: flex; align-items: center; justify-content: center; gap: 2%; background: radial-gradient(circle at 50% 40%, #2b2736, #1a1822); padding: 6%; }
+    .patch-photo img { width: 31%; height: auto; object-fit: contain; transform: scale(1.6); }
+    .patch-pick { margin-top: 18px; padding: 18px; border-radius: 14px; border: 1px solid var(--cc-rule); background: rgba(255,255,255,0.03); }
+    .pp-title { font-weight: 600; margin-bottom: 10px; color: var(--cc-bone-bright, #fdfcf9); }
+    .pp-row { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.07); }
+    .pp-row img { width: 46px; height: 46px; object-fit: contain; }
+    .pp-row span { flex: 1; }
+    .pp-q { display: flex; align-items: center; gap: 10px; }
+    .pp-q button { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--cc-rule-lt, rgba(255,255,255,0.25)); background: transparent; color: inherit; font-size: 1.1rem; cursor: pointer; }
+    .pp-q b { min-width: 18px; text-align: center; }
+    #patchAdd { margin-top: 14px; }
+    #patchAdd:disabled { opacity: 0.45; cursor: default; }
+    .pp-msg { margin-top: 10px; font-size: 0.95rem; color: #7fc8a0; }
+    .pp-msg a { color: var(--cc-lavender); }
+    .slv-buy { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 18px; }
+</style>
+  <link rel="manifest" href="manifest.webmanifest"/>
+  <meta name="theme-color" content="#201E27"/>
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="apple-mobile-web-app-title" content="Canvas Card"/>
+</head>
+<body>
+
+  <nav class="cc-nav">
+    <a class="cc-brand" href="canvascard.html?v=6">
+      <img class="cc-glow-logo" src="canvascard-icon.png" alt="Canvas Card"/>
+    </a>
+    <div class="nav-right">
+      <a href="canvascard.html?v=6#waitlist" class="cc-btn cc-btn-primary">Join the Waitlist</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="menuPanel">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <header class="page-hero">
+    <div class="cc-eyebrow">Merch</div>
+    <h1>The collection, <em>made physical.</em></h1>
+    <p>Archival pieces designed to keep your cards the way a gallery keeps its art — protected, displayed, and built to last.</p>
+  </header>
+
+  <!-- PRODUCTS -->
+  <main class="cc-section">
+    <div class="cc-inner">
+      <div class="merch-list">
+
+        <!-- BINDER -->
+        <div class="product">
+          <div class="product-photo"><img src="merch-binders.jpg" alt="Canvas Card ringless binders in Gallery Black and Bone"/></div>
+          <div class="product-info">
+            <div class="cc-eyebrow">The Flagship</div>
+            <h2>Card Binder</h2>
+            <div class="product-price">$47.99</div>
+            <div class="colorways"><div class="cw black"></div><div class="cw cream"></div><span>Gallery Black · Bone</span></div>
+            <p>A ringless, hardware-free collector's binder wrapped in linen. Pages are sewn directly into the spine — no rings to dent your cards, nothing but your work lying perfectly flat.</p>
+            <ul>
+              <li>Ringless sewn spine — cards lie flat, no dents</li>
+              <li>Crystal-clear pages, transparent front and back</li>
+              <li>See both sides of every card without removing it</li>
+              <li>Debossed easel mark on the cover</li>
+            </ul>
+            <div class="product-soon">Coming Soon</div>
+          </div>
+        </div>
+
+        <!-- BINDER INTERIOR -->
+        <div class="product">
+          <div class="product-photo"><img src="merch-binder-inside.jpg" alt="Inside the Canvas Card binder — clear double-sided pages"/></div>
+          <div class="product-info">
+            <div class="cc-eyebrow">Inside the Binder</div>
+            <h2>Clear, front <em>and</em> back.</h2>
+            <p>Your cards carry your art on the front and your hours, stats, and signature on the back. Every pocket is fully transparent on both sides — flip the page and read the story of the work without ever touching the card.</p>
+          </div>
+        </div>
+
+        <!-- ARTIST CASE -->
+        <div class="product">
+          <div class="product-photo"><img src="merch-case.jpg" alt="Canvas Card waxed canvas artist case"/></div>
+          <div class="product-info">
+            <div class="cc-eyebrow">For the Working Artist</div>
+            <h2>Artist Case</h2>
+            <div class="product-price">$33.99</div>
+            <p>Waxed canvas in deep charcoal with a cream zipper and the easel stitched in neon thread. Built for the artist who's always mid-project — brushes, pencils, and everything in between.</p>
+            <ul>
+              <li>Waxed canvas — water-resistant, ages beautifully</li>
+              <li>Embroidered glowing easel mark</li>
+              <li>Fits brushes, pencils, and small tools</li>
+            </ul>
+            <div class="product-soon">Coming Soon</div>
+          </div>
+        </div>
+
+        <!-- SLEEVES -->
+        <div class="product">
+          <div class="product-photo"><img src="merch-sleeves.jpg" alt="Canvas Card archival card sleeves"/></div>
+          <div class="product-info">
+            <div class="cc-eyebrow">Protection First</div>
+            <h2>Card Sleeves</h2>
+            <div class="product-price">$14.99 <span style="font-size:0.9rem; color: var(--cc-text-mid);">/ pack of 50</span></div>
+            <p>Crystal-clear archival sleeves sized for your cards — and they ship in the same box as your card order. For the pieces that matter most, especially that One of One.</p>
+            <ul>
+              <li>Archival-grade, acid-free — never yellows</li>
+              <li>Crystal clear on both sides — see front and back</li>
+              <li>Ships together with your card orders</li>
+            </ul>
+            <div class="slv-buy" id="slvBuy">
+              <div class="pp-q"><button type="button" id="slvMinus" aria-label="Fewer packs">&minus;</button><b id="slvN">1</b><button type="button" id="slvPlus" aria-label="More packs">+</button></div>
+              <button class="cc-btn cc-btn-primary" type="button" id="slvAdd">Add to Cart · $14.99</button>
+            </div>
+            <div class="pp-msg" id="slvMsg"></div>
+          </div>
+        </div>
+
+        <!-- DISPLAY CASE -->
+        <div class="product" id="display-case">
+          <div class="product-photo"><img src="merch-display-case.jpg?v=2" alt="A Canvas Card in a clear magnetic display case"/></div>
+          <div class="product-info">
+            <div class="cc-eyebrow">Show It Off</div>
+            <h2>Magnetic Display Case</h2>
+            <div class="product-price">$4.99</div>
+            <p>A crystal-clear case that holds one card like a tiny museum frame. Drop your card in and the magnetic edges snap shut. Stand it on a shelf or desk, or keep your best cards safe.</p>
+            <ul>
+              <li>Thick, crystal-clear case with hidden magnets</li>
+              <li>UV protection, so colors don’t fade</li>
+              <li>Protects from bends, scratches, dust, and fingerprints</li>
+              <li><b>Free with every One of One card</b></li>
+            </ul>
+            <div class="slv-buy">
+              <div class="pp-q"><button type="button" id="caseMinus" aria-label="Fewer cases">&minus;</button><b id="caseN">1</b><button type="button" id="casePlus" aria-label="More cases">+</button></div>
+              <button class="cc-btn cc-btn-primary" type="button" id="caseAdd">Add to Cart · $4.99</button>
+            </div>
+            <div class="pp-msg" id="caseMsg"></div>
+          </div>
+        </div>
+
+        <!-- PATCHES -->
+        <div class="product" id="patches">
+          <div class="product-photo patch-photo">
+            <img src="cc-design/merch/patch-logo.png" alt="Canvas Card logo embroidered patch"/>
+            <img src="cc-design/merch/patch-indigo.png" alt="Indigo's Seal embroidered patch"/>
+            <img src="cc-design/merch/patch-oneofone.png" alt="One of One seal embroidered patch"/>
+          </div>
+          <div class="product-info">
+            <div class="cc-eyebrow">Embroidered</div>
+            <h2>Patches</h2>
+            <div class="product-price">$6.99 <span style="font-size:0.9rem; color: var(--cc-text-mid);">each</span></div>
+            <p>The same marks that live on your cards, stitched in thread. Iron or sew them onto a bag, a jacket, or your binder.</p>
+            <ul>
+              <li><b>Canvas Card logo</b> — the glowing easel</li>
+              <li><b>Indigo's Seal</b> — the same seal Indigo puts on your cards</li>
+              <li><b>One of One</b> — the silver 1/1 seal</li>
+            </ul>
+            <div class="product-soon">Coming Soon</div>
+            <button class="cc-btn cc-btn-primary" type="button" id="patchOpen" style="display:none">Add to Cart</button><!-- patches: COMING SOON (remove hidden + the Coming Soon line to open) -->
+            <div class="patch-pick" id="patchPick" hidden>
+              <div class="pp-title">Which patches do you want?</div>
+              <div class="pp-row" data-k="logo"><img src="cc-design/merch/patch-logo.png" alt=""/><span>Canvas Card logo</span><div class="pp-q"><button type="button" data-d="-1" aria-label="Fewer">&minus;</button><b>0</b><button type="button" data-d="1" aria-label="More">+</button></div></div>
+              <div class="pp-row" data-k="indigo"><img src="cc-design/merch/patch-indigo.png" alt=""/><span>Indigo's Seal</span><div class="pp-q"><button type="button" data-d="-1" aria-label="Fewer">&minus;</button><b>0</b><button type="button" data-d="1" aria-label="More">+</button></div></div>
+              <div class="pp-row" data-k="oneofone"><img src="cc-design/merch/patch-oneofone.png" alt=""/><span>One of One</span><div class="pp-q"><button type="button" data-d="-1" aria-label="Fewer">&minus;</button><b>0</b><button type="button" data-d="1" aria-label="More">+</button></div></div>
+              <button class="cc-btn cc-btn-primary" type="button" id="patchAdd" disabled>Add 0 to Cart</button>
+              <div class="pp-msg" id="patchMsg"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- BUNDLE -->
+      <div class="bundle">
+        <div class="cc-eyebrow">The Full Set</div>
+        <h2>The Collector Set</h2>
+        <div class="b-price">$78.99</div>
+        <div class="b-save">Save $17.98</div>
+        <p>The binder in your choice of colorway, the artist case, and a 50-pack of sleeves. Everything your collection needs, in one box.</p>
+        <div class="product-soon">Coming Soon</div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="cc-footer">
+    <div class="f-mark"><img src="cc-design/assets/canvas-card-mark.svg" alt=""/></div>
+    <div class="f-word">Canvas Card</div>
+    <p>Every hour counts · © 2026 Canvas Card</p>
+  </footer>
+
+  <div class="menu-overlay" id="menuOverlay"></div>
+  <aside class="menu-panel" id="menuPanel" aria-hidden="true">
+    <div class="menu-label">Menu</div>
+    <ul>
+      <li><a href="canvascard.html?v=6">Home</a></li>
+      <li><a href="how-it-works.html?v=6">How It Works</a></li>
+      <li><a href="packages.html?v=6">Packages</a></li>
+      <li><a href="levels.html?v=6">Levels</a></li>
+      <li><a href="merch.html?v=6">Merch</a></li>
+      <li><a href="canvascard-new-project.html?v=12">New Project</a></li>
+      <li><a href="canvascard-indigo.html?v=7">Talk to Indigo</a></li>
+    </ul>
+    <a href="canvascard.html?v=6#waitlist" class="menu-waitlist">Join the Waitlist</a>
+  </aside>
+  <script>
+    (function () {
+      var toggle = document.getElementById('menuToggle');
+      var panel = document.getElementById('menuPanel');
+      var overlay = document.getElementById('menuOverlay');
+      function setMenu(open) {
+        toggle.classList.toggle('open', open);
+        panel.classList.toggle('open', open);
+        overlay.classList.toggle('open', open);
+        toggle.setAttribute('aria-expanded', open);
+        toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        panel.setAttribute('aria-hidden', !open);
+      }
+      toggle.addEventListener('click', function () { setMenu(!panel.classList.contains('open')); });
+      overlay.addEventListener('click', function () { setMenu(false); });
+      panel.addEventListener('click', function (e) { if (e.target.tagName === 'A') setMenu(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+    })();
+  </script>
+<script>
+  (function () {
+    var PRICE = 4.99, n = 1;
+    var nEl = document.getElementById('caseN'), add = document.getElementById('caseAdd'), msg = document.getElementById('caseMsg');
+    function draw() { nEl.textContent = n; add.textContent = 'Add to Cart \u00b7 $' + (n * PRICE).toFixed(2); }
+    document.getElementById('caseMinus').addEventListener('click', function () { n = Math.max(1, n - 1); msg.textContent = ''; draw(); });
+    document.getElementById('casePlus').addEventListener('click', function () { n = Math.min(20, n + 1); msg.textContent = ''; draw(); });
+    add.addEventListener('click', function () {
+      var cur = parseInt(localStorage.getItem('cc_cases') || '0', 10) || 0;
+      localStorage.setItem('cc_cases', String(Math.min(20, cur + n)));
+      msg.innerHTML = 'Added ' + n + ' display case' + (n === 1 ? '' : 's') + ' to your cart. <a href="cart.html">View cart \u2192</a>';
+      n = 1; draw();
+    });
+    draw();
+  })();
+</script>
+<script>
+  (function () {
+    var PRICE = 14.99, n = 1;
+    var nEl = document.getElementById('slvN'), add = document.getElementById('slvAdd'), msg = document.getElementById('slvMsg');
+    function draw() { nEl.textContent = n; add.textContent = 'Add to Cart \u00b7 $' + (n * PRICE).toFixed(2); }
+    document.getElementById('slvMinus').addEventListener('click', function () { n = Math.max(1, n - 1); msg.textContent = ''; draw(); });
+    document.getElementById('slvPlus').addEventListener('click', function () { n = Math.min(20, n + 1); msg.textContent = ''; draw(); });
+    add.addEventListener('click', function () {
+      var cur = parseInt(localStorage.getItem('cc_sleeves') || '0', 10) || 0;
+      localStorage.setItem('cc_sleeves', String(Math.min(20, cur + n)));
+      msg.innerHTML = 'Added ' + n + ' pack' + (n === 1 ? '' : 's') + ' of sleeves to your cart. <a href="cart.html">View cart \u2192</a>';
+      n = 1; draw();
+    });
+    draw();
+  })();
+</script>
+<script>
+  (function () {
+    var PRICE = 6.99, KEY = 'cc_patches';
+    var pick = { logo: 0, indigo: 0, oneofone: 0 };
+    var box = document.getElementById('patchPick'), addBtn = document.getElementById('patchAdd'), msg = document.getElementById('patchMsg');
+    document.getElementById('patchOpen').addEventListener('click', function () { box.hidden = !box.hidden; });
+    function total() { return pick.logo + pick.indigo + pick.oneofone; }
+    function draw() {
+      Array.prototype.forEach.call(box.querySelectorAll('.pp-row'), function (r) { r.querySelector('b').textContent = pick[r.getAttribute('data-k')]; });
+      var n = total(); addBtn.disabled = !n;
+      addBtn.textContent = n ? 'Add ' + n + ' to Cart \u00b7 $' + (n * PRICE).toFixed(2) : 'Pick at least one';
+    }
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-d]'); if (!b) return;
+      var k = b.closest('.pp-row').getAttribute('data-k');
+      pick[k] = Math.max(0, Math.min(20, pick[k] + parseInt(b.getAttribute('data-d'), 10)));
+      msg.textContent = ''; draw();
+    });
+    addBtn.addEventListener('click', function () {
+      var cur = {}; try { cur = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+      Object.keys(pick).forEach(function (k) { cur[k] = Math.min(20, (parseInt(cur[k], 10) || 0) + pick[k]); });
+      localStorage.setItem(KEY, JSON.stringify(cur));
+      var n = total(); pick = { logo: 0, indigo: 0, oneofone: 0 }; draw();
+      msg.innerHTML = 'Added ' + n + ' patch' + (n === 1 ? '' : 'es') + ' to your cart. <a href="cart.html">View cart \u2192</a>';
+    });
+    draw();
+  })();
+</script>
+<script src="cc-design/auth-nav.js?v=10"></script>
+</body>
+</html>

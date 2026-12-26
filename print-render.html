@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>print render</title>
+<link rel="stylesheet" href="cc-design/cc.css?v=13"/>
+<link rel="stylesheet" href="cc-design/cc-card.css?v=23"/>
+<style>
+  /* Full-bleed print canvas: 816x1116 total, trim 750x1050 at (33,33). */
+  html, body { margin:0; padding:0; overflow:hidden; width:816px; height:1116px; }
+  * { animation:none !important; transition:none !important; }
+  .tc-frame { box-shadow:none !important; }
+  /* v4: the printer makes the real finish (holo/silver foil, gilded edges, gloss),
+     so print files carry NO simulated effects: white face, no edge frame, no sheen overlays.
+     On MPC foil fronts, unprinted white = bright foil. */
+  .tc-frame { padding:0 !important; background:none !important; }
+  .tc-body { border-radius:0 !important; }
+  .tc-body.front.matted { background:#fff !important; }
+  .tc-body.front.matted::before { display:none !important; }
+  .tc-overlay { display:none !important; }
+  .tc-body.back { background:#fff !important; }
+  .tc-body.back::after { display:none !important; }
+  body { background:#fff !important; }
+  #stage { position:absolute; left:33px; top:33px; transform-origin:0 0; }
+  body.bg-print, body.bg-original { background:#fff; }
+  body.bg-original { background:linear-gradient(to bottom right, rgba(240,236,246,0.75), rgba(216,224,236,0.55) 45%, rgba(240,230,224,0.7)) #fff; }
+  body.bg-exhibit { background:linear-gradient(to bottom right, #C4C8D4, #EEF0F6 45%, #C4C8D4 75%, #E4E7EF); }
+  body.bg-collection, body.bg-oneofone { background:linear-gradient(to bottom right, #E8EAF0, #9CA0AE 45%, #DDE0E8 70%, #8E92A0); }
+  body.bg-museum { background:linear-gradient(to bottom right, #E8C766, #B98A2B 60%, #E3C05C); }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script src="cc-design/cc-cards.js?v=37"></script>
+<script>
+// Server-side print renderer. Loaded by headless Chrome with
+// ?order=<dir-name>&side=front|back. Fetches the saved project JSON,
+// renders the real digital card scaled to fill the 750x1050 trim box,
+// then sets document.title to RENDER DONE once fonts + artwork are ready.
+(function () {
+  var q = new URLSearchParams(location.search);
+  var order = q.get('order') || '';
+  var side = q.get('side') || 'front';
+  var KEY = { 'tf-print':'print','tf-original':'original','tf-exhibit':'exhibit',
+              'tf-collection':'collection','tf-museum':'museum','tf-oneofone':'oneofone' };
+  var PAD = { 'tf-print':0,'tf-original':0,'tf-exhibit':0,'tf-collection':0,'tf-museum':0,'tf-oneofone':0 };
+  fetch('api/print-order/' + encodeURIComponent(order) + '/project.json')
+    .then(function (r) { if (!r.ok) throw new Error('project fetch ' + r.status); return r.json(); })
+    .then(function (p) {
+      var lvl = CC.levelForHours(CC.totalHours(p));
+      document.body.className = 'bg-' + (KEY[lvl.cls] || 'print');
+      var fh = 280 + 2 * (PAD[lvl.cls] || 0);
+      var stage = document.getElementById('stage');
+      stage.style.transform = 'scale(' + (750/200) + ',' + (1050/fh) + ')';
+      stage.innerHTML = CC.cardHTML(p, side);
+      var imgs = Array.prototype.slice.call(stage.querySelectorAll('img'));
+      return Promise.all([document.fonts.ready].concat(imgs.map(function (im) {
+        return im.decode ? im.decode().catch(function () {}) : Promise.resolve();
+      })));
+    })
+    .then(function () {
+      return new Promise(function (res) { requestAnimationFrame(function () { requestAnimationFrame(res); }); });
+    })
+    .then(function () { document.title = 'RENDER DONE'; })
+    .catch(function (e) {
+      document.title = 'RENDER FAIL';
+      document.body.textContent = String(e);
+    });
+})();
+</script>
+</body>
+</html>

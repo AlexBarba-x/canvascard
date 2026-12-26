@@ -1,0 +1,147 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none';"><title>Card finishes on a blank card</title><style>:root{color-scheme:light dark;
+--surface:#faf9f7;--card:#ffffff;--elevated:#ffffff;
+--text:#403c35;--text-strong:#211e1a;--muted:#6e6960;
+--border:#e8e4dc;--border-strong:#d6d0c5;
+--accent:#bd4531;--accent-fill:#bd4531;--accent-fg:#ffffff;
+--ok:#15803d;--warn:#b45309;--danger:#dc2626;--info:#2563eb;
+--radius:10px;
+--radius-full:9999px;--scrollbar-size:12px;--scrollbar-thumb-inset:3px;
+--scrollbar-thumb:color-mix(in srgb,var(--muted) 32%,transparent);
+--scrollbar-thumb-hover:color-mix(in srgb,var(--muted) 64%,transparent);
+--font-body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+--font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+--accent-subtle:color-mix(in srgb,var(--accent) 10%,transparent);
+--ok-subtle:color-mix(in srgb,var(--ok) 10%,transparent);
+--warn-subtle:color-mix(in srgb,var(--warn) 12%,transparent);
+--danger-subtle:color-mix(in srgb,var(--danger) 10%,transparent);
+--info-subtle:color-mix(in srgb,var(--info) 10%,transparent)}
+@media (prefers-color-scheme:dark){:root{
+--surface:#0e1015;--card:#161920;--elevated:#191c24;
+--text:#d4d4d8;--text-strong:#f4f4f5;--muted:#8b8b94;
+--border:#1e2028;--border-strong:#2e3040;
+--accent:#ff5c5c;--accent-fill:#d13c3c;--accent-fg:#ffffff;
+--ok:#22c55e;--warn:#f59e0b;--danger:#ef4444;--info:#3b82f6}}
+*{box-sizing:border-box}@supports not selector(::-webkit-scrollbar-thumb){*{scrollbar-color:var(--scrollbar-thumb) transparent;scrollbar-width:thin}}html,body{margin:0}::-webkit-scrollbar{width:var(--scrollbar-size);height:var(--scrollbar-size);background:var(--surface)}::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:transparent}::-webkit-scrollbar-button{display:none}::-webkit-scrollbar-thumb{background:var(--scrollbar-thumb);background-clip:content-box;border:var(--scrollbar-thumb-inset) solid transparent;border-radius:var(--radius-full)}::-webkit-scrollbar-thumb:hover{background:var(--scrollbar-thumb-hover);background-clip:content-box}.openclaw-chat-host,.openclaw-chat-host body{scrollbar-width:none}.openclaw-chat-host::-webkit-scrollbar,.openclaw-chat-host body::-webkit-scrollbar{display:none}
+body{font:14px/1.5 var(--font-body);color:var(--text)}
+h1,h2,h3{margin:0 0 8px;color:var(--text-strong);font-weight:600}
+h1{font-size:18px}h2{font-size:16px}h3{font-size:14px}
+p{margin:0 0 8px}
+a{color:var(--accent)}
+button{font:13px var(--font-body);color:var(--text);background:var(--card);border:1px solid var(--border-strong);border-radius:var(--radius);padding:6px 14px;cursor:pointer}
+button:hover{border-color:var(--muted)}
+button.primary{background:var(--accent-fill);color:var(--accent-fg);border-color:transparent}
+input,select,textarea{font:13px var(--font-body);color:var(--text);background:var(--elevated);border:1px solid var(--border-strong);border-radius:var(--radius);padding:6px 10px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th{text-align:left;font-weight:500;color:var(--muted);font-size:12px;padding:4px 8px}
+td{padding:6px 8px;border-top:1px solid var(--border)}
+code,pre{font-family:var(--font-mono);font-size:12px;background:var(--card);border-radius:4px}
+code{padding:1px 5px}pre{padding:10px;overflow-x:auto}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px}
+.badge{display:inline-block;font-size:12px;padding:2px 10px;border-radius:999px;background:var(--accent-subtle);color:var(--accent)}
+.badge.ok{background:var(--ok-subtle);color:var(--ok)}
+.badge.warn{background:var(--warn-subtle);color:var(--warn)}
+.badge.danger{background:var(--danger-subtle);color:var(--danger)}
+.badge.info{background:var(--info-subtle);color:var(--info)}
+.metric{font-size:24px;font-weight:600;color:var(--text-strong)}
+.muted{color:var(--muted)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.svg-widget{display:grid;place-items:center}.svg-widget>svg{max-width:100%}</style></head><body><script>(()=>{if(!window.parent||window.parent===window||Object.prototype.hasOwnProperty.call(window,"openclaw"))return;const parent=window.parent;const post=parent.postMessage.bind(parent);const P=Promise;const then=P.prototype.then;const ErrorCtor=Error;const stringify=String;const freeze=Object.freeze;const define=Object.defineProperty;const push=Array.prototype.push;const shift=Array.prototype.shift;const listen=window.addEventListener.bind(window);const path=Event.prototype.composedPath;const prevent=Event.prototype.preventDefault;const test=RegExp.prototype.test;const later=setTimeout.bind(window);const cancel=clearTimeout.bind(window);const c=new MessageChannel();const promptPost=c.port1.postMessage.bind(c.port1);const b=new MessageChannel();const bridgePost=b.port1.postMessage.bind(b.port1);const promptWaiting=[];let inlinePromptReady=false;c.port1.addEventListener("message",event=>{if(event.data?.type!=="openclaw:widget-prompt-host-ready"||inlinePromptReady)return;inlinePromptReady=true;while(promptWaiting.length){const entry=shift.call(promptWaiting);if(entry)entry.inline();}});c.port1.start();let act=null;try{const ua=navigator.userActivation;const d=ua&&Object.getOwnPropertyDescriptor(Object.getPrototypeOf(ua),"isActive");if(d&&d.get)act=d.get.bind(ua);}catch{}post({type:"openclaw:widget-prompt-offer"},"*",[c.port2]);post({type:"openclaw:widget-bridge-port-offer"},"*",[b.port2]);let ticket=null;let controlUiBaseUrl=null;let sequence=0;let hostInitExpired=false;const pending=new Map();const waiting=[];const initTimer=later(()=>{hostInitExpired=true;while(waiting.length){const entry=shift.call(waiting);if(entry)entry.reject(new ErrorCtor("widget host capabilities unavailable"));}while(promptWaiting.length){const entry=shift.call(promptWaiting);if(entry)entry.reject(new ErrorCtor("widget prompt host unavailable"));}},5000);b.port1.addEventListener("message",event=>{const data=event.data;if(data?.type==="openclaw:widget-host-init"&&typeof data.ticket==="string"){ticket=data.ticket;const base=data.controlUiBaseUrl;controlUiBaseUrl=typeof base==="string"&&/^https?:\/\//.test(base)?base:null;bridgePost({type:"openclaw:widget-host-init-ack",ticket});cancel(initTimer);while(waiting.length){const entry=shift.call(waiting);if(entry)entry.send();}while(promptWaiting.length){const entry=shift.call(promptWaiting);if(entry)entry.send();}return;}if(data?.type!=="openclaw:widget-bridge-response"||typeof data.id!=="string")return;const entry=pending.get(data.id);if(!entry)return;pending.delete(data.id);if(data.ok===true)entry.resolve(data.result);else entry.reject(new ErrorCtor(typeof data.error==="string"?data.error:"widget host request failed"));});b.port1.start();const request=(method,params)=>new P((resolve,reject)=>{const send=()=>{const id="widget-"+(++sequence);pending.set(id,{resolve,reject});try{bridgePost({type:"openclaw:widget-bridge-request",id,method,params,ticket});}catch(error){pending.delete(id);reject(error);}};if(ticket)send();else if(hostInitExpired)reject(new ErrorCtor("widget host capabilities unavailable"));else push.call(waiting,{send,reject});});const activate=event=>{if(event.isTrusted!==true||!ticket||event.defaultPrevented||event.shiftKey||event.altKey)return;const auxiliary=event.type==="auxclick"&&event.button===1;if(!auxiliary&&!(event.type==="click"&&event.button===0))return;for(let index=0,entries=path.call(event);index<entries.length;index++){const anchor=entries[index];if(anchor?.tagName!=="A")continue;const url=anchor.href;if(!url)continue;if(!auxiliary&&anchor.target!=="_blank")return;if(!test.call(/^https?:\/\//i,url))return;prevent.call(event);then.call(request("host.open",{url}),()=>{},()=>{});return;}};listen("click",activate);listen("auxclick",activate);const sendPrompt=text=>{if(!act||act()!==true)return P.resolve(false);const value=stringify(text);if(ticket)return request("prompt.send",{text:value});return new P((resolve,reject)=>{const send=()=>{const result=request("prompt.send",{text:value});then.call(result,resolve,reject);};const inline=()=>{promptPost({type:"openclaw:widget-prompt",prompt:value});resolve(true);};if(inlinePromptReady)inline();else if(hostInitExpired)reject(new ErrorCtor("widget prompt host unavailable"));else push.call(promptWaiting,{send,inline,reject});});};const host={};define(host,"controlUiBaseUrl",{enumerable:true,get:()=>controlUiBaseUrl});freeze(host);const api=freeze({host,prompt:freeze({send:sendPrompt}),state:freeze({emit:payload=>request("state.emit",{payload})}),data:freeze({read:(bindingId,params)=>request("data.read",{bindingId:stringify(bindingId),params})}),action:freeze({run:(action,params)=>request("action.run",{action:stringify(action),params:params===undefined?{}:params})}),cron:freeze({trigger:jobId=>request("cron.trigger",{jobId:stringify(jobId)})})});define(window,"openclaw",{value:api,writable:false,configurable:false});window.sendPrompt=text=>{void sendPrompt(text);};define(window,"sendPrompt",{value:window.sendPrompt,writable:false,configurable:false});post({type:"openclaw:widget-bridge-ready"},"*");})();</script><script>(()=>{if(!window.parent||window.parent===window)return;const root=document.documentElement;const set=root.style.setProperty.bind(root.style);const rm=root.style.removeProperty.bind(root.style);const keys=["surface","card","elevated","text","text-strong","muted","border","border-strong","accent","accent-fill","accent-fg","ok","warn","danger","info","radius","radius-full","scrollbar-size","scrollbar-thumb-inset","scrollbar-thumb","scrollbar-thumb-hover","font-body","font-mono"];addEventListener("message",event=>{if(event.source!==window.parent)return;const data=event.data;if(!data||data.type!=="openclaw:widget-theme"||typeof data.tokens!=="object"||data.tokens===null)return;for(const key of keys){const raw=data.tokens[key];const value=typeof raw==="string"?raw.trim():"";if(value&&value.length<=256)set("--"+key,value);else rm("--"+key);}if(data.mode==="light"||data.mode==="dark")set("color-scheme",data.mode);});})();</script><script>(()=>{if(!window.parent||window.parent===window)return;addEventListener("message",event=>{if(event.source===window.parent&&event.data?.type==="openclaw:widget-chat-host")document.documentElement.classList.add("openclaw-chat-host");});})();</script><script>(()=>{if(!window.parent||window.parent===window)return;const parent=window.parent;const post=(message,origin)=>parent.postMessage(message,origin);const listen=window.addEventListener.bind(window);const clone=Node.prototype.cloneNode;const query=Element.prototype.querySelectorAll;const queryDocument=document.querySelectorAll.bind(document);const item=NodeList.prototype.item;const remove=Node.prototype.removeChild;const replace=Node.prototype.replaceChild;const getParent=Object.getOwnPropertyDescriptor(Node.prototype,"parentNode")?.get;const names=Element.prototype.getAttributeNames;const getAttr=Element.prototype.getAttribute;const setAttr=Element.prototype.setAttribute;const serializer=new XMLSerializer();const serialize=serializer.serializeToString.bind(serializer);const create=document.createElement.bind(document);const styles=getComputedStyle.bind(window);const getProperty=CSSStyleDeclaration.prototype.getPropertyValue;const getContext=HTMLCanvasElement.prototype.getContext;const toDataURL=HTMLCanvasElement.prototype.toDataURL;const setWidth=Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype,"width")?.set;const setHeight=Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype,"height")?.set;const setFill=Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype,"fillStyle")?.set;const fill=CanvasRenderingContext2D.prototype.fillRect;const draw=CanvasRenderingContext2D.prototype.drawImage;const add=EventTarget.prototype.addEventListener;const ImageCtor=Image;const setSrc=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,"src")?.set;const encode=encodeURIComponent;const P=Promise;const ErrorCtor=Error;const stringify=String;const max=Math.max.bind(Math);const min=Math.min.bind(Math);const ceil=Math.ceil.bind(Math);listen("message",event=>{if(event.source!==parent)return;const data=event.data;if(!data||data.type!=="openclaw:widget-snapshot-request"||typeof data.id!=="string")return;void (async()=>{try{const body=document.body;const width=max(1,body.scrollWidth);const height=max(1,body.scrollHeight);const root=clone.call(document.documentElement,true);const scripts=query.call(root,"script");for(let index=scripts.length-1;index>=0;index--){const script=item.call(scripts,index);if(script&&getParent){const owner=getParent.call(script);if(owner)remove.call(owner,script);}}const liveCanvases=queryDocument("canvas");const clonedCanvases=query.call(root,"canvas");for(let index=0;index<liveCanvases.length;index++){const live=item.call(liveCanvases,index);const cloned=item.call(clonedCanvases,index);if(!live||!cloned||!getParent||!setSrc)continue;const image=create("img");for(const name of names.call(cloned)){const value=getAttr.call(cloned,name);if(value!==null)setAttr.call(image,name,value);}setSrc.call(image,toDataURL.call(live,"image/png"));const owner=getParent.call(cloned);if(owner)replace.call(owner,image,cloned);}const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+width+'" height="'+height+'"><foreignObject width="100%" height="100%">'+serialize(root)+"</foreignObject></svg>";const url="data:image/svg+xml;charset=utf-8,"+encode(svg);const image=new ImageCtor();await new P((resolve,reject)=>{add.call(image,"load",resolve,{once:true});add.call(image,"error",()=>reject(new ErrorCtor("widget snapshot image failed to load")),{once:true});if(!setSrc)throw new ErrorCtor("widget snapshot image source unavailable");setSrc.call(image,url);});const canvas=create("canvas");const scale=min(window.devicePixelRatio||1,2);if(!setWidth||!setHeight)throw new ErrorCtor("widget snapshot canvas dimensions unavailable");const canvasWidth=ceil(width*scale);const canvasHeight=ceil(height*scale);if(canvasWidth>16384||canvasHeight>16384||canvasWidth*canvasHeight>16777216)throw new ErrorCtor("widget snapshot dimensions exceed limit");setWidth.call(canvas,canvasWidth);setHeight.call(canvas,canvasHeight);const context=getContext.call(canvas,"2d");if(!context||!setFill)throw new ErrorCtor("widget snapshot canvas unavailable");setFill.call(context,getProperty.call(styles(document.documentElement),"--surface"));fill.call(context,0,0,canvasWidth,canvasHeight);draw.call(context,image,0,0,canvasWidth,canvasHeight);post({type:"openclaw:widget-snapshot",id:data.id,dataUrl:toDataURL.call(canvas,"image/png"),width,height},"*");}catch(error){post({type:"openclaw:widget-snapshot",id:data.id,error:stringify(error)},"*");}})();});})();</script><style>
+  .wrap{font-family:var(--font-body);color:var(--text);padding:6px 2px 10px}
+  .note{color:var(--muted);font-size:13px;margin:0 0 14px;line-height:1.5}
+  .legend{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px;font-size:12px}
+  .pill{padding:3px 10px;border-radius:999px;font-weight:600}
+  .now{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+  .quote{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+  h3{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:18px 0 10px;font-weight:600}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 16px}
+  .item{display:flex;flex-direction:column;align-items:center;text-align:center}
+  .card{--mx:50%;--my:30%;position:relative;width:132px;aspect-ratio:63/88;border-radius:7px;background:#f7f6f2;overflow:hidden;
+    box-shadow:0 10px 24px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.08);transform:perspective(600px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transition:transform .15s ease-out;cursor:pointer}
+  .card::after{content:'';position:absolute;inset:-30%;pointer-events:none;mix-blend-mode:screen;
+    background:radial-gradient(circle at var(--mx) var(--my),rgba(255,255,255,.55),transparent 38%);opacity:.0;transition:opacity .2s}
+  .card:hover::after,.card.auto::after{opacity:1}
+  .name{margin-top:10px;font-weight:600;font-size:14px}
+  .desc{font-size:12px;color:var(--muted);line-height:1.4;margin-top:3px;max-width:160px}
+  .tag{margin-top:6px;font-size:10.5px}
+  /* --- effects --- */
+  .holo{background:linear-gradient(115deg,#ff9ad5,#ffd36e,#9cff9e,#7fd6ff,#b493ff,#ff9ad5);background-size:300% 300%;background-position:var(--mx) var(--my)}
+  .holo::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.25) 0 2px,transparent 2px 7px)}
+  .dots::before,.shards::before{content:'';position:absolute;inset:0;background:linear-gradient(120deg,#ffb3e0,#fff0a0,#b9ffc4,#a7e6ff,#d4b8ff,#ffb3e0);background-size:300% 300%;background-position:var(--mx) var(--my)}
+  .dots.gold{background:linear-gradient(135deg,#e9cf86,#b48a2e,#f3dd9a,#9c7424)}
+  .dots.silver{background:linear-gradient(135deg,#e6e8ee,#9ea3b0,#f2f3f7,#8e93a2)}
+  .dots::before{-webkit-mask:radial-gradient(circle,#000 1.6px,transparent 2.2px) 0 0/8px 8px;mask:radial-gradient(circle,#000 1.6px,transparent 2.2px) 0 0/8px 8px}
+  .shards.gold{background:linear-gradient(135deg,#e9cf86,#b48a2e,#f3dd9a,#9c7424)}
+  .shards.silver{background:linear-gradient(135deg,#e6e8ee,#9ea3b0,#f2f3f7,#8e93a2)}
+  .shards::before{-webkit-mask:conic-gradient(from 20deg,#000 0 12%,transparent 0 25%,#000 0 31%,transparent 0 47%,#000 0 58%,transparent 0 70%,#000 0 82%,transparent 0) 0 0/26px 30px;mask:conic-gradient(from 20deg,#000 0 12%,transparent 0 25%,#000 0 31%,transparent 0 47%,#000 0 58%,transparent 0 70%,#000 0 82%,transparent 0) 0 0/26px 30px}
+  .fire{background:repeating-conic-gradient(from 0deg at var(--mx) 60%,#ff6a3d 0 6deg,#ffd166 6deg 12deg,#ff3fa4 12deg 18deg,#7ad7ff 18deg 24deg,#ff8a3d 24deg 30deg)}
+  .fire::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 60%,rgba(255,255,255,.35),transparent 60%)}
+  .goldf{background:linear-gradient(125deg,#9c7424 0%,#f3dd9a 22%,#b48a2e 40%,#fff1c2 55%,#a9802a 72%,#e9cf86 100%);background-size:200% 200%;background-position:var(--mx) var(--my)}
+  .silverf{background:linear-gradient(125deg,#8e93a2 0%,#f4f5f8 22%,#a3a8b5 40%,#ffffff 55%,#9298a6 72%,#e3e5ec 100%);background-size:200% 200%;background-position:var(--mx) var(--my)}
+  .gilt{background:#f7f6f2;box-shadow:0 10px 24px rgba(0,0,0,.35),0 0 0 3px #d9b45a,0 0 0 4px #8f6a22}
+  .gilt.s{box-shadow:0 10px 24px rgba(0,0,0,.35),0 0 0 3px #d5d8e0,0 0 0 4px #8a8f9c}
+  .thick{box-shadow:4px 4px 0 #dcdad3,7px 7px 0 #cfccc4,9px 9px 18px rgba(0,0,0,.4)}
+  .linen{background:#f4f1ea repeating-linear-gradient(0deg,rgba(0,0,0,.05) 0 1px,transparent 1px 3px),#f4f1ea}
+  .linen::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 1px,transparent 1px 3px)}
+  .frame::before{content:'';position:absolute;inset:8px;border-radius:3px;border:6px solid transparent;
+    background:linear-gradient(125deg,#9c7424,#f3dd9a,#b48a2e,#fff1c2,#a9802a,#e9cf86) border-box;background-size:200% 200%;background-position:var(--mx) var(--my);
+    -webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+  .frame.s::before{background:linear-gradient(125deg,#8e93a2,#f4f5f8,#a3a8b5,#ffffff,#9298a6,#e3e5ec) border-box;background-size:200% 200%;background-position:var(--mx) var(--my)}
+  .pearl{background:linear-gradient(130deg,#fbfaf7 0%,#f6e9f2 22%,#eaf4f6 42%,#fbf7ea 60%,#ece9fa 80%,#fbfaf7 100%);background-size:250% 250%;background-position:var(--mx) var(--my)}
+  .pearl::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at var(--mx) var(--my),rgba(255,255,255,.9),transparent 45%)}
+  .spot{background:#ecebe6}
+  .spot::before{content:'';position:absolute;left:14px;right:14px;top:16px;height:58%;background:#e2e0da;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+  .spot.card::after{inset:16px 14px auto 14px;height:58%;opacity:1;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.85) 48%,transparent 62%);background-size:250% 100%;background-position:var(--mx) 0;mix-blend-mode:normal}
+  .emboss::before{content:'';position:absolute;inset:10px;border-radius:4px;box-shadow:inset 2px 2px 2px rgba(255,255,255,.95),inset -2px -2px 3px rgba(0,0,0,.18),2px 2px 3px rgba(0,0,0,.14),-2px -2px 2px rgba(255,255,255,.9)}
+  .emboss span{position:absolute;left:0;right:0;top:44%;font-family:Georgia,serif;font-size:30px;color:#efede7;text-shadow:-1px -1px 1px #fff,1px 1px 2px rgba(0,0,0,.25)}
+  .sig span{position:absolute;left:0;right:0;bottom:20%;font-family:'Brush Script MT','Segoe Script',cursive;font-size:30px;
+    background:linear-gradient(120deg,#9c7424,#f6e3a6,#b48a2e,#fff1c2,#a9802a);background-size:250% 100%;background-position:var(--mx) 0;-webkit-background-clip:text;background-clip:text;color:transparent}
+  .serial span{position:absolute;right:10px;bottom:10px;font:700 15px/1 Georgia,serif;letter-spacing:.04em;
+    background:linear-gradient(120deg,#8e93a2,#ffffff,#a3a8b5,#f4f5f8);background-size:250% 100%;background-position:var(--mx) 0;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 rgba(0,0,0,.35))}
+  .tip{font-size:12px;color:var(--muted);margin-top:18px;line-height:1.5}
+</style>
+<div class="wrap">
+  <p class="note">Move your mouse over a card (or tap it) to tilt it and see the shine move. These are digital previews, so real foil and holo look even shinier in person.</p>
+  <div class="legend"><span class="pill now">MPC website now</span><span class="pill quote">Custom quote</span></div>
+
+  <h3>Ready to order on MPC</h3>
+  <div class="grid">
+    <div class="item"><div class="card holo"></div><div class="name">Holographic</div><div class="desc">Full rainbow shine across the card</div><div class="tag"><span class="pill now">Now</span></div></div>
+    <div class="item"><div class="card dots silver"></div><div class="name">Holo dots (silver)</div><div class="desc">Tiny rainbow sparkle dots</div><div class="tag"><span class="pill now">Now</span></div></div>
+    <div class="item"><div class="card dots gold"></div><div class="name">Holo dots (gold)</div><div class="desc">Sparkle dots on gold</div><div class="tag"><span class="pill now">Now</span></div></div>
+    <div class="item"><div class="card shards silver"></div><div class="name">Holo shards</div><div class="desc">Cracked-glass rainbow pieces</div><div class="tag"><span class="pill now">Now</span></div></div>
+    <div class="item"><div class="card fire"></div><div class="name">Fireball holo</div><div class="desc">Swirly, flame-like burst</div><div class="tag"><span class="pill now">Now</span></div></div>
+    <div class="item"><div class="card goldf"></div><div class="name">Full gold foil</div><div class="desc">The whole face is real gold metal</div><div class="tag"><span class="pill now">Now</span></div></div>
+    <div class="item"><div class="card silverf"></div><div class="name">Full silver foil</div><div class="desc">Whole face silver (your One of One)</div><div class="tag"><span class="pill now">Now</span></div></div>
+    <div class="item"><div class="card gilt"></div><div class="name">Gold gilded edges</div><div class="desc">The card's edges are painted gold</div><div class="tag"><span class="pill now">Now</span></div></div>
+    <div class="item"><div class="card gilt s"></div><div class="name">Silver gilded edges</div><div class="desc">Silver edges (on One of One)</div><div class="tag"><span class="pill now">Now</span></div></div>
+    <div class="item"><div class="card thick"></div><div class="name">Extra-thick (A35)</div><div class="desc">Heavier, premium-feeling card</div><div class="tag"><span class="pill now">Now</span></div></div>
+    <div class="item"><div class="card linen"></div><div class="name">Linen texture</div><div class="desc">Fine fabric-like feel</div><div class="tag"><span class="pill now">Now</span></div></div>
+  </div>
+
+  <h3>Needs a custom quote</h3>
+  <div class="grid">
+    <div class="item"><div class="card frame"></div><div class="name">Gold foil frame</div><div class="desc">Shiny gold border only (Museum Piece)</div><div class="tag"><span class="pill quote">Quote</span></div></div>
+    <div class="item"><div class="card frame s"></div><div class="name">Silver foil frame</div><div class="desc">Shiny silver border only (Collection)</div><div class="tag"><span class="pill quote">Quote</span></div></div>
+    <div class="item"><div class="card pearl"></div><div class="name">Pearlescent</div><div class="desc">Soft pastel pearl glow (Exhibit)</div><div class="tag"><span class="pill quote">Quote</span></div></div>
+    <div class="item"><div class="card spot"></div><div class="name">Spot UV</div><div class="desc">Only the painting area is glossy</div><div class="tag"><span class="pill quote">Quote</span></div></div>
+    <div class="item"><div class="card emboss"><span>✦</span></div><div class="name">Embossing</div><div class="desc">Raised texture you can feel</div><div class="tag"><span class="pill quote">Quote</span></div></div>
+    <div class="item"><div class="card sig"><span>Sydney B.</span></div><div class="name">Foil signature</div><div class="desc">The artist's name in shiny foil</div><div class="tag"><span class="pill quote">Quote</span></div></div>
+    <div class="item"><div class="card serial"><span>07 / 25</span></div><div class="name">Serial number</div><div class="desc">Numbered cards collectors love</div><div class="tag"><span class="pill quote">Quote</span></div></div>
+  </div>
+  <p class="tip">Tip: these can be combined. For example, a silver foil frame plus a foil signature plus a serial number would make an amazing One of One.</p>
+</div>
+<script>
+  document.querySelectorAll('.card').forEach(function(c){
+    function move(x,y){var r=c.getBoundingClientRect();var px=(x-r.left)/r.width,py=(y-r.top)/r.height;
+      c.style.setProperty('--mx',(px*100)+'%');c.style.setProperty('--my',(py*100)+'%');
+      c.style.setProperty('--ry',((px-.5)*18)+'deg');c.style.setProperty('--rx',((.5-py)*14)+'deg');}
+    c.addEventListener('pointermove',function(e){move(e.clientX,e.clientY)});
+    c.addEventListener('pointerleave',function(){c.style.setProperty('--ry','0deg');c.style.setProperty('--rx','0deg')});
+  });
+  // gentle automatic shimmer so the shine shows even without hovering (phones)
+  var t=0;(function loop(){t+=0.012;var x=50+40*Math.sin(t),y=35+25*Math.cos(t*0.8);
+    document.querySelectorAll('.card:not(:hover)').forEach(function(c){c.classList.add('auto');c.style.setProperty('--mx',x+'%');c.style.setProperty('--my',y+'%');});
+    requestAnimationFrame(loop);})();
+</script><script>(()=>{if(!window.parent||window.parent===window)return;let last=0;const report=()=>{const b=document.body;if(!b)return;const h=Math.ceil(Math.max(b.scrollHeight,b.offsetHeight,b.getBoundingClientRect().height));if(h&&h!==last){last=h;window.parent.postMessage({type:"openclaw:widget-size",height:h},"*");}};addEventListener('load',report);new ResizeObserver(report).observe(document.body);setTimeout(report,50);setTimeout(report,500);})();</script></body></html>

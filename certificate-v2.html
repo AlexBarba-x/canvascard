@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@400;500;600&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  /* Print canvas: 816x1116 @300dpi, trim 750x1050 at (33,33). Card scaled uniformly to full bleed. */
+  html, body { margin:0; padding:0; overflow:hidden; width:816px; height:1116px; background:#fff; }
+  * { animation:none !important; transition:none !important; }
+
+  #wrap {
+    position:absolute; left:0; top:-13px;
+    transform: scale(1.4571);
+    transform-origin: 0 0;
+  }
+
+  .card {
+    width: 560px;
+    height: 784px;
+    background: #FFFFFF;
+    padding: 30px 54px 60px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: -90px; right: -90px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(94,147,160,0.35), rgba(226,112,91,0.25) 55%, transparent 75%);
+    filter: blur(26px);
+    z-index: 0;
+  }
+  .card::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: -90px;
+    width: 310px; height: 310px;
+    background: radial-gradient(circle, rgba(214,69,80,0.22), rgba(240,201,122,0.2) 55%, transparent 75%);
+    filter: blur(26px);
+    z-index: 0;
+  }
+
+  .inner { position: relative; z-index: 1; display: flex; flex-direction: column; height: 100%; }
+
+  .seal {
+    width: 84px; height: 84px;
+    margin: 18px auto 12px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #F0C97A, #D9A94E 65%, #B8862F);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 10px rgba(184,134,47,0.35);
+    position: relative;
+  }
+  .seal::before {
+    content: '';
+    position: absolute;
+    inset: 5px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.55);
+  }
+  .seal span {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 700;
+    font-size: 1.75rem;
+    color: #FFFDF6;
+    letter-spacing: 0.5px;
+  }
+
+  .brand {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #111111;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+  .cert-title {
+    margin-bottom: 26px !important;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.15rem;
+    font-weight: 600;
+    color: #111111;
+    text-align: center;
+    line-height: 1.1;
+    margin: 0 0 18px;
+  }
+
+  .cert-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.13rem;
+    font-weight: 500;
+    color: #3A423F;
+    text-align: center;
+    line-height: 1.55;
+    margin: 0 auto 26px;
+    max-width: 380px;
+  }
+
+  .cert-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 400px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .field-row { display: flex; justify-content: space-between; align-items: baseline; }
+  .field-label {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.86rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #111111;
+    font-weight: 500;
+  }
+  .field-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.38rem;
+    font-weight: 600;
+    color: #111111;
+  }
+  .field-value.hand { font-family: 'Caveat', cursive; font-size: 1.85rem; font-weight: 600; }
+
+  .divider { display: flex; align-items: center; gap: 12px; margin: 26px 0 20px; }
+  .divider .line { flex: 1; height: 1px; background: rgba(30,37,40,0.12); }
+  .divider .diamond { width: 6px; height: 6px; background: #D9A94E; transform: rotate(45deg); }
+
+  .rarity-title {
+    font-family: 'Jost', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #111111;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 16px;
+  }
+  .rarity-sub { font-family: 'Caveat', cursive; font-size: 1.15rem; color: #8A8378; text-align: center; margin-bottom: 14px; }
+
+  .rarity-list { display: flex; flex-direction: column; gap: 10px; max-width: 410px; margin: 0 auto; width: 100%; }
+  .rarity-row { display: flex; align-items: center; gap: 12px; }
+  .box { width: 19px; height: 19px; border: 1.8px solid #111111; border-radius: 2px; flex-shrink: 0; }
+  .r-name { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 600; color: #111111; flex: 1; }
+  .r-hours { font-family: 'Jost', sans-serif; font-size: 0.84rem; letter-spacing: 1.5px; text-transform: uppercase; color: #111111; }
+  .rarity-row.oneofone .box { border-color: #C79A3F; box-shadow: 0 0 0 1px rgba(217,169,78,0.3), 0 0 8px rgba(217,169,78,0.25); }
+  .rarity-row.oneofone .r-name { color: #111111; }
+  .rarity-row.oneofone .r-hours { color: #111111; }
+
+  .footer {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid rgba(17,17,17,0.18);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer .hand { font-family: 'Caveat', cursive; font-size: 1.7rem; color: #111111; }
+  .footer .no { font-family: 'Jost', sans-serif; font-size: 0.9rem; letter-spacing: 2.5px; text-transform: uppercase; color: #111111; font-weight: 500; }
+
+  /* ===== BACK ===== */
+  .back-inner {
+    position: relative; z-index: 1;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    height: 100%;
+    gap: 24px;
+  }
+  .back-inner .seal { width: 140px; height: 140px; margin: 0; }
+  .back-inner .seal span { font-size: 2.9rem; }
+  .back-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem; font-weight: 600; color: #111111;
+    letter-spacing: 2px;
+  }
+  .back-tag {
+    font-family: 'Jost', sans-serif;
+    font-size: 1.02rem; letter-spacing: 4px; text-transform: uppercase; color: #111111; font-weight: 500;
+  }
+  .back-divider { display:flex; align-items:center; gap:12px; width: 300px; }
+  .back-divider .line { flex:1; height:1px; background: rgba(17,17,17,0.25); }
+  .back-divider .diamond { width:6px; height:6px; background:#D9A94E; transform:rotate(45deg); }
+  .back-hand { font-family:'Caveat', cursive; font-size:2rem; color:#111111; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div class="card">
+    <div class="inner" id="front">
+      <div class="seal"><span>CC</span></div>
+      <div class="brand">CanvasCard</div>
+      <div class="cert-title">Certificate of Authenticity</div>
+
+      <div class="cert-fields">
+        <div class="field-row"><div class="field-label">Artist</div><div class="field-value hand">Sydney B.</div></div>
+        <div class="field-row"><div class="field-label">Pack No.</div><div class="field-value">No. 001</div></div>
+        <div class="field-row"><div class="field-label">Date</div><div class="field-value">August 2026</div></div>
+      </div>
+
+      <div class="divider"><div class="line"></div><div class="diamond"></div><div class="line"></div></div>
+
+      <div class="rarity-title">Rarity Check</div>
+      <div class="rarity-list">
+        <div class="rarity-row"><div class="box"></div><div class="r-name">Print</div><div class="r-hours">1–3 hrs</div></div>
+        <div class="rarity-row"><div class="box"></div><div class="r-name">Original</div><div class="r-hours">4–6 hrs</div></div>
+        <div class="rarity-row"><div class="box"></div><div class="r-name">Exhibit</div><div class="r-hours">7–9 hrs</div></div>
+        <div class="rarity-row"><div class="box"></div><div class="r-name">Collection</div><div class="r-hours">10–15 hrs</div></div>
+        <div class="rarity-row"><div class="box"></div><div class="r-name">Museum Piece</div><div class="r-hours">16+ hrs</div></div>
+        <div class="rarity-row oneofone"><div class="box"></div><div class="r-name">One of One</div><div class="r-hours">30+ hrs</div></div>
+      </div>
+
+      <div class="footer">
+        <div class="hand">Sydney B.</div>
+        <div class="no">CanvasCard · Authentic</div>
+      </div>
+    </div>
+    <div class="back-inner" id="back" style="display:none">
+      <div class="seal"><span>CC</span></div>
+      <div class="back-brand">CanvasCard</div>
+      <div class="back-divider"><div class="line"></div><div class="diamond"></div><div class="line"></div></div>
+      <div class="back-tag">Certificate of Authenticity</div>
+      <div class="back-hand">real hours · real materials · real vision</div>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var side = new URLSearchParams(location.search).get('side') || 'front';
+  if (side === 'back') {
+    document.getElementById('front').style.display = 'none';
+    document.getElementById('back').style.display = 'flex';
+  }
+  document.fonts.ready.then(function () {
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ document.title='RENDER DONE'; }); });
+  });
+})();
+</script>
+</body>
+</html>
