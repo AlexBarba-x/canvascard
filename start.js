@@ -4,9 +4,24 @@
 const { spawn } = require('child_process');
 const path = require('path');
 
-// Ensure data directories exist
+// Ensure data directories exist. Prefer DATA_DIR (Render disk at /data);
+// fall back to a local folder if that mount is missing or not writable.
 const fs = require('fs');
-const DATA_DIR = process.env.DATA_DIR || '/data';
+function resolveDataDir() {
+  const preferred = process.env.DATA_DIR || '/data';
+  try {
+    fs.mkdirSync(preferred, { recursive: true });
+    fs.accessSync(preferred, fs.constants.W_OK);
+    return preferred;
+  } catch (e) {
+    const fallback = path.join(__dirname, '.data');
+    console.error('[start] DATA_DIR', preferred, 'unavailable (' + e.message + '); using', fallback);
+    fs.mkdirSync(fallback, { recursive: true });
+    return fallback;
+  }
+}
+const DATA_DIR = resolveDataDir();
+process.env.DATA_DIR = DATA_DIR;
 const dirs = [
   DATA_DIR,
   path.join(DATA_DIR, 'print-orders'),

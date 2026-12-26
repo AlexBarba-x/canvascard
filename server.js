@@ -13,8 +13,18 @@ const DATA_DIR = process.env.DATA_DIR || path.join(process.env.HOME || '/tmp', '
 const ORDERS_DIR = process.env.ORDERS_DIR || path.join(DATA_DIR, 'print-orders');
 const MAX_BODY = 25 * 1024 * 1024; // 25MB
 
-
-
+// Optional: print screenshots use Puppeteer when it is installed. The site
+// must still boot on Render without that native Chromium dependency.
+let _puppeteer;
+function getPuppeteer() {
+  if (_puppeteer !== undefined) return _puppeteer;
+  try {
+    _puppeteer = require('puppeteer');
+  } catch (e) {
+    _puppeteer = null;
+    console.warn('[render] puppeteer is not installed; print screenshots will be skipped');
+  }
+  return _puppeteer;
 }
 
 const MIME = {
@@ -49,13 +59,20 @@ function sanitize(s) {
 }
 
 // Loads print-render.html?order=<dir>&side=<side> and screenshots the
+// 816x1116 page when a headless browser is available.
 async function renderSideAsync(dirName, base, side) {
   const dir = path.join(ORDERS_DIR, dirName);
   const out = path.join(dir, base + '-' + side + '.png');
   const url = 'http://localhost:' + PORT + '/print-render.html?order=' +
     encodeURIComponent(dirName) + '&side=' + side;
+  const puppeteer = getPuppeteer();
+  if (!puppeteer) {
+    console.warn('[render] skipped', side, 'for', dirName, '(puppeteer is not installed)');
+    return null;
+  }
   let browser;
   try {
+    browser = await puppeteer.launch({
       headless: true,
       args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-gpu',
              '--disable-dev-shm-usage', '--hide-scrollbars'],
@@ -983,6 +1000,11 @@ const server = http.createServer((req, res) => {
   let pathname = (req.url || '/').split('?')[0];
   const local = isLocalHost(req);
   if (pathname === '/' ) { req.url = '/canvascard.html' + (req.url.indexOf('?') >= 0 ? req.url.slice(req.url.indexOf('?')) : ''); pathname = '/canvascard.html'; }
+  // Render HTTP health checks use the public Host header, so these must
+  // succeed before the localhost-only print-pipeline gate.
+  if ((pathname === '/healthz' || pathname === '/api/print-upload/ping') && req.method === 'GET') {
+    return sendJSON(res, 200, { ok: true });
+  }
   if (pathname === '/api/indigo' || pathname === '/api/indigo/usage' || pathname === '/api/moderate' || pathname === '/api/verify') return proxyIndigo(req, res, pathname);
   // internal-only endpoints/pages: print pipeline, QA pages, design files
   if (!local) {
@@ -1005,9 +1027,6 @@ const server = http.createServer((req, res) => {
   if (pathname === '/api/orders/status' && req.method === 'POST') return handleCustomerOrder(req, res, 'status');
   if (pathname === '/api/orders/cancel' && req.method === 'POST') return handleCustomerOrder(req, res, 'cancel');
   if (pathname.indexOf('/api/creator/') === 0) return handleCreator(req, res, pathname);
-  if (pathname === '/api/print-upload/ping' && req.method === 'GET') {
-    return sendJSON(res, 200, { ok: true });
-  }
   if (pathname === '/api/print-upload' && req.method === 'POST') {
     return handleUpload(req, res);
   }
