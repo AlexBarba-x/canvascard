@@ -53,10 +53,16 @@ function resolveApiKey() {
 }
 const API_KEY = resolveApiKey();
 if (!API_KEY) {
-  console.error('[indigo] FATAL: no Anthropic API key found (set ANTHROPIC_API_KEY)');
-  process.exit(1);
+  console.error('[indigo] no Anthropic API key found (set ANTHROPIC_API_KEY); chat/moderation will return 503');
+} else {
+  console.log('[indigo] API key loaded (length ' + API_KEY.length + ')');
 }
-console.log('[indigo] API key loaded (length ' + API_KEY.length + ')');
+function requireApiKey(res) {
+  if (API_KEY) return true;
+  res.writeHead(503, { 'Content-Type': 'application/json' });
+  res.end(JSON.stringify({ error: 'Indigo is resting right now — try again in a moment.' }));
+  return false;
+}
 
 // ---- static file serving ----
 const MIME = {
@@ -314,7 +320,7 @@ async function handleVerify(req, res) {
 // ---- server ----
 http.createServer((req, res) => {
   if (req.url.startsWith('/api/verify')) {
-    if (req.method === 'POST') return void handleVerify(req, res);
+    if (req.method === 'POST') { if (!requireApiKey(res)) return; return void handleVerify(req, res); }
     res.writeHead(405); return res.end();
   }
   if (req.url.startsWith('/api/moderate')) {
@@ -322,7 +328,7 @@ http.createServer((req, res) => {
     res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
     res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
     if (req.method === 'OPTIONS') { res.writeHead(204); return res.end(); }
-    if (req.method === 'POST') return void handleModerate(req, res);
+    if (req.method === 'POST') { if (!requireApiKey(res)) return; return void handleModerate(req, res); }
     res.writeHead(405); return res.end();
   }
   if (req.url.startsWith('/api/indigo')) {
@@ -331,7 +337,7 @@ http.createServer((req, res) => {
     res.setHeader('Access-Control-Allow-Headers', 'Content-Type, X-CC-Device, X-CC-Indigo-Pass');
     if (req.method === 'OPTIONS') { res.writeHead(204); return res.end(); }
     if (req.url.startsWith('/api/indigo/usage')) { const w = whoIs(req); res.writeHead(200, { 'Content-Type': 'application/json' }); return res.end(JSON.stringify(Object.assign({ ok: true }, usageInfo(w.passStatus && w.passStatus !== 'ok' ? Object.assign({}, w, { tier: 'free', limit: TIER_LIMITS.free }) : w), { pass: w.passStatus || undefined }))); }
-    if (req.method === 'POST') return void handleIndigo(req, res);
+    if (req.method === 'POST') { if (!requireApiKey(res)) return; return void handleIndigo(req, res); }
     if (req.method === 'GET') { res.writeHead(200, { 'Content-Type': 'application/json' }); return res.end('{"status":"online"}'); }
     res.writeHead(405); return res.end();
   }
